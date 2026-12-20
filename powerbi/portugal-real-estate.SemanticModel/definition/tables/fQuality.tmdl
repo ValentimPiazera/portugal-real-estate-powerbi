@@ -22,11 +22,12 @@ table fQuality
 			            SWITCH(
 			                dCleaningStep[step_order],
 			                1, SUM(fQuality[removed_keep_type]),
-			                2, SUM(fQuality[flagged_likely_copy]),
+			                2, SUM(fQuality[flagged_copy_between_sources]),
 			                3, SUM(fQuality[removed_exact_duplicates]),
-			                4, SUM(fQuality[removed_out_of_bounds]),
-			                5, SUM(fQuality[removed_incomplete]),
-			                6, SUM(fQuality[removed_exclude_district])
+			                4, SUM(fQuality[flagged_copy_within_source]),
+			                5, SUM(fQuality[removed_out_of_bounds]),
+			                6, SUM(fQuality[removed_incomplete]),
+			                7, SUM(fQuality[removed_exclude_district])
 			            )
 			        ),
 			        KEEPFILTERS(fQuality[collection_date] = LatestCollection)
@@ -159,6 +160,33 @@ table fQuality
 		lineageTag: c1556d39-c4a3-4316-8efd-8c20177139e9
 		summarizeBy: none
 		sourceColumn: final_rows
+
+		annotation SummarizationSetBy = User
+
+	column area_m2_nonpositive
+		dataType: int64
+		formatString: #,0
+		lineageTag: 571fca73-af2b-48c5-a15b-11f65e4a4eaa
+		summarizeBy: none
+		sourceColumn: area_m2_nonpositive
+
+		annotation SummarizationSetBy = User
+
+	column flagged_copy_between_sources
+		dataType: int64
+		formatString: #,0
+		lineageTag: 80a75032-f016-4018-b990-a318d6d29ce1
+		summarizeBy: none
+		sourceColumn: flagged_copy_between_sources
+
+		annotation SummarizationSetBy = User
+
+	column flagged_copy_within_source
+		dataType: int64
+		formatString: #,0
+		lineageTag: 64e4ac8a-becd-4f16-b4da-1f171e4a7a50
+		summarizeBy: none
+		sourceColumn: flagged_copy_within_source
 
 		annotation SummarizationSetBy = User
 

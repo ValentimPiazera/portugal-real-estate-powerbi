@@ -73,16 +73,17 @@ def result(cfg, raw):
 
 def test_quality_report(result):
     df, report = result
-    assert report["raw_rows"] == 10
+    assert report["raw_rows"] == 11
     assert report["removed_exact_duplicates"] == 1
     assert report["removed_keep_type"] == 1
     assert report["removed_exclude_district"] == 1
     assert report["removed_incomplete"] == 1
     assert report["removed_out_of_bounds"] == 1
-    assert report["area_m2_from_totalarea"] == 1
+    assert report["area_m2_from_totalarea"] == 2  # one empty, one zero
+    assert report["area_m2_nonpositive"] == 1
     assert report["invalidated_bedrooms"] == 1
     assert report["invalidated_bathrooms"] == 1
-    assert report["final_rows"] == len(df) == 5
+    assert report["final_rows"] == len(df) == 6
 
 
 def test_inferred_source_and_bedrooms_by_source(result):
@@ -102,6 +103,7 @@ def test_types_and_regions(result):
     assert dict(zip(df["district"], df["region"], strict=True)) == {
         "Lisboa": "Mainland",
         "Porto": "Mainland",
+        "Évora": "Mainland",
         "Ilha da Madeira": "Madeira",
         "Ilha de São Miguel": "Azores",
     }
@@ -123,7 +125,28 @@ def test_copy_across_sources_is_flagged(result):
     copy = lisbon[lisbon["likely_copy"]]
     assert len(copy) == 1
     assert copy["inferred_source"].item() == "B"  # the source A version is kept
+    assert copy["copy_type"].item() == "between_sources"
     assert report["flagged_likely_copy"] == 1
+    assert report["flagged_copy_between_sources"] == 1
+
+
+def test_copy_within_the_same_source_has_its_own_type(cfg, raw):
+    # Row 1 again with another construction year: not an exact copy, and from the same source
+    repost = raw.iloc[[1]].assign(ConstructionYear="2001")
+    df, report = clean(pd.concat([raw, repost], ignore_index=True), cfg)
+    porto = df[df["district"] == "Porto"]
+    assert porto["likely_copy"].tolist() == [False, True]
+    assert porto["copy_type"].isna().tolist() == [True, False]
+    assert porto["copy_type"].iloc[1] == "within_source"
+    assert report["flagged_copy_within_source"] == 1
+    assert report["flagged_likely_copy"] == 2
+
+
+def test_zero_living_area_uses_total_area(result):
+    df, _ = result
+    evora = df[df["district"] == "Évora"].iloc[0]
+    assert evora["area_m2"] == 120
+    assert evora["price_m2"] == 1500
 
 
 def test_dates_and_price_m2(result):

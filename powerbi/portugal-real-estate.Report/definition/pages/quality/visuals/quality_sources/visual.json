@@ -43,10 +43,10 @@
                       "Entity": "fListings"
                     }
                   },
-                  "Property": "Reliable Median Price m2"
+                  "Property": "Median Price m2 With Copies"
                 }
               },
-              "queryRef": "fListings.Reliable Median Price m2",
+              "queryRef": "fListings.Median Price m2 With Copies",
               "nativeQueryRef": "Median price per m²",
               "displayName": "Median price per m²"
             }
@@ -70,25 +70,6 @@
               "displayName": "Source"
             }
           ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fListings"
-                    }
-                  },
-                  "Property": "Unique Listings"
-                }
-              },
-              "queryRef": "fListings.Unique Listings",
-              "nativeQueryRef": "Unique listings",
-              "displayName": "Unique listings"
-            }
-          ]
         }
       },
       "sortDefinition": {
@@ -101,7 +82,7 @@
                     "Entity": "fListings"
                   }
                 },
-                "Property": "Reliable Median Price m2"
+                "Property": "Median Price m2 With Copies"
               }
             },
             "direction": "Descending"
@@ -371,7 +352,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Source A lists higher prices than source B. Median asking price per m² in the 6 districts with the most listings'"
+                  "Value": "'Source A lists higher prices than source B. Median asking price per m² in the 6 largest districts, with copies so that both sources are complete'"
                 }
               }
             }
@@ -524,7 +505,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median asking price per m² in the 6 districts with the most listings'"
+                  "Value": "'Median asking price per m² in the 6 largest districts, with copies so that both sources are complete'"
                 }
               }
             },

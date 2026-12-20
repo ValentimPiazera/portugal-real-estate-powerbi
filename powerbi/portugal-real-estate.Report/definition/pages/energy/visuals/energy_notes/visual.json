@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Construction years 1937, 1950 and 1951 have suspicious spikes, so “Before 1960” is overstated. Data: Real Estate Listings in Portugal, by Thomas Gaehtgens (Kaggle, MIT license).",
+                    "value": "“Suspicious” holds 1937, 1950 and 1951, probably default values of a portal. Data: Real Estate Listings in Portugal, by Thomas Gaehtgens (Kaggle, MIT license).",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#56647A"

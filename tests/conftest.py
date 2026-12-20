@@ -67,5 +67,8 @@ def raw() -> pd.DataFrame:
         # 9  Azores, name with parentheses -> kept
         ["220000", "Ilha de São Miguel", "Lagoa (São Miguel)", "Rosário", "House", "130", "200",
          "3", "4", "2", "1980", "B", "B", "2026-12-14 12:00:00"],
+        # 10 living area of zero means "not reported" -> kept, uses TotalArea
+        ["180000", "Évora", "Évora", "Sé", "House", "0", "120",
+         "3", "4", "2", "1975", "F", "F", "2026-12-11 12:00:00"],
     ]  # fmt: skip
     return pd.DataFrame(rows, columns=COLUMNS, dtype="object").astype("string").astype(object)

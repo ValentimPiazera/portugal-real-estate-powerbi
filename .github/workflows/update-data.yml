@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: "Process even if the dataset has not changed"
+        description: "Reprocess even if the dataset has not changed (replaces the last collection)"
         type: boolean
         default: false
       accept_drop:

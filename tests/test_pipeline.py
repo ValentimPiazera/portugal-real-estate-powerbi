@@ -35,13 +35,16 @@ def test_pipeline_end_to_end(tmp_path, cfg, raw):
     history = pd.read_csv(gold / "weekly_history.csv")
     # The history keeps all 3 collections, even with only 2 snapshots stored
     assert sorted(history["collection_date"].unique()) == ["2027-01-05", "2027-01-12", "2027-01-19"]
-    assert history.groupby("collection_date")["n_listings"].sum().tolist() == [4, 5, 6]
+    assert history.groupby("collection_date")["n_listings"].sum().tolist() == [5, 6, 7]
 
     current = pd.read_csv(gold / "listings_current.csv")
-    assert len(current) == 7
+    assert len(current) == 8
     assert current["likely_copy"].sum() == 1
 
     assert len(pd.read_csv(gold / "quality_log.csv")) == 3
+    collections = pd.read_csv(gold / "collections.csv")
+    assert collections["file_hash"].nunique() == 3  # one file per collection
+    assert collections["rules_version"].nunique() == 1
     assert (gold / "weekly_publications.csv").exists()
 
     meta = pd.read_csv(gold / "metadata.csv")
@@ -82,6 +85,32 @@ def test_suspicious_drop_stops_before_writing(tmp_path, cfg, raw, n_a, n_b, mess
 
     accepted = run(cfg, tmp_path, date(2027, 1, 12), local_source=source, accept_drop=True)
     assert accepted == "updated"
+
+
+def test_missing_district_stops_even_when_the_total_barely_changes(tmp_path, cfg, raw):
+    cfg = replace(cfg, min_group_size=5)
+    source = tmp_path / "kaggle"
+    rows = _many_rows(raw, 100, 100)
+    rows.loc[:7, ["District", "City", "Town"]] = ["Faro", "Faro", "Sé"]
+    _write_source(source, rows)
+    run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
+    _write_source(source, rows.iloc[8:])  # 4% of the total, but all of Faro
+    with pytest.raises(SuspiciousDropError, match="Faro: 8 -> 0"):
+        run(cfg, tmp_path, date(2027, 1, 12), local_source=source)
+
+
+def test_force_with_the_same_file_replaces_the_collection(tmp_path, cfg, raw):
+    source = tmp_path / "kaggle"
+    _write_source(source, raw)
+    run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
+    new_rules = replace(cfg, bounds=replace(cfg.bounds, price_min=190_000))
+    run(new_rules, tmp_path, date(2027, 1, 8), local_source=source, force=True, accept_drop=True)
+
+    gold = tmp_path / "data" / "gold"
+    history = pd.read_csv(gold / "weekly_history.csv")
+    assert history["collection_date"].unique().tolist() == ["2027-01-05"]
+    assert history["n_listings"].sum() == 4  # the 180,000 € listing is now out of bounds
+    assert pd.read_csv(gold / "collections.csv")["collection_date"].tolist() == ["2027-01-05"]
 
 
 def test_small_drop_is_accepted(tmp_path, cfg, raw):

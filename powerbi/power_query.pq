@@ -42,7 +42,8 @@ in
 
 // ---------------------------------------------------------------------
 // 3) Query  ->  name: fListings   (listings from the latest collection)
-// To count properties, filter likely_copy = FALSE (copies across portals).
+// To count properties, filter likely_copy = FALSE (likely copies of another listing).
+// copy_type: between_sources (two portals) or within_source (a repost or another unit).
 // ---------------------------------------------------------------------
 let
     Source = fnReadGold("listings_current.csv", {
@@ -65,7 +66,8 @@ let
         {"longitude", type number},
         {"inferred_source", type text},
         {"possible_duplicate", type logical},
-        {"likely_copy", type logical}
+        {"likely_copy", type logical},
+        {"copy_type", type text}
     })
 in
     Source
@@ -73,7 +75,8 @@ in
 
 // ---------------------------------------------------------------------
 // 4) Query  ->  name: fHistory
-// One row per collection x region x district x municipality x type x source, without copies.
+// One row per collection x region x district x municipality x type x source. Copies are left
+// out, except in the *_with_copies columns, which are the ones to compare sources with.
 // It is the only long-term history: do not delete the CSV from the repository.
 // ---------------------------------------------------------------------
 let
@@ -88,7 +91,11 @@ let
         {"sum_price", type number},
         {"sum_area", type number},
         {"median_price", type number},
-        {"median_price_m2", type number}
+        {"median_price_m2", type number},
+        {"n_with_copies", Int64.Type},
+        {"sum_price_with_copies", type number},
+        {"sum_area_with_copies", type number},
+        {"median_price_m2_with_copies", type number}
     })
 in
     Source

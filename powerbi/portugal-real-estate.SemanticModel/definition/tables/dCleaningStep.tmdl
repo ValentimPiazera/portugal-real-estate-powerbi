@@ -31,11 +31,12 @@ table dCleaningStep
 				    "reason", STRING, "step_order", INTEGER,
 				    {
 				        { "Not residential", 1 },
-				        { "Likely copy of another listing", 2 },
+				        { "Copy of a listing in the other source", 2 },
 				        { "Exact duplicate row", 3 },
-				        { "Price or area out of limits", 4 },
-				        { "No price, area or district", 5 },
-				        { "Outside Portugal", 6 }
+				        { "Repeated in the same source", 4 },
+				        { "Price or area out of limits", 5 },
+				        { "No price, area or district", 6 },
+				        { "Outside Portugal", 7 }
 				    }
 				)
 

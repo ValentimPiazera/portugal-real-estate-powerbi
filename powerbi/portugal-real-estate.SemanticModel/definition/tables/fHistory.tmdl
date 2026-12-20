@@ -27,6 +27,18 @@ table fHistory
 		formatString: #,0 €
 		lineageTag: 620b811f-4534-4684-846f-efde9afeae37
 
+	/// Listings in the latest collection of the selected dates, copies included. Use it to follow each source.
+	measure 'Listings in Collection With Copies' =
+			VAR LatestCollection =
+			    CALCULATE(MAX(fHistory[collection_date]), ALL(fHistory), VALUES(dCalendar[date]))
+			RETURN
+			    CALCULATE(
+			        SUM(fHistory[n_with_copies]),
+			        KEEPFILTERS(fHistory[collection_date] = LatestCollection)
+			    )
+		formatString: #,0
+		lineageTag: e4ca046e-5d31-45ff-8274-1b63f8646d8d
+
 	column collection_date
 		dataType: dateTime
 		formatString: Short Date
@@ -119,6 +131,39 @@ table fHistory
 
 		annotation SummarizationSetBy = User
 
+	column n_with_copies
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8a787230-00e3-427c-b480-3469150dd302
+		summarizeBy: sum
+		sourceColumn: n_with_copies
+
+		annotation SummarizationSetBy = User
+
+	column sum_price_with_copies
+		dataType: double
+		lineageTag: e07d91eb-092b-40fe-a109-f3aad81b6306
+		summarizeBy: sum
+		sourceColumn: sum_price_with_copies
+
+		annotation SummarizationSetBy = User
+
+	column sum_area_with_copies
+		dataType: double
+		lineageTag: 905ee7e9-f4c1-448a-92b9-decc6fd92212
+		summarizeBy: sum
+		sourceColumn: sum_area_with_copies
+
+		annotation SummarizationSetBy = User
+
+	column median_price_m2_with_copies
+		dataType: double
+		lineageTag: 7a3162ea-092e-45ce-aa80-f5c884b0166d
+		summarizeBy: none
+		sourceColumn: median_price_m2_with_copies
+
+		annotation SummarizationSetBy = User
+
 	partition fHistory = m
 		mode: import
 		source =
@@ -134,7 +179,11 @@ table fHistory
 				        {"sum_price", type number},
 				        {"sum_area", type number},
 				        {"median_price", type number},
-				        {"median_price_m2", type number}
+				        {"median_price_m2", type number},
+				        {"n_with_copies", Int64.Type},
+				        {"sum_price_with_copies", type number},
+				        {"sum_area_with_copies", type number},
+				        {"median_price_m2_with_copies", type number}
 				    })
 				in
 				    Source

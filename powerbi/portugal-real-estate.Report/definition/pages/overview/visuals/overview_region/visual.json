@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "overview_region",
   "position": {
-    "x": 24,
+    "x": 24.0,
     "y": 80,
     "z": 4000,
-    "width": 195.33,
+    "width": 165.71,
     "height": 82,
     "tabOrder": 4000
   },

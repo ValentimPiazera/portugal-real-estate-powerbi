@@ -65,8 +65,9 @@ bounds:
   price_m2_min: 100
   price_m2_max: 30000
 
-# Listings identical in these columns are flagged as possible duplicates
-# (the same property on two portals). They are flagged, not removed.
+# Listings identical in these columns are flagged as likely copies, not removed. copy_type
+# tells the two cases apart: between_sources (the same property on two portals) and
+# within_source (a repost, or another unit of the same development).
 likely_duplicate_key: ["price", "district", "municipality", "parish", "property_type", "area_m2"]
 
 # Incomplete downloads: the pipeline stops, without writing anything, when the listings
@@ -74,6 +75,10 @@ likely_duplicate_key: ["price", "district", "municipality", "parish", "property_
 # The file tends to accumulate listings, so a large fall is suspicious.
 safety:
   max_drop: 0.10
+  # The same check for each district and property type. Smaller groups vary more, so the
+  # limit is wider, and groups below min_group_size are ignored.
+  max_drop_group: 0.30
+  min_group_size: 200
 
 storage:
   snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

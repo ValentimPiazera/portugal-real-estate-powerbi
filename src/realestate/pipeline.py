@@ -8,12 +8,14 @@ Flow: download from Kaggle -> check whether it changed -> clean
 from __future__ import annotations
 
 import argparse
+import hashlib
 import logging
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pandas as pd
 
+from realestate import cleaning
 from realestate.aggregations import collection_summary, update_history, weekly_publications
 from realestate.cleaning import clean
 from realestate.config import Config, load_config
@@ -70,6 +72,31 @@ def _log_quality(path: Path, collection_date: date, report: dict[str, int]) -> N
     _write_csv(row, path)
 
 
+def _rules_version(cfg: Config) -> str:
+    """Fingerprint of the cleaning rules: config.yaml plus the cleaning code."""
+    code = Path(cleaning.__file__).read_text(encoding="utf-8")
+    return hashlib.sha256((repr(cfg) + code).encode()).hexdigest()[:12]
+
+
+def _log_collection(path: Path, collection_date: date, fingerprint: str, rules: str) -> None:
+    """One row per collection: which file and which rules produced it."""
+    row = pd.DataFrame(
+        [
+            {
+                "collection_date": collection_date.isoformat(),
+                "file_hash": fingerprint,
+                "rules_version": rules,
+                "processed_at_utc": _now_utc(),
+            }
+        ]
+    )
+    history = _read_csv(path)
+    if history is not None:
+        history = history[history["collection_date"] != collection_date.isoformat()]
+        row = pd.concat([history, row], ignore_index=True).sort_values("collection_date")
+    _write_csv(row, path)
+
+
 def _write_metadata(path: Path, state: dict) -> None:
     fields = [
         "dataset",
@@ -90,25 +117,44 @@ def _count_by_source(total: int, share_a: float | None) -> dict[str, int]:
     return counts
 
 
-def _check_drop(current: pd.DataFrame, share_a: float | None, state: dict, max_drop: float) -> None:
-    """Compares the listings with the last collection, in total and per source.
+def _drops(before: dict, now: dict, limit: float) -> list[str]:
+    return [
+        f"{name}: {old} -> {now.get(name, 0)} ({now.get(name, 0) / old - 1:.1%})"
+        for name, old in before.items()
+        if now.get(name, 0) < old * (1 - limit)
+    ]
 
-    Checking each source matters: growth in one could hide the other disappearing.
+
+def _check_drop(
+    current: pd.DataFrame,
+    share_a: float | None,
+    state: dict,
+    cfg: Config,
+    previous: pd.DataFrame | None = None,
+) -> None:
+    """Compares the listings with the last collection: total, source, district and type.
+
+    Checking each source matters: growth in one could hide the other disappearing. And most
+    districts hold less than 10% of the listings, so losing one would not show in the total.
     """
     if not state.get("n_current_listings"):
         return  # first collection: nothing to compare with
     before = _count_by_source(state["n_current_listings"], state.get("share_source_a"))
     now = _count_by_source(len(current), share_a)
-    drops = [
-        f"{name}: {before[name]} -> {now.get(name, 0)} ({now.get(name, 0) / before[name] - 1:.1%})"
-        for name in before
-        if now.get(name, 0) < before[name] * (1 - max_drop)
-    ]
+    drops = _drops(before, now, cfg.max_drop)
+    for column in ("district", "property_type"):
+        if previous is not None and column in previous and column in current:
+            sizes = previous[column].value_counts()
+            sizes = sizes[sizes >= cfg.min_group_size]
+            drops += _drops(
+                sizes.to_dict(), current[column].value_counts().to_dict(), cfg.max_drop_group
+            )
     if drops:
         raise SuspiciousDropError(
-            f"Listings fell by more than {max_drop:.0%} since the {state.get('last_collection')} "
-            f"collection: {'; '.join(drops)}. Nothing was written. If the drop is real, run again "
-            "with --accept-drop (or the workflow's accept_drop input)."
+            f"Listings fell too much since the {state.get('last_collection')} collection "
+            f"(limits: {cfg.max_drop:.0%} in total and per source, {cfg.max_drop_group:.0%} per "
+            f"district and type): {'; '.join(drops)}. Nothing was written. If the drop is real, "
+            "run again with --accept-drop (or the workflow's accept_drop input)."
         )
 
 
@@ -131,7 +177,12 @@ def run(
     fingerprint = hash_files(files)
     log.info("Files: %s | hash %s", [f.name for f in files], fingerprint[:12])
 
-    if fingerprint == state.get("last_hash") and not force:
+    unchanged = fingerprint == state.get("last_hash")
+    if unchanged and force and state.get("last_collection"):
+        # Same file, so it is the same collection: replace it instead of adding a new one
+        collection_date = date.fromisoformat(state["last_collection"])
+        log.info("Reprocessing the %s collection with the current rules.", collection_date)
+    elif unchanged and not force:
         log.info(
             "Dataset unchanged since the %s collection. Nothing to do.",
             state.get("last_collection"),
@@ -147,7 +198,9 @@ def run(
 
     share_a = (listings["inferred_source"] == "A").mean() if "inferred_source" in listings else None
     if not accept_drop:
-        _check_drop(listings, share_a, state, cfg.max_drop)
+        stored = list_snapshots(p["snapshots"])
+        previous = pd.read_parquet(stored[-1]) if stored else None
+        _check_drop(listings, share_a, state, cfg, previous)
 
     current = listings.copy()
     current.insert(0, "collection_date", pd.Timestamp(collection_date))
@@ -162,6 +215,7 @@ def run(
     _write_csv(history, gold / "weekly_history.csv")
     _write_csv(weekly_publications(current), gold / "weekly_publications.csv")
     _log_quality(gold / "quality_log.csv", collection_date, report)
+    _log_collection(gold / "collections.csv", collection_date, fingerprint, _rules_version(cfg))
 
     state.update(
         last_hash=fingerprint,
@@ -191,7 +245,11 @@ def main(argv: list[str] | None = None) -> None:
         type=date.fromisoformat,
         help="Collection date (YYYY-MM-DD). Default: today (UTC).",
     )
-    parser.add_argument("--force", action="store_true", help="Process even if nothing changed.")
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Process even if nothing changed. The same file replaces its own collection.",
+    )
     parser.add_argument(
         "--accept-drop",
         action="store_true",

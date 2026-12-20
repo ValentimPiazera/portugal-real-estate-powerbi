@@ -3,7 +3,7 @@
 [![Update data](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/update-data.yml/badge.svg)](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/update-data.yml)
 [![CI](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/ci.yml/badge.svg)](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/ci.yml)
 
-How much do sellers ask for homes across Portugal, and how far can the data be trusted? This project collects about 200,000 property listings, cleans them with Python and presents them in a four-page Power BI dashboard. The data updates itself through GitHub Actions.
+How much have sellers been asking for homes across Portugal, and how far can the data be trusted? This project collects about 200,000 property listings, cleans them with Python and presents them in a four-page Power BI dashboard. The data updates itself through GitHub Actions.
 
 > **Project status:** this project was vibe coded (built with an AI assistant) to get it working as fast as possible. Fixes, performance improvements and new features will be made by hand in the future.
 
@@ -11,12 +11,13 @@ How much do sellers ask for homes across Portugal, and how far can the data be t
 
 ## What the data shows
 
-Asking prices from the collection of 2026-12-20, with 93,211 unique residential listings:
+Asking prices from the collection of 2026-12-20, with 93,389 unique residential listings:
 
-- **Prices vary widely by district.** The median is 4,439 €/m² in the district of Lisboa and 753 €/m² in Guarda, almost six times less.
-- **Apartments are listed at almost twice the price of houses per m²:** 3,576 € against 1,875 €.
-- **Better energy classes cost more, but age changes the picture.** Classes A+ to B- have a median of 4,016 €/m², twice that of classes E to G. Among buildings from before 1960 the order breaks, and class C is more expensive than class A.
-- **The source of a listing changes the price.** The file mixes two sources, and one of them is 19% to 33% more expensive in the six districts with the most listings.
+- **Prices vary widely by district.** The median is 4,441 €/m² in the district of Lisboa and 753 €/m² in Guarda, almost six times less.
+- **Apartments cost more per m² than houses, but mostly because of where they are.** The national medians are 3,576 € and 1,875 €, a ratio of 1.9. Within the same municipality, the typical ratio is 1.3.
+- **Better energy classes are listed at higher prices.** Classes A+ to B- have a median of 4,017 €/m², twice that of classes E to G, and the gap is similar among buildings from 2010 or later. This is not proof of cause: location and quality also differ.
+- **The two sources in the file have different price levels.** Within each of the six districts with the most listings, the median of one source is 19% to 31% higher. The reason is unknown, so trends have to be read by source.
+- **Many prices are not recent.** The file keeps old listings: of those with a publication date, 41% were published more than 12 months before the collection. The median of the last 12 months is 3,514 €/m², against 2,883 € for the whole file. Only one of the sources has dates, so the two figures do not cover the same listings.
 
 These are asking prices, not sale prices, and some regions are barely covered. The [dataset limitations](docs/dataset_limitations.md) explain what can and cannot be concluded.
 
@@ -55,16 +56,17 @@ GitHub Actions runs the pipeline every Monday and Thursday and commits the resul
 | `weekly_history.csv` | collection, district, municipality, property type and source | change over time |
 | `weekly_publications.csv` | publication week, district and property type | pace of new listings (source A only) |
 | `quality_log.csv` | collection | rows affected by each cleaning step |
+| `collections.csv` | collection | file and cleaning rules that produced it |
 | `metadata.csv` | file | last update and share of each source |
 
 ## Design decisions
 
-- **Two sources, kept apart.** The file combines two formats with different columns and price levels. The pipeline labels each row in `inferred_source`, so a change in the mix is not mistaken for a change in the market.
-- **Copies flagged, not deleted.** About 22% of the listings look like copies of another one. They are marked in `likely_copy` and left out of the counts, but the rule is approximate, so the rows stay available.
-- **Small samples hidden.** Charts do not show a median based on fewer than 30 listings.
-- **History protected.** If the listings fall by more than 10% in a collection, in total or in either source, the run stops before writing anything. An incomplete file would look like a market drop.
+- **Two sources, kept apart.** The file combines two formats with different columns and price levels. The pipeline labels each row in `inferred_source`, so a change in the mix is not mistaken for a change in the market. The history also keeps each source with its copies, because copies are dropped mostly from one of them.
+- **Copies flagged, not deleted.** About 22% of the listings look like copies of another one. They are left out of the counts but stay in the data, because the rule is approximate. `copy_type` separates the same listing in both sources (19,057) from repeats within one source (7,583), which can be reposts or identical units in a development.
+- **Small samples hidden.** Charts and cards do not show a median based on fewer than 30 listings.
+- **History protected.** The run stops before writing anything if the listings fall by more than 10% in total or in either source, or by more than 30% in a district or property type. An incomplete file would look like a market drop. Reprocessing the same file replaces its collection instead of adding a new one.
 - **Compact history.** The source file has no listing ID, so each collection is stored as a summary, and only the last four are kept in full.
-- **Auditable cleaning.** Every rule is in [`config.yaml`](config.yaml) and every step counts the rows it affects. In the first collection, 198,224 raw rows became 119,821 residential listings, or 93,211 without copies.
+- **Auditable cleaning.** Every rule is in [`config.yaml`](config.yaml) and every step counts the rows it affects. In the first collection, 198,224 raw rows became 120,029 residential listings, or 93,389 without copies.
 
 ## Tech stack
 

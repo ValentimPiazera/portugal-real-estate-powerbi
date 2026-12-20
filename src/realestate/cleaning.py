@@ -40,6 +40,7 @@ OUTPUT_ORDER = (
     "inferred_source",
     "possible_duplicate",
     "likely_copy",
+    "copy_type",
 )
 
 
@@ -182,6 +183,11 @@ def _build_columns(df: pd.DataFrame, cfg: Config, report: dict[str, int]) -> pd.
             out[standard] = df[origin]
         elif isinstance(origin, list):
             value = df[origin[0]]
+            if standard in NUMERIC_COLUMNS:
+                # A zero here means "not reported": without this it would block the fallback
+                nonpositive = to_number(value) <= 0
+                report[f"{standard}_nonpositive"] = int(nonpositive.sum())
+                value = value.mask(nonpositive)
             for fallback in origin[1:]:
                 use = value.isna() & df[fallback].notna()
                 report[f"{standard}_from_{fallback.lower()}"] = int(use.sum())
@@ -280,6 +286,17 @@ def clean(raw: pd.DataFrame, cfg: Config) -> tuple[pd.DataFrame, dict[str, int]]
         df["likely_copy"] = ordered.duplicated(subset=key, keep="first").reindex(df.index)
         report["flagged_possible_duplicate"] = int(df["possible_duplicate"].sum())
         report["flagged_likely_copy"] = int(df["likely_copy"].sum())
+        if "inferred_source" in df:
+            # between_sources: the kept row came from the other source (two portals)
+            # within_source: same source, so it can be a repost or another unit in a development
+            kept = ordered.groupby(key, dropna=False)["inferred_source"].transform("first")
+            same = df["inferred_source"] == kept.reindex(df.index)
+            copy_type = pd.Series(pd.NA, index=df.index, dtype="string")
+            copy_type[df["likely_copy"] & ~same] = "between_sources"
+            copy_type[df["likely_copy"] & same] = "within_source"
+            df["copy_type"] = copy_type
+            for name in ("between_sources", "within_source"):
+                report[f"flagged_copy_{name}"] = int((copy_type == name).sum())
 
     df = df[[c for c in OUTPUT_ORDER if c in df]].reset_index(drop=True)
     report["final_rows"] = len(df)

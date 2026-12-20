@@ -5,7 +5,9 @@ Run on Windows with Power BI Desktop installed, from the repository root:
     powershell -ExecutionPolicy Bypass -File scripts/capture_pages.ps1
 
 It opens the project if needed, selects each page tab through Windows UI Automation,
-waits until the visuals stop changing and crops the window to the page.
+waits until every visual is drawn and stable, and crops the window to the page.
+The images in docs/images/ are only replaced when all the pages are complete: if a visual
+stays empty (for example, a new clone that was never refreshed), the script stops.
 Nothing is saved or changed in the report. Keep the window maximized and not minimized.
 #>
 param(
@@ -60,6 +62,21 @@ public static class PageCapture {
         return new Rectangle(bx, by, best, height);
     }
 
+    // True when the box (in page units, 1280 wide) has enough pixels that are not background.
+    public static bool HasContent(Bitmap b, double x, double y, double w, double h) {
+        double k = b.Width / 1280.0;
+        int x0 = (int)(x * k) + 4, y0 = (int)(y * k) + 4;
+        int x1 = Math.Min((int)((x + w) * k) - 4, b.Width), y1 = Math.Min((int)((y + h) * k) - 4, b.Height);
+        int seen = 0, marks = 0;
+        for (int i = y0; i < y1; i += 2)
+            for (int j = x0; j < x1; j += 2) {
+                Color c = b.GetPixel(j, i);
+                seen++;
+                if (Math.Min(c.R, Math.Min(c.G, c.B)) < 200) marks++;
+            }
+        return seen > 0 && marks > seen * 0.005;
+    }
+
     public static bool Same(Bitmap a, Bitmap b) {
         if (a.Width != b.Width || a.Height != b.Height) return false;
         for (int y = 0; y < a.Height; y += 3)
@@ -91,6 +108,25 @@ function Select-ReportPage([System.Windows.Automation.AutomationElement]$Window,
     return $true
 }
 
+# Areas that must not be empty: below the title in charts and tables, the whole box in cards
+function Get-VisualArea([string]$PageId) {
+    Get-ChildItem (Join-Path $pagesFolder "$PageId/visuals/*/visual.json") | ForEach-Object {
+        $item = Get-Content $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+        $titleHeight = switch ($item.visual.visualType) {
+            "card" { 0 }
+            { $_ -in "clusteredBarChart", "clusteredColumnChart" } { 48 }
+            { $_ -in "tableEx", "pivotTable" } { 80 }
+            default { -1 }
+        }
+        if ($titleHeight -ge 0) {
+            [pscustomobject]@{
+                Name = $item.name; X = $item.position.x; Y = $item.position.y + $titleHeight
+                Width = $item.position.width; Height = $item.position.height - $titleHeight
+            }
+        }
+    }
+}
+
 $process = Get-ReportWindow
 if (-not $process) {
     Write-Host "Opening the project in Power BI Desktop..."
@@ -107,30 +143,38 @@ $handle = $process.MainWindowHandle
 if ([PageCapture]::IsIconic($handle)) { throw "The Power BI window is minimized. Restore it and run again." }
 $window = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
 $header = [System.Drawing.ColorTranslator]::FromHtml("#0F2F57")
-New-Item -ItemType Directory -Force $target | Out-Null
+$temporary = Join-Path ([System.IO.Path]::GetTempPath()) ("pages_" + [guid]::NewGuid())
+New-Item -ItemType Directory -Force $temporary | Out-Null
 
 $order = (Get-Content (Join-Path $pagesFolder "pages.json") -Raw -Encoding UTF8 | ConvertFrom-Json).pageOrder
 foreach ($id in $order) {
     $name = (Get-Content (Join-Path $pagesFolder "$id/page.json") -Raw -Encoding UTF8 | ConvertFrom-Json).displayName
     if (-not (Select-ReportPage $window $name)) { throw "Page tab '$name' not found." }
     Start-Sleep -Milliseconds 2500
-    # Visuals load at different speeds: wait for three equal captures in a row
+    $areas = @(Get-VisualArea $id)
+    $empty = @()
+    # Visuals load at different speeds: wait until none is empty and three captures are equal
     $limit = (Get-Date).AddSeconds($TimeoutSeconds)
     $previous = $null; $equal = 0
     while ($equal -lt 2) {
-        if ((Get-Date) -gt $limit) { throw "Page '$name' did not finish loading in time." }
+        if ((Get-Date) -gt $limit) { Remove-Item $temporary -Recurse; throw "Page '$name' did not finish loading in time. Empty visuals: $($empty -join ', '). Refresh the data in Power BI and run again. No image was replaced." }
         $full = [PageCapture]::Window($handle)
         $area = [PageCapture]::FindPage($full, $header)
         if ($area.IsEmpty) { $full.Dispose(); $equal = 0; Start-Sleep 1; continue }
         $page = $full.Clone($area, $full.PixelFormat); $full.Dispose()
-        if ($previous -and [PageCapture]::Same($previous, $page)) { $equal++ } else { $equal = 0 }
+        $empty = @($areas | Where-Object { -not [PageCapture]::HasContent($page, $_.X, $_.Y, $_.Width, $_.Height) } | ForEach-Object Name)
+        if ($empty.Count -eq 0 -and $previous -and [PageCapture]::Same($previous, $page)) { $equal++ } else { $equal = 0 }
         if ($previous) { $previous.Dispose() }
         $previous = $page
         Start-Sleep -Milliseconds 900
     }
-    $file = Join-Path $target "$id.png"
+    $file = Join-Path $temporary "$id.png"
     $previous.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
-    Write-Host ("{0}: {1}x{2} -> {3}" -f $name, $previous.Width, $previous.Height, $file)
+    Write-Host ("{0}: {1}x{2}, {3} visuals checked" -f $name, $previous.Width, $previous.Height, $areas.Count)
     $previous.Dispose()
 }
+New-Item -ItemType Directory -Force $target | Out-Null
+Move-Item (Join-Path $temporary "*.png") $target -Force
+Remove-Item $temporary
+Write-Host "Images saved in $target"
 [void](Select-ReportPage $window (Get-Content (Join-Path $pagesFolder "$($order[0])/page.json") -Raw -Encoding UTF8 | ConvertFrom-Json).displayName)

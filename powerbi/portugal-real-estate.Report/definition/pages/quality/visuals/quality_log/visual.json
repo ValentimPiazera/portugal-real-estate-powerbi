@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "quality_log",
   "position": {
     "x": 24,
     "y": 486,
     "z": 12000,
-    "height": 176,
     "width": 1232,
+    "height": 176,
     "tabOrder": 12000
   },
   "visual": {
@@ -143,12 +143,27 @@
                       "Entity": "fQuality"
                     }
                   },
-                  "Property": "flagged_likely_copy"
+                  "Property": "flagged_copy_between_sources"
                 }
               },
-              "queryRef": "fQuality.flagged_likely_copy",
-              "nativeQueryRef": "Likely copies",
-              "displayName": "Likely copies"
+              "queryRef": "fQuality.flagged_copy_between_sources",
+              "nativeQueryRef": "Copies",
+              "displayName": "Copies"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fQuality"
+                    }
+                  },
+                  "Property": "flagged_copy_within_source"
+                }
+              },
+              "queryRef": "fQuality.flagged_copy_within_source",
+              "nativeQueryRef": "Repeats",
+              "displayName": "Repeats"
             }
           ]
         }
@@ -270,7 +285,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -353,7 +368,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -367,7 +382,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -381,7 +396,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -395,7 +410,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -409,7 +424,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -423,7 +438,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -437,7 +452,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -451,7 +466,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
@@ -465,13 +480,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "118D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "fQuality.flagged_likely_copy"
+            "metadata": "fQuality.flagged_copy_between_sources"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "118D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fQuality.flagged_copy_within_source"
           }
         }
       ]
@@ -636,7 +665,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'One row per collection, in number of rows'"
+                  "Value": "'One row per collection, in number of rows. Copies: same listing in both sources. Repeats: same listing twice in one source'"
                 }
               }
             },

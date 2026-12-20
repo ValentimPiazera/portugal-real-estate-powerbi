@@ -1,18 +1,38 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "energy_matrix",
   "position": {
     "x": 656,
     "y": 174,
     "z": 12000,
-    "height": 488,
     "width": 600,
+    "height": 488,
     "tabOrder": 12000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dEnergyClass"
+                    }
+                  },
+                  "Property": "energy_certificate"
+                }
+              },
+              "queryRef": "dEnergyClass.energy_certificate",
+              "nativeQueryRef": "Class",
+              "displayName": "Class",
+              "active": true
+            }
+          ]
+        },
         "Columns": {
           "projections": [
             {
@@ -28,28 +48,8 @@
               },
               "queryRef": "fListings.construction_period",
               "nativeQueryRef": "Construction period",
-              "active": true,
-              "displayName": "Construction period"
-            }
-          ]
-        },
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dEnergyClass"
-                    }
-                  },
-                  "Property": "energy_certificate"
-                }
-              },
-              "queryRef": "dEnergyClass.energy_certificate",
-              "nativeQueryRef": "Energy class",
-              "active": true,
-              "displayName": "Energy class"
+              "displayName": "Construction period",
+              "active": true
             }
           ]
         },
@@ -173,7 +173,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -333,7 +333,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "90D"
+                  "Value": "78D"
                 }
               }
             }
@@ -347,7 +347,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "96D"
+                  "Value": "82D"
                 }
               }
             }

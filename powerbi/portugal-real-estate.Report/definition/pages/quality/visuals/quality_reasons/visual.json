@@ -117,7 +117,7 @@
             "maxMarginFactor": {
               "expr": {
                 "Literal": {
-                  "Value": "40L"
+                  "Value": "45L"
                 }
               }
             }
@@ -266,7 +266,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Why rows are left out of the counts. Latest collection. Copies stay in the data but are not counted'"
+                  "Value": "'Why rows are left out of the counts. Latest collection. Copies and repeats stay in the data but are not counted'"
                 }
               }
             }
@@ -419,7 +419,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Latest collection. Copies stay in the data but are not counted'"
+                  "Value": "'Latest collection. Copies and repeats stay in the data but are not counted'"
                 }
               }
             },

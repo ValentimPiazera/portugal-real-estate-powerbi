@@ -14,16 +14,17 @@ A reference guide to avoid wrong conclusions from this dataset. Every number com
 | Origin | Listings collected from several Portuguese real estate websites (which ones is not stated) |
 | License | MIT, according to the dataset page (checked on 2026-12-20). See the caveat in section 9 |
 
-## The 8 rules never to break
+## The 9 rules never to break
 
 1. **These are asking prices, not sale prices.** Never call them "market value" or compare them directly with Statistics Portugal (INE), which uses transaction values.
-2. **Count properties without the copies.** For any count, filter `likely_copy = FALSE`: about 22% of residential listings are the same property on two portals.
+2. **Count properties without the copies.** For any count, filter `likely_copy = FALSE`: about 22% of residential listings look like copies of another one.
 3. **Do not mix sources A and B without checking the effect.** Within the same region, source A has a price/m² 20% to 30% higher than source B.
 4. **Listing volume is not market size.** Regional coverage is very uneven: Viseu and Madeira are almost missing.
 5. **Trends only within the same slice.** A shift in the mix of sources or regions creates a fake trend. Compare changes by source.
 6. **Use the median, not the mean.** The raw data has prices up to €2 billion and the distribution is very skewed.
 7. **Do not show small slices.** Below 30 listings, a median is not reliable, and 39% of the municipality × type combinations fall below that.
-8. **Correlation is not causation.** A better energy certificate goes along with a higher price, but also with newer buildings and pricier regions.
+8. **Asking prices are not all recent.** The file keeps old listings. Among those with a date, 41% were published more than 12 months before the first collection.
+9. **Correlation is not causation.** A better energy certificate goes along with a higher price, but also with newer buildings and pricier regions.
 
 ## 1. What the dataset measures (and what it does not)
 
@@ -50,12 +51,13 @@ The dataset combines two data formats. The pipeline labels each row in the `infe
 
   | District | Source A (€/m²) | Source B (€/m²) |
   |---|---|---|
-  | Lisboa | 4,706 | 3,913 |
-  | Porto | 3,373 | 2,581 |
-  | Faro | 4,286 | 3,525 |
-  | Braga | 2,008 | 1,681 |
+  | Lisboa | 4,708 | 3,908 |
+  | Porto | 3,373 | 2,582 |
+  | Faro | 4,286 | 3,501 |
+  | Braga | 2,008 | 1,682 |
 
   It is unknown whether the gap comes from each portal's audience or from a different definition of area.
+- **Compare the sources with copies included,** as in the table above. Copies are dropped mostly from source B, so without them B only holds the listings that A does not have. In the history, use the `*_with_copies` columns to follow each source.
 - **`TotalRooms` means different things.** In source A it looks like the total number of rooms (the living room counts). In source B it is the Portuguese typology, where the number after the T is the number of bedrooms (T2 = 2 bedrooms, T0 = studio); its distribution matches source A's bedrooms. That is why `bedrooms` comes from `NumberOfBedrooms` in source A and from `TotalRooms` in source B. Since the T typology is the standard convention in Portugal, this reading is safe.
 - **Empty does not mean "no".** In source B, an empty `Garage` does not mean there is no garage: the source simply does not report it.
 
@@ -64,11 +66,12 @@ The dataset combines two data formats. The pipeline labels each row in the `infe
 | Kind | Count | Handling |
 |---|---|---|
 | Exactly identical rows | 11,979 (6.0% of the raw data) | Removed |
-| Likely the same property (same price, location, type and area) | 26,610 copies among the 119,821 clean residential listings (22%) | Kept and flagged in `likely_copy` |
+| Likely the same listing in both sources (same price, location, type and area) | 19,057 copies (16% of the 120,029 clean residential listings) | Kept, `likely_copy` is true and `copy_type` is `between_sources` |
+| Same values repeated within one source | 7,583 repeats (6%) | Kept, `likely_copy` is true and `copy_type` is `within_source` |
 
-Of the 21,646 groups of repeated listings, 18,226 involve both sources: the same property advertised on two portals. When there is a copy, the pipeline keeps the source A version, which is more complete.
+Of the 21,672 groups of repeated listings, 18,242 involve both sources: probably the same property advertised on two portals. When there is a copy, the pipeline keeps the source A version, which is more complete.
 
-**Limitation:** with no ID, the rule is approximate. Two identical flats in the same building, at the same price, become a "copy". The same property listed at slightly different prices on two portals is not detected.
+**Limitation:** with no ID, the rule is approximate. Two identical flats in the same building, at the same price, become a "copy". The largest group has 129 apartments in Paranhos (Porto) with the same price and area, all from source A: they can be reposts or units of one development. If every repeat within a source were a separate property, there would be 100,972 unique listings instead of 93,389. The same property listed at slightly different prices on two portals is not detected.
 
 ## 4. Geographic coverage
 
@@ -92,7 +95,7 @@ Of the 21,646 groups of repeated listings, 18,226 involve both sources: the same
 - **`LivingArea` is the reference:** it is filled for almost every residential listing.
 - **`TotalArea` may include the plot.** It equals the living area in only 42.5% of cases, is more than double in 10%, and more than 10 times larger in 2.7%. Example: a flat with 21,953 m² of total area and 42 m² of living area.
 - **There are impossible areas:** 8 negative values in `TotalArea`, 4 in `BuiltArea`, and 264 residential listings with zero living area.
-- The pipeline uses `LivingArea`, falls back to `TotalArea` only when the first is missing (5 cases), and drops areas outside 10 to 2,000 m².
+- The pipeline uses `LivingArea`, falls back to `TotalArea` when the first is missing or zero (259 cases), and drops areas outside 10 to 2,000 m².
 
 ### Bedrooms and bathrooms
 - **Bedrooms:** the origin depends on the source (section 2). Zero bedrooms is valid (T0, a studio), and values above 20 become empty.
@@ -103,7 +106,7 @@ Of the 21,646 groups of repeated listings, 18,226 involve both sources: the same
 ### Construction year (`ConstructionYear`)
 - Missing in 34% of the raw data and in 10% of the clean residential listings.
 - **Suspicious spikes:** 1937 has 7,049 listings, against 118 in 1936 and 394 in 1938. The years 1950 and 1951 have 3,485 and 5,579, against 200 to 300 in the neighboring years. These are probably default values from some portal.
-- **Do not read these years as construction booms.** To analyze age, use bands (before 1960, 1960 to 1990…) and mention the issue.
+- **Do not read these years as construction booms.** To analyze age, use bands (before 1960, 1960 to 1990…) and keep 1937, 1950 and 1951 apart: they are 73% of the listings dated before 1960. The dashboard shows them as "Suspicious".
 
 ### Energy certificate (`EnergyCertificate`)
 - **"NC" is the most common value:** 43% of the raw data and 20% of the unique clean residential listings. Its meaning is not documented: it could be "not certified", "exempt" or "not reported".
@@ -127,13 +130,13 @@ Of the 21,646 groups of repeated listings, 18,226 involve both sources: the same
 
 - The project's time series starts at the first collection. There is no reliable history before that.
 - **The row count does not measure the market.** Since it is unknown whether old listings leave the file, a growing row count does not mean a growing market.
-- **If a source stops being collected, the pipeline stops too.** A fall of more than 10% since the last collection, in the total or in either source, fails the run before anything is written. Smaller or gradual changes still pass: watch `share_source_a` in `metadata.csv`, where a jump signals a change in the collection, not in the market.
+- **If a source stops being collected, the pipeline stops too.** A fall of more than 10% since the last collection, in the total or in either source, or of more than 30% in a district or property type with at least 200 listings, fails the run before anything is written. Smaller or gradual changes still pass: watch `share_source_a` in `metadata.csv`, where a jump signals a change in the collection, not in the market.
 - **If the author stops updating,** the pipeline keeps running, just without new data. The "last collection" card in the dashboard shows this.
 - **The Kaggle metadata is out of date.** It declares coverage from 2018-08-04 to 2026-06-08, but the data has listings from 2014 to December 2026. Trust the data, not the card.
 
 ## 7. What the pipeline does with each issue
 
-In the first collection, the 198,224 raw rows became 119,821 residential listings, which correspond to 93,211 unique properties. Each collection records in `quality_log.csv` how many rows each step affected.
+In the first collection, the 198,224 raw rows became 120,029 residential listings, or 93,389 without copies. Each collection records in `quality_log.csv` how many rows each step affected.
 
 | Issue | Decision | Where |
 |---|---|---|
@@ -146,9 +149,9 @@ In the first collection, the 198,224 raw rows became 119,821 residential listing
 | Two sources | `inferred_source` column | `config.yaml` → `inferred_source` |
 | Ambiguous `TotalRooms` | Bedrooms by source | `config.yaml` → `columns.bedrooms` |
 | 0 bathrooms and absurd values | Become empty | `config.yaml` → `valid_ranges` |
-| Same property on two portals | Flagged, not removed | `possible_duplicate`, `likely_copy` |
+| Likely copies, between sources or within one | Flagged, not removed | `possible_duplicate`, `likely_copy`, `copy_type` |
 | Islands as districts | `region` column | `cleaning.py` |
-| Construction year spikes | **Not handled**, only documented | this document |
+| Construction year spikes | Own group in the dashboard, values kept in the data | `construction_period` in Power BI |
 | "NC" energy certificate | **Not handled**, its own category | this document |
 
 ## 8. Checklist before publishing a chart

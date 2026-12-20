@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 670,
-    "z": 13000,
+    "z": 14000,
     "width": 1232,
     "height": 48,
-    "tabOrder": 13000
+    "tabOrder": 14000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Likely copies across portals are excluded. Listing counts reflect what the portals cover, not market size.",
+                    "value": "The source file keeps old listings, so medians mix current and past prices. “Last 12 months” uses only source A, the one with publication dates. Likely copies are excluded, and counts reflect what the portals cover, not market size.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#56647A"

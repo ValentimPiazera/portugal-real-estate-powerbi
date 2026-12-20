@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "overview_price",
   "position": {
-    "x": 853.33,
+    "x": 912.57,
     "y": 80,
-    "z": 8000,
-    "width": 195.33,
+    "z": 9000,
+    "width": 165.71,
     "height": 82,
-    "tabOrder": 8000
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "card",
@@ -23,10 +23,10 @@
                       "Entity": "fListings"
                     }
                   },
-                  "Property": "Median Price"
+                  "Property": "Reliable Median Price"
                 }
               },
-              "queryRef": "fListings.Median Price",
+              "queryRef": "fListings.Reliable Median Price",
               "nativeQueryRef": "Median asking price",
               "displayName": "Median asking price"
             }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "20D"
                 }
               }
             },

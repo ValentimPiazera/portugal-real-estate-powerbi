@@ -1,7 +1,7 @@
 table fListings
 	lineageTag: 96930cc8-1aa2-441d-bf7e-afefd2acb0cc
 
-	/// Listings in the latest collection, without copies across portals.
+	/// Listings in the latest collection, without likely copies (same price, place, type and area).
 	measure 'Unique Listings' =
 			CALCULATE(
 			    COUNTROWS(fListings),
@@ -97,6 +97,38 @@ table fListings
 	measure 'Median Price m2 E to G' = CALCULATE([Reliable Median Price m2], KEEPFILTERS(dEnergyClass[class_group] = "E to G"))
 		formatString: #,0 €
 		lineageTag: 2970bfda-05bb-4363-ae1d-802cd9c64bab
+
+	/// Median asking price, blank when there are fewer than 30 listings.
+	measure 'Reliable Median Price' =
+			IF([Unique Listings] >= 30, [Median Price])
+		formatString: #,0 €
+		lineageTag: 6fc535b0-77ce-4111-a7fa-977cdf30776f
+
+	/// Median asking price per m2 of listings published in the 12 months before the latest collection. Source A only, because source B has no dates. Blank below 30 listings.
+	measure 'Median Price m2 Last 12 Months' =
+			VAR LatestCollection = CALCULATE(MAX(fListings[collection_date]), ALL(fListings))
+			VAR FirstDay = EDATE(LatestCollection, -12)
+			RETURN
+			    CALCULATE([Reliable Median Price m2], KEEPFILTERS(fListings[publish_date] > FirstDay))
+		formatString: #,0 €
+		lineageTag: 76b34be0-fc5d-4c7e-ac1c-ab285eb18d2f
+
+	/// Share of the dated listings published more than 12 months before the latest collection. Source A only.
+	measure 'Share Older Than 12 Months' =
+			VAR LatestCollection = CALCULATE(MAX(fListings[collection_date]), ALL(fListings))
+			VAR FirstDay = EDATE(LatestCollection, -12)
+			VAR Dated = CALCULATE([Unique Listings], KEEPFILTERS(NOT ISBLANK(fListings[publish_date])))
+			VAR Recent = CALCULATE([Unique Listings], KEEPFILTERS(fListings[publish_date] > FirstDay))
+			RETURN
+			    DIVIDE(Dated - Recent, Dated)
+		formatString: 0%
+		lineageTag: 7d3244f7-edac-42b7-a023-1b66fef22f2d
+
+	/// Median asking price per m2 with the likely copies included, blank below 30 listings. Use it to compare sources: copies are dropped mostly from source B.
+	measure 'Median Price m2 With Copies' =
+			IF(COUNTROWS(fListings) >= 30, MEDIAN(fListings[price_m2]))
+		formatString: #,0 €
+		lineageTag: fab9e46e-9900-423e-810f-2515a495abce
 
 	column collection_date
 		dataType: dateTime
@@ -243,15 +275,24 @@ table fListings
 
 		annotation SummarizationSetBy = User
 
-	/// Construction period. 1937, 1950 and 1951 have suspicious spikes, so Before 1960 is overstated.
+	column copy_type
+		dataType: string
+		lineageTag: ffa5fde8-07d5-4e25-80f9-683cd9b789d1
+		summarizeBy: none
+		sourceColumn: copy_type
+
+		annotation SummarizationSetBy = User
+
+	/// Construction period. 1937, 1950 and 1951 are probably portal defaults, so they have their own group.
 	column construction_period =
 			SWITCH(
 			    TRUE(),
-			    ISBLANK(fListings[construction_year]), "Not reported",
+			    ISBLANK(fListings[construction_year]), "No year",
+			    fListings[construction_year] IN { 1937, 1950, 1951 }, "Suspicious",
 			    fListings[construction_year] < 1960, "Before 1960",
 			    fListings[construction_year] < 1990, "1960–1989",
 			    fListings[construction_year] < 2010, "1990–2009",
-			    "2010 or later"
+			    "2010+"
 			)
 		dataType: string
 		lineageTag: 63039920-5bce-4a0a-8069-25624ae5489d
@@ -264,7 +305,8 @@ table fListings
 	column construction_period_order =
 			SWITCH(
 			    TRUE(),
-			    ISBLANK(fListings[construction_year]), 5,
+			    ISBLANK(fListings[construction_year]), 6,
+			    fListings[construction_year] IN { 1937, 1950, 1951 }, 5,
 			    fListings[construction_year] < 1960, 1,
 			    fListings[construction_year] < 1990, 2,
 			    fListings[construction_year] < 2010, 3,
@@ -339,7 +381,8 @@ table fListings
 				        {"longitude", type number},
 				        {"inferred_source", type text},
 				        {"possible_duplicate", type logical},
-				        {"likely_copy", type logical}
+				        {"likely_copy", type logical},
+				        {"copy_type", type text}
 				    })
 				in
 				    Source

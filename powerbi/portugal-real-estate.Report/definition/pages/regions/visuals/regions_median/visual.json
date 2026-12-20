@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "regions_median",
   "position": {
-    "x": 646,
+    "x": 646.0,
     "y": 80,
     "z": 7000,
     "width": 195.33,
@@ -23,10 +23,10 @@
                       "Entity": "fListings"
                     }
                   },
-                  "Property": "Median Price m2"
+                  "Property": "Reliable Median Price m2"
                 }
               },
-              "queryRef": "fListings.Median Price m2",
+              "queryRef": "fListings.Reliable Median Price m2",
               "nativeQueryRef": "Median price per m²",
               "displayName": "Median price per m²"
             }

@@ -28,8 +28,12 @@ def test_summary_skips_copies_and_has_sums(current):
     summary = collection_summary(current)
     assert summary["n_listings"].sum() == 3  # the copy is left out
     lisbon = summary[summary["district"] == "Lisboa"]
-    assert set(lisbon["inferred_source"]) == {"A"}
-    assert lisbon["sum_price"].item() / lisbon["sum_area"].item() == pytest.approx(2000)
+    a, b = (lisbon[lisbon["inferred_source"] == s].iloc[0] for s in ("A", "B"))
+    assert a["sum_price"] / a["sum_area"] == pytest.approx(2000)
+    # Source B only has a copy here: no unique listing, but it stays visible with copies
+    assert (b["n_listings"], b["sum_price"], b["n_with_copies"]) == (0, 0, 1)
+    assert b["sum_price_with_copies"] == 200_000
+    assert pd.isna(b["median_price_m2"]) and b["median_price_m2_with_copies"] == 2000
     assert summary["collection_date"].unique().tolist() == ["2027-01-05"]
 
 
@@ -42,6 +46,15 @@ def test_update_history_appends_and_replaces_same_date(current):
     redone = update_history(history, week2.assign(n_listings=99))
     assert len(redone) == len(history)
     assert (redone.loc[redone["collection_date"] == "2027-01-12", "n_listings"] == 99).all()
+
+
+def test_history_from_before_the_copy_columns_stays_empty(current):
+    new = collection_summary(current)
+    old = new.drop(columns=[c for c in new if c.endswith("with_copies")])
+    history = update_history(old.assign(collection_date="2026-12-20"), new)
+    before = history[history["collection_date"] == "2026-12-20"]
+    assert before["n_with_copies"].isna().all()
+    assert str(history["n_with_copies"].dtype) == "Int64"  # "3" in the CSV, not "3.0"
 
 
 def test_publication_weeks_start_on_monday(current):
