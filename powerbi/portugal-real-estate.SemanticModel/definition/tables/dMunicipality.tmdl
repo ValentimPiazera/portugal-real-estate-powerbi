@@ -8,12 +8,12 @@ table dMunicipality
 		formatString: #,0 €
 		lineageTag: 8da5cc22-52f7-4a7b-bd1b-38e0f4117969
 
-	/// How much the median asking price per m2 is above (or below) the sale price from INE. Blank below 30 listings or without an INE value. Not the same as a negotiation margin: the areas and periods are measured differently.
+	/// How much the median asking price per m2 is above (or below) the sale price from INE. Blank below 100 listings (the gap is noisier than a median alone) or without an INE value. Not a negotiation margin: the areas and periods are measured differently.
 	measure 'Asking vs Sold Gap' =
-			VAR Asking = [Reliable Median Price m2]
+			VAR Listings = [Unique Listings]
 			VAR Sold = [INE Sold Price m2]
 			RETURN
-			    IF(NOT ISBLANK(Asking) && NOT ISBLANK(Sold), DIVIDE(Asking, Sold) - 1)
+			    IF(Listings >= 100 && NOT ISBLANK(Sold), DIVIDE([Median Price m2], Sold) - 1)
 		formatString: +0%;-0%;0%
 		lineageTag: d8a4c5b4-4a5d-4f9a-b2ce-1af295706c85
 
@@ -22,7 +22,7 @@ table dMunicipality
 			MAX(dMunicipality[ine_period])
 		lineageTag: 14902fdd-b4b4-465f-a29f-fb30d9f366db
 
-	/// Municipalities with both a reliable asking median (30+ listings) and an INE sale price.
+	/// Municipalities with 100+ listings and an INE sale price.
 	measure 'Municipalities Compared' =
 			COUNTROWS(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Asking vs Sold Gap])))
 		formatString: #,0

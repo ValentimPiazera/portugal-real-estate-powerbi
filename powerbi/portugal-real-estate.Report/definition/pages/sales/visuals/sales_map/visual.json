@@ -266,7 +266,7 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "-15D"
+                  "Value": "-30D"
                 }
               }
             },
@@ -308,7 +308,7 @@
                             },
                             "value": {
                               "Literal": {
-                                "Value": "-0.3D"
+                                "Value": "-0.2D"
                               }
                             }
                           },
@@ -327,12 +327,12 @@
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#E2541F'"
+                                "Value": "'#C2410C'"
                               }
                             },
                             "value": {
                               "Literal": {
-                                "Value": "0.6D"
+                                "Value": "0.4D"
                               }
                             }
                           },
@@ -528,7 +528,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Orange: asking above sale price · Blue: below · Gray: under 30 listings or no INE value · Size: listings'"
+                  "Value": "'Orange: asking above sale price · Blue: below · Gray: under 100 listings or no INE value · Size: listings'"
                 }
               }
             },

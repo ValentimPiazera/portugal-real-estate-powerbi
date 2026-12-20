@@ -307,7 +307,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Largest gaps. Asking median against INE sale price, municipalities with 30+ listings'"
+                  "Value": "'Largest gaps. Asking median against INE sale price, municipalities with 100+ listings'"
                 }
               }
             }
@@ -460,7 +460,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Asking median against INE sale price, municipalities with 30+ listings'"
+                  "Value": "'Asking median against INE sale price, municipalities with 100+ listings'"
                 }
               }
             },

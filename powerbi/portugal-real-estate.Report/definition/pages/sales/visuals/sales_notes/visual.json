@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Not a negotiation margin: listings include some old ones, and the areas may be measured differently from INE. Only municipalities with 30+ listings are compared. Azores and Madeira are moved and not to scale.",
+                    "value": "Not a negotiation margin: listings include some old ones, and the areas may be measured differently from INE. Only municipalities with 100+ listings are compared. Azores and Madeira are moved and not to scale.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#56647A"
