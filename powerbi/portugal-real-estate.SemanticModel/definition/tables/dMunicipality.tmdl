@@ -1,0 +1,95 @@
+/// One row per municipality of the dataset, with INE's median sale price per m2 (CC BY 4.0).
+table dMunicipality
+	lineageTag: 26d02ef5-73c4-447a-a9ba-d065dc64200a
+
+	/// INE's median sale price per m2 in the last 12 months. Only for one municipality at a time.
+	measure 'INE Sold Price m2' =
+			IF(HASONEVALUE(dMunicipality[municipality]), MAX(dMunicipality[ine_sold_price_m2]))
+		formatString: #,0 €
+		lineageTag: 8da5cc22-52f7-4a7b-bd1b-38e0f4117969
+
+	/// How much the median asking price per m2 is above (or below) the sale price from INE. Blank below 30 listings or without an INE value. Not the same as a negotiation margin: the areas and periods are measured differently.
+	measure 'Asking vs Sold Gap' =
+			VAR Asking = [Reliable Median Price m2]
+			VAR Sold = [INE Sold Price m2]
+			RETURN
+			    IF(NOT ISBLANK(Asking) && NOT ISBLANK(Sold), DIVIDE(Asking, Sold) - 1)
+		formatString: +0%;-0%;0%
+		lineageTag: d8a4c5b4-4a5d-4f9a-b2ce-1af295706c85
+
+	/// Quarter of INE's sale prices, for titles and notes.
+	measure 'INE Period' =
+			MAX(dMunicipality[ine_period])
+		lineageTag: 14902fdd-b4b4-465f-a29f-fb30d9f366db
+
+	column municipality
+		dataType: string
+		isKey
+		lineageTag: d66357e2-88f6-4e21-b6ea-c268e8c6f20f
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	column district
+		dataType: string
+		lineageTag: 79ea1f5c-3797-4d7c-88f8-035f04474586
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: e0d3081f-41fe-4c10-b081-9a7653ae5289
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column ine_code
+		dataType: string
+		lineageTag: 7112e439-65f4-4ae2-a7db-1c7cd7288331
+		summarizeBy: none
+		sourceColumn: ine_code
+
+		annotation SummarizationSetBy = User
+
+	column ine_sold_price_m2
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 58f2e019-88dd-4968-bc73-60a47ce14415
+		summarizeBy: none
+		sourceColumn: ine_sold_price_m2
+
+		annotation SummarizationSetBy = User
+
+	column ine_period
+		dataType: string
+		lineageTag: 478bdc7c-750d-4cde-aa27-05d63600beb3
+		summarizeBy: none
+		sourceColumn: ine_period
+
+		annotation SummarizationSetBy = User
+
+	partition dMunicipality = m
+		mode: import
+		source =
+				let
+				    Columns = {
+				        {"municipality", type text},
+				        {"district", type text},
+				        {"region", type text},
+				        {"ine_code", type text},
+				        {"ine_sold_price_m2", type number},
+				        {"ine_period", type text}
+				    },
+				    // Before the first pipeline run with INE the file does not exist yet: the table
+				    // stays empty instead of breaking the refresh of the whole report
+				    Source = try fnReadGold("municipalities.csv", Columns)
+				        otherwise #table(List.Transform(Columns, each _{0}), {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

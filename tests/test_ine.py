@@ -1,0 +1,155 @@
+from datetime import date
+
+import pandas as pd
+import pytest
+
+from realestate import ine
+from realestate.pipeline import run
+
+PERIOD = "2.º Trimestre de 2026"
+META = [
+    {
+        "UltimoPeriodo": PERIOD,
+        "Dimensoes": {
+            "Categoria_Dim": [
+                {  # the real shape: one key per period, all in one block
+                    "Dim_Num1_S5A20261": [
+                        {"categ_cod": "S5A20261", "categ_dsg": "1.º Trimestre de 2026"}
+                    ],
+                    "Dim_Num1_S5A20262": [{"categ_cod": "S5A20262", "categ_dsg": PERIOD}],
+                },
+                {"Dim_Num2_PT": [{"categ_cod": "PT", "categ_dsg": "Portugal"}]},
+            ]
+        },
+    }
+]
+
+
+def _row(code, name, value=None, category="Total"):
+    row = {"geocod": code, "geodsg": name, "dim_3_t": category}
+    return row if value is None else {**row, "valor": value}
+
+
+DATA = [
+    {
+        "Dados": {
+            PERIOD: [
+                _row("PT", "Portugal", "2337"),  # the country: not a municipality
+                _row("1A01106", "Lisboa", "5192"),
+                _row("1A01106", "Lisboa", "5400", "Existentes"),  # only the total is used
+                _row("1500806", "Lagoa", "3371"),
+                _row("2004201", "Lagoa (R.A.A.)", "1975"),
+                _row("2004302", "Vila da Praia da Vitória", "1500"),
+                _row("1960907", "Guarda"),  # confidential: no value
+            ]
+        }
+    }
+]
+
+
+@pytest.fixture
+def answers(monkeypatch):
+    calls = []
+
+    def fake(url, *args, **kwargs):
+        calls.append(url)
+        return META if "pindicaMeta" in url else DATA
+
+    monkeypatch.setattr(ine, "_get_json", fake)
+    return calls
+
+
+def test_fetch_reads_the_latest_quarter(answers):
+    prices, period = ine.fetch_sale_prices("0012234")
+    assert period == "2026-Q2"
+    assert "Dim1=S5A20262" in answers[1]
+    assert prices["ine_code"].tolist() == ["1A01106", "1500806", "2004201", "2004302", "1960907"]
+    assert prices["ine_sold_price_m2"].iloc[0] == 5192
+    assert pd.isna(prices["ine_sold_price_m2"].iloc[-1])
+
+
+@pytest.mark.parametrize(
+    ("text", "label"), [("2.º Trimestre de 2026", "2026-Q2"), ("4.º Trimestre de 2019", "2019-Q4")]
+)
+def test_quarter_label(text, label):
+    assert ine.quarter_label(text) == label
+
+
+def test_unexpected_answer_is_an_ine_error(monkeypatch):
+    monkeypatch.setattr(ine, "_get_json", lambda url, *a, **k: [{"something": "else"}])
+    with pytest.raises(ine.IneError):
+        ine.fetch_sale_prices("0012234")
+
+
+def test_names_match_by_region_and_alias(answers):
+    prices, period = ine.fetch_sale_prices("0012234")
+    names = pd.DataFrame(
+        [
+            ("Lisboa", "Lisboa", "Mainland"),
+            ("Lagoa (Algarve)", "Faro", "Mainland"),
+            ("Lagoa (São Miguel)", "Ilha de São Miguel", "Azores"),
+            ("Praia da Vitória", "Ilha Terceira", "Azores"),
+            ("Guarda", "Guarda", "Mainland"),
+            ("Nowhere", "Lisboa", "Mainland"),
+        ],
+        columns=["municipality", "district", "region"],
+    )
+    table = ine.municipality_table(
+        names, prices, period, {"Praia da Vitória": "Vila da Praia da Vitória"}
+    )
+    codes = dict(zip(table["municipality"], table["ine_code"], strict=True))
+    assert codes["Lagoa (Algarve)"] == "1500806"
+    assert codes["Lagoa (São Miguel)"] == "2004201"
+    assert codes["Praia da Vitória"] == "2004302"
+    assert pd.isna(codes["Nowhere"])
+    guarda = table[table["municipality"] == "Guarda"].iloc[0]
+    assert guarda["ine_code"] == "1960907" and pd.isna(guarda["ine_sold_price_m2"])
+    assert set(table["ine_period"]) == {"2026-Q2"}
+
+
+def _write_source(folder, raw):
+    folder.mkdir(parents=True, exist_ok=True)
+    raw.to_csv(folder / "portugal_listinigs.csv", index=False)
+
+
+def test_pipeline_writes_municipalities_and_survives_ine_failures(tmp_path, cfg, raw, monkeypatch):
+    source = tmp_path / "kaggle"
+    _write_source(source, raw)
+    path = tmp_path / "data" / "gold" / "municipalities.csv"
+
+    # INE out of reach on the first run: the table exists, without prices
+    run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
+    first = pd.read_csv(path)
+    assert set(first["municipality"]) == {
+        "Lisboa",
+        "Porto",
+        "Évora",
+        "Funchal",
+        "Lagoa (São Miguel)",
+    }
+    assert first["ine_sold_price_m2"].isna().all()
+
+    # INE back on an unchanged file: the prices arrive without a new collection
+    monkeypatch.setattr(
+        ine, "_get_json", lambda url, *a, **k: META if "pindicaMeta" in url else DATA
+    )
+    assert run(cfg, tmp_path, date(2027, 1, 8), local_source=source) == "unchanged"
+    second = pd.read_csv(path).set_index("municipality")
+    assert second.loc["Lisboa", "ine_sold_price_m2"] == 5192
+    assert second.loc["Lagoa (São Miguel)", "ine_code"] == "2004201"
+
+    # INE down again: the last prices are kept
+    monkeypatch.setattr(
+        ine, "_get_json", lambda url, *a, **k: (_ for _ in ()).throw(ine.IneError("down"))
+    )
+    assert run(cfg, tmp_path, date(2027, 1, 12), local_source=source, force=True) == "updated"
+    third = pd.read_csv(path).set_index("municipality")
+    assert third.loc["Lisboa", "ine_sold_price_m2"] == 5192
+    assert third.loc["Lisboa", "ine_period"] == "2026-Q2"
+
+
+def test_skip_ine_never_calls_it(tmp_path, cfg, raw, answers):
+    source = tmp_path / "kaggle"
+    _write_source(source, raw)
+    run(cfg, tmp_path, date(2027, 1, 5), local_source=source, skip_ine=True)
+    assert answers == []

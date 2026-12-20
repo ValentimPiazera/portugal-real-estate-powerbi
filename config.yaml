@@ -83,5 +83,13 @@ safety:
   max_rise_group: 0.50
   min_group_size: 200
 
+# Official sale prices from INE (Statistics Portugal), joined by municipality in
+# data/gold/municipalities.csv. If INE cannot be reached, the last values are kept.
+ine:
+  sale_price_indicator: "0012234"  # median sale price per m2, last 12 months, quarterly
+  # Names written differently in the dataset and in INE (dataset name: INE name)
+  aliases:
+    "Praia da Vitória": "Vila da Praia da Vitória"
+
 storage:
   snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

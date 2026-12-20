@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from realestate import cleaning
+from realestate import cleaning, ine
 from realestate.aggregations import collection_summary, update_history, weekly_publications
 from realestate.cleaning import clean
 from realestate.config import Config, load_config
@@ -97,6 +97,36 @@ def _log_collection(path: Path, collection_date: date, fingerprint: str, rules: 
     _write_csv(row, path)
 
 
+def _update_municipalities(gold: Path, cfg: Config, skip_ine: bool) -> None:
+    """Rebuilds municipalities.csv: the dataset's municipalities with INE's sale prices.
+
+    A failure at INE never stops the collection: the last values downloaded are kept.
+    """
+    columns = ["municipality", "district", "region"]
+    files = [gold / "listings_current.csv", gold / "weekly_history.csv"]
+    tables = [pd.read_csv(f, usecols=columns) for f in files if f.exists()]
+    if not tables:
+        return
+    names = pd.concat(tables, ignore_index=True)
+    path = gold / "municipalities.csv"
+    prices = period = None
+    if cfg.ine_indicator and not skip_ine:
+        try:
+            prices, period = ine.fetch_sale_prices(cfg.ine_indicator)
+            log.info("INE sale prices for %s: %d municipalities", period, len(prices))
+        except ine.IneError as error:
+            log.warning("Keeping the last INE values: %s", error)
+    table = ine.municipality_table(names, prices, period, cfg.ine_aliases)
+    old = _read_csv(path)
+    if prices is None and old is not None:
+        kept = old.set_index("municipality")[ine.COLUMNS[3:]]
+        table = table[ine.COLUMNS[:3]].join(kept, on="municipality")
+    missing = table.loc[table["ine_code"].isna(), "municipality"].tolist()
+    if prices is not None and missing:
+        log.warning("Municipalities without a match in INE: %s", missing)
+    _write_csv(table, path)
+
+
 def _write_metadata(path: Path, state: dict) -> None:
     fields = [
         "dataset",
@@ -174,6 +204,7 @@ def run(
     local_source: Path | None = None,
     force: bool = False,
     accept_change: bool = False,
+    skip_ine: bool = False,
 ) -> str:
     """Runs the pipeline. Returns 'updated' or 'unchanged'."""
     p = _paths(root)
@@ -198,6 +229,7 @@ def run(
         )
         write_state(p["state"], state)
         _write_metadata(p["gold"] / "metadata.csv", state)
+        _update_municipalities(p["gold"], cfg, skip_ine)  # INE has its own quarterly calendar
         return "unchanged"
 
     listings, report = clean(read_raw(files, cfg), cfg)
@@ -225,6 +257,7 @@ def run(
     _write_csv(weekly_publications(current), gold / "weekly_publications.csv")
     _log_quality(gold / "quality_log.csv", collection_date, report)
     _log_collection(gold / "collections.csv", collection_date, fingerprint, _rules_version(cfg))
+    _update_municipalities(gold, cfg, skip_ine)
 
     state.update(
         last_hash=fingerprint,
@@ -264,12 +297,25 @@ def main(argv: list[str] | None = None) -> None:
         action="store_true",
         help="Accept a collection much smaller or larger than the last one (see safety).",
     )
+    parser.add_argument(
+        "--skip-ine",
+        action="store_true",
+        help="Do not download INE's sale prices (the last ones are kept).",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config(args.config)
     collection_date = args.date or datetime.now(UTC).date()
-    status = run(cfg, args.root, collection_date, args.local_source, args.force, args.accept_change)
+    status = run(
+        cfg,
+        args.root,
+        collection_date,
+        args.local_source,
+        args.force,
+        args.accept_change,
+        args.skip_ine,
+    )
     log.info("Final status: %s", status)
 
 

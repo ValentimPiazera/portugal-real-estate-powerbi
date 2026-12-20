@@ -77,6 +77,8 @@ class Config:
     max_drop_group: float = 0.30
     max_rise_group: float = 0.50
     min_group_size: int = 200
+    ine_indicator: str | None = None
+    ine_aliases: dict[str, str] = field(default_factory=dict)
 
     def source_columns_used(self) -> list[str]:
         """Every dataset column the config refers to (used for validation)."""
@@ -160,6 +162,8 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         if limits[name] <= 0:
             raise ConfigError(f"'safety.{name}' must be above 0 (0.20 = 20%): {limits[name]}")
 
+    ine = data.get("ine") or {}
+
     return Config(
         dataset=str(kaggle.get("dataset", "")),
         file=str(kaggle.get("file", "*.csv")),
@@ -176,4 +180,6 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         snapshots_to_keep=int((data.get("storage") or {}).get("snapshots_to_keep", 4)),
         **limits,
         min_group_size=int(safety.get("min_group_size", 200)),
+        ine_indicator=str(ine["sale_price_indicator"]) if ine.get("sale_price_indicator") else None,
+        ine_aliases={str(k): str(v) for k, v in (ine.get("aliases") or {}).items()},
     )

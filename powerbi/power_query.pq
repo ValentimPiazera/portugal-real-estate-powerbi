@@ -74,6 +74,29 @@ in
 
 
 // ---------------------------------------------------------------------
+// 3b) Query  ->  name: dMunicipality   (one row per municipality, with INE's sale price)
+// Median price per m2 of the homes actually sold in the last 12 months, from INE
+// (Statistics Portugal, CC BY 4.0). ine_period says which quarter it refers to.
+// Linked to fListings and fHistory by municipality.
+// ---------------------------------------------------------------------
+let
+    Columns = {
+        {"municipality", type text},
+        {"district", type text},
+        {"region", type text},
+        {"ine_code", type text},
+        {"ine_sold_price_m2", type number},
+        {"ine_period", type text}
+    },
+    // Before the first pipeline run with INE the file does not exist yet: the table
+    // stays empty instead of breaking the refresh of the whole report
+    Source = try fnReadGold("municipalities.csv", Columns)
+        otherwise #table(List.Transform(Columns, each _{0}), {})
+in
+    Source
+
+
+// ---------------------------------------------------------------------
 // 4) Query  ->  name: fHistory
 // One row per collection x region x district x municipality x type x source. Copies are left
 // out, except in the *_with_copies columns, which are the ones to compare sources with.

@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from realestate import ine
 from realestate.config import Config, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +26,16 @@ COLUMNS = [
     "PublishDate",
 ]
 NA = np.nan
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """Tests never call INE: a test that needs its answers passes them in."""
+
+    def blocked(url, *args, **kwargs):
+        raise ine.IneError(f"network disabled in tests: {url}")
+
+    monkeypatch.setattr(ine, "_get_json", blocked)
 
 
 @pytest.fixture

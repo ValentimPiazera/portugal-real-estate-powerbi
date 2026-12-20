@@ -48,7 +48,7 @@ flowchart LR
     S --> P[Power BI]
 ```
 
-GitHub Actions runs the pipeline every Monday and Thursday and commits the result to this repository.
+GitHub Actions runs the pipeline every Monday and Thursday and commits the result to this repository. Each run also downloads INE's latest quarter of sale prices; if INE cannot be reached, the last values are kept and the collection goes on.
 
 | Output in `data/gold/` | One row per | Used for |
 |---|---|---|
@@ -57,6 +57,7 @@ GitHub Actions runs the pipeline every Monday and Thursday and commits the resul
 | `weekly_publications.csv` | publication week, district and property type | pace of new listings (source A only) |
 | `quality_log.csv` | collection | rows affected by each cleaning step |
 | `collections.csv` | collection | file and cleaning rules that produced it |
+| `municipalities.csv` | municipality | INE's median sale price per m² (last 12 months), next to the asking prices |
 | `metadata.csv` | file | last update and share of each source |
 
 ## Design decisions
@@ -106,3 +107,5 @@ powershell -ExecutionPolicy Bypass -File scripts/capture_pages.ps1
 The code is released under the [MIT license](LICENSE). That license does not cover the data.
 
 The data comes from [Real Estate Listings in Portugal](https://www.kaggle.com/datasets/luvathoms/portugal-real-estate-2024), by Thomas Gaehtgens, published on Kaggle under the MIT license. The files in `data/` are derived from it. Another Kaggle user has asked whether that license covers the listings themselves, and the question was still open on 2026-12-20 ([details](docs/dataset_limitations.md#9-open-questions)). This is a non-commercial portfolio project.
+
+The sale prices by municipality come from [INE, Statistics Portugal](https://www.ine.pt) (indicator 0012234, median sale price per m² in the last 12 months), under the CC BY 4.0 license. They are joined to the asking prices without changing them.
