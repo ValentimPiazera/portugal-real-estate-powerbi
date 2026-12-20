@@ -1,0 +1,50 @@
+{
+  "name": "Portugal Real Estate",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#00B894",
+    "#F2A600",
+    "#EE7FAC",
+    "#008A17",
+    "#6A4CE2",
+    "#EC4647"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A41",
+  "tableAccent": "#257DE0",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2A41",
+      "fontSize": 12
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#56647A",
+      "fontSize": 9
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F2F57",
+      "fontSize": 22
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DDE5F0"
+              }
+            },
+            "radius": 10
+          }
+        ]
+      }
+    }
+  }
+}

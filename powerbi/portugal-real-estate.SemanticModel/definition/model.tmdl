@@ -20,4 +20,8 @@ ref table Metadata
 ref table dCalendar
 ref table dDistrict
 ref table dPropertyType
+ref table dEnergyClass
+ref table dCleaningStep
+
+ref cultureInfo en-US
 

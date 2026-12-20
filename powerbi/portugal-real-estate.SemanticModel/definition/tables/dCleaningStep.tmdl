@@ -1,0 +1,41 @@
+/// Reasons why a raw row is left out of the counts.
+table dCleaningStep
+	lineageTag: df6b1fdf-e281-48c4-a1f1-659ca970e40b
+
+	column reason
+		dataType: string
+		lineageTag: 66d31a3e-c145-4838-9152-5e90bdcac54b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [reason]
+		sortByColumn: step_order
+
+		annotation SummarizationSetBy = User
+
+	column step_order
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: c61282a8-45b3-4f8c-a0e0-401fa6bd66ba
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [step_order]
+
+		annotation SummarizationSetBy = User
+
+	partition dCleaningStep = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "reason", STRING, "step_order", INTEGER,
+				    {
+				        { "Not residential", 1 },
+				        { "Likely copy of another listing", 2 },
+				        { "Exact duplicate row", 3 },
+				        { "Price or area out of limits", 4 },
+				        { "No price, area or district", 5 },
+				        { "Outside Portugal", 6 }
+				    }
+				)
+

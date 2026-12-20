@@ -29,6 +29,75 @@ table fListings
 		formatString: #,0
 		lineageTag: 7fa31d94-cd04-4721-9de1-d5a96445fc8b
 
+	/// Median asking price per m2, blank when there are fewer than 30 listings.
+	measure 'Reliable Median Price m2' = IF([Unique Listings] >= 30, [Median Price m2])
+		formatString: #,0 €
+		lineageTag: 41a03803-e109-4c7e-8d45-dd2d97bf54d1
+
+	/// Median asking price, without copies.
+	measure 'Median Price' =
+			CALCULATE(
+			    MEDIAN(fListings[price]),
+			    KEEPFILTERS(fListings[likely_copy] = FALSE())
+			)
+		formatString: #,0 €
+		lineageTag: 2b2996f5-8313-46f7-bd15-2ff587ba91dc
+
+	/// Whether the number of listings supports a median. Below 30 the median is hidden.
+	measure 'Sample Size' =
+			VAR Listings = [Unique Listings]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Listings), BLANK(),
+			        Listings < 30, "✕ Too few",
+			        Listings < 100, "▲ Weak",
+			        "✓ Enough"
+			    )
+		lineageTag: 591b55cf-4eb5-4266-94bc-2b457f4836c1
+
+	/// Text color for Sample Size.
+	measure 'Sample Size Color' =
+			VAR Listings = [Unique Listings]
+			RETURN
+			    SWITCH(TRUE(), Listings < 30, "#B42324", Listings < 100, "#8A5A00", "#007A14")
+		isHidden
+		lineageTag: 28fb7bf4-822c-449b-92c6-9363f82d17d5
+
+	/// Districts and islands with at least 30 listings.
+	measure 'Districts With Enough Listings' = COUNTROWS(FILTER(VALUES(dDistrict[district]), [Unique Listings] >= 30))
+		formatString: 0
+		lineageTag: e868d010-5529-4f9c-a3a7-dbbe17914e6c
+
+	/// Municipalities with at least 30 listings.
+	measure 'Municipalities With Enough Listings' = COUNTROWS(FILTER(VALUES(fListings[municipality]), [Unique Listings] >= 30))
+		formatString: 0
+		lineageTag: 6133229c-4bad-4cc2-80ef-c5051a65c5e3
+
+	/// Helper for the cheapest municipalities: higher is cheaper, and blanks stay last.
+	measure 'Cheapest Rank' = DIVIDE(1, [Reliable Median Price m2])
+		isHidden
+		lineageTag: ab4589c0-521e-4804-bd52-f8df8cf64db8
+
+	/// Share of listings with the NC certificate, whose meaning is not documented.
+	measure 'Share Without Class' =
+			DIVIDE(
+			    CALCULATE([Unique Listings], KEEPFILTERS(dEnergyClass[energy_certificate] = "NC")),
+			    [Unique Listings]
+			)
+		formatString: 0.0%
+		lineageTag: a5ad033a-0620-43ed-aaa8-747664392a67
+
+	/// Median asking price per m2 of the best energy classes.
+	measure 'Median Price m2 A+ to B-' = CALCULATE([Reliable Median Price m2], KEEPFILTERS(dEnergyClass[class_group] = "A+ to B-"))
+		formatString: #,0 €
+		lineageTag: 4b53a5d5-0021-4fed-b79f-99a599208c28
+
+	/// Median asking price per m2 of the worst energy classes.
+	measure 'Median Price m2 E to G' = CALCULATE([Reliable Median Price m2], KEEPFILTERS(dEnergyClass[class_group] = "E to G"))
+		formatString: #,0 €
+		lineageTag: 2970bfda-05bb-4363-ae1d-802cd9c64bab
+
 	column collection_date
 		dataType: dateTime
 		formatString: Short Date
@@ -171,6 +240,78 @@ table fListings
 		lineageTag: 8c1f6249-418f-4904-9105-590afa0aaee8
 		summarizeBy: none
 		sourceColumn: likely_copy
+
+		annotation SummarizationSetBy = User
+
+	/// Construction period. 1937, 1950 and 1951 have suspicious spikes, so Before 1960 is overstated.
+	column construction_period =
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(fListings[construction_year]), "Not reported",
+			    fListings[construction_year] < 1960, "Before 1960",
+			    fListings[construction_year] < 1990, "1960–1989",
+			    fListings[construction_year] < 2010, "1990–2009",
+			    "2010 or later"
+			)
+		dataType: string
+		lineageTag: 63039920-5bce-4a0a-8069-25624ae5489d
+		summarizeBy: none
+		sortByColumn: construction_period_order
+
+		annotation SummarizationSetBy = User
+
+	/// Sort order of construction_period.
+	column construction_period_order =
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(fListings[construction_year]), 5,
+			    fListings[construction_year] < 1960, 1,
+			    fListings[construction_year] < 1990, 2,
+			    fListings[construction_year] < 2010, 3,
+			    4
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dba5858e-176b-4892-9b8d-23944efb0055
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	/// Asking price band, in euros. The bands do not have the same width.
+	column price_band =
+			SWITCH(
+			    TRUE(),
+			    fListings[price] < 100000, "< 100k",
+			    fListings[price] < 200000, "100–200k",
+			    fListings[price] < 300000, "200–300k",
+			    fListings[price] < 500000, "300–500k",
+			    fListings[price] < 1000000, "500k–1M",
+			    "1M +"
+			)
+		dataType: string
+		lineageTag: e004080f-4a51-485a-927d-d0c60032b064
+		summarizeBy: none
+		sortByColumn: price_band_order
+
+		annotation SummarizationSetBy = User
+
+	/// Sort order of price_band.
+	column price_band_order =
+			SWITCH(
+			    TRUE(),
+			    fListings[price] < 100000, 1,
+			    fListings[price] < 200000, 2,
+			    fListings[price] < 300000, 3,
+			    fListings[price] < 500000, 4,
+			    fListings[price] < 1000000, 5,
+			    6
+			)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba9155a2-8b99-4504-b07c-3b321c746c9e
+		summarizeBy: none
 
 		annotation SummarizationSetBy = User
 

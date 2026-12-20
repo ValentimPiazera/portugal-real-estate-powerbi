@@ -1,0 +1,651 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "flistings.price_band": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "price_band"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Asking price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.unique_listings": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Unique Listings"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Unique listings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Listings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.reliable_median_price_m2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Reliable Median Price m2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median price per m²": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.median_price_m2": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Median Price m2"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median price per m²": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.median_price": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Median Price"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median asking price": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.municipality": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "municipality"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Municipality": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.districts_with_enough_listings": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Districts With Enough Listings"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Districts with 30+ listings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.municipalities_with_enough_listings": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Municipalities With Enough Listings"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Municipalities with 30+": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.sample_size": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Sample Size"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Sample size": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.median_price_m2_a_to_b": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Median Price m2 A+ to B-"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median per m², A+ to B-": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.construction_period": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "construction_period"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Construction period": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.share_without_class": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Share Without Class"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Listings marked NC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.median_price_m2_e_to_g": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "Median Price m2 E to G"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median per m², E to G": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "flistings.inferred_source": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fListings",
+			          "ConceptualProperty": "inferred_source"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Source": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ddistrict.district": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dDistrict",
+			          "ConceptualProperty": "district"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "District": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "ddistrict.region": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dDistrict",
+			          "ConceptualProperty": "region"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Region": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dpropertytype.property_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dPropertyType",
+			          "ConceptualProperty": "property_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Property type": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "denergyclass.energy_certificate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dEnergyClass",
+			          "ConceptualProperty": "energy_certificate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Energy class": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.collection_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "collection_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Collection": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.raw_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "raw_rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Raw rows": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.removed_exact_duplicates": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "removed_exact_duplicates"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Exact duplicates": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.removed_keep_type": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "removed_keep_type"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Not residential": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.removed_out_of_bounds": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "removed_out_of_bounds"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Out of limits": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.removed_incomplete": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "removed_incomplete"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Incomplete": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.removed_exclude_district": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "removed_exclude_district"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outside Portugal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.final_rows": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "final_rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Clean listings": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.flagged_likely_copy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "flagged_likely_copy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Likely copies": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.raw_rows1": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "Raw Rows"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rows in the raw file": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fquality.rows_left_out": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fQuality",
+			          "ConceptualProperty": "Rows Left Out"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rows left out": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dcleaningstep.reason": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dCleaningStep",
+			          "ConceptualProperty": "reason"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Reason": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

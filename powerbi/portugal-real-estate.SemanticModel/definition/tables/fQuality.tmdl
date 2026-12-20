@@ -1,6 +1,39 @@
 table fQuality
 	lineageTag: 1f0c6df2-e526-4b43-9075-6e80cc97e6b9
 
+	/// Rows in the original file of the latest collection.
+	measure 'Raw Rows' =
+			VAR LatestCollection = MAX(fQuality[collection_date])
+			RETURN
+			    CALCULATE(
+			        SUM(fQuality[raw_rows]),
+			        KEEPFILTERS(fQuality[collection_date] = LatestCollection)
+			    )
+		formatString: #,0
+		lineageTag: e52920ca-e630-471b-9aa9-c88c60495598
+
+	/// Rows of the latest collection left out of the counts, by reason (dCleaningStep).
+	measure 'Rows Left Out' =
+			VAR LatestCollection = MAX(fQuality[collection_date])
+			RETURN
+			    CALCULATE(
+			        SUMX(
+			            dCleaningStep,
+			            SWITCH(
+			                dCleaningStep[step_order],
+			                1, SUM(fQuality[removed_keep_type]),
+			                2, SUM(fQuality[flagged_likely_copy]),
+			                3, SUM(fQuality[removed_exact_duplicates]),
+			                4, SUM(fQuality[removed_out_of_bounds]),
+			                5, SUM(fQuality[removed_incomplete]),
+			                6, SUM(fQuality[removed_exclude_district])
+			            )
+			        ),
+			        KEEPFILTERS(fQuality[collection_date] = LatestCollection)
+			    )
+		formatString: #,0
+		lineageTag: ee867f0d-5046-4d82-a5b5-af2beff8087a
+
 	column collection_date
 		dataType: dateTime
 		formatString: Short Date
@@ -14,7 +47,7 @@ table fQuality
 
 	column raw_rows
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: c2294e5f-63e8-4b14-a644-7545c67be5d9
 		summarizeBy: none
 		sourceColumn: raw_rows
@@ -23,7 +56,7 @@ table fQuality
 
 	column removed_exact_duplicates
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: b393666b-7071-4acb-81f8-f6cf2c5ea3c3
 		summarizeBy: none
 		sourceColumn: removed_exact_duplicates
@@ -32,7 +65,7 @@ table fQuality
 
 	column removed_keep_type
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: c182ee62-f8bf-44cb-8c81-5147a5b0484b
 		summarizeBy: none
 		sourceColumn: removed_keep_type
@@ -41,7 +74,7 @@ table fQuality
 
 	column removed_exclude_district
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 039cf243-3015-4f78-9413-cc7035f08b4d
 		summarizeBy: none
 		sourceColumn: removed_exclude_district
@@ -50,7 +83,7 @@ table fQuality
 
 	column area_m2_from_totalarea
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 36ab4553-820f-465c-a945-4f8ccb511512
 		summarizeBy: none
 		sourceColumn: area_m2_from_totalarea
@@ -59,7 +92,7 @@ table fQuality
 
 	column invalidated_bedrooms
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 0062c77b-2949-41cf-9579-efc463eae4ca
 		summarizeBy: none
 		sourceColumn: invalidated_bedrooms
@@ -68,7 +101,7 @@ table fQuality
 
 	column invalidated_bathrooms
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: e87df146-fb30-4d22-a766-1cb3c7b2276d
 		summarizeBy: none
 		sourceColumn: invalidated_bathrooms
@@ -77,7 +110,7 @@ table fQuality
 
 	column invalidated_construction_year
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 769d1b48-693e-4734-af01-eb20df2820e5
 		summarizeBy: none
 		sourceColumn: invalidated_construction_year
@@ -86,7 +119,7 @@ table fQuality
 
 	column removed_incomplete
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 09d5cccb-5123-4354-9472-19241a6b1650
 		summarizeBy: none
 		sourceColumn: removed_incomplete
@@ -95,7 +128,7 @@ table fQuality
 
 	column removed_out_of_bounds
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: ac7c3bbf-208c-459a-84d4-ff9b356f9a26
 		summarizeBy: none
 		sourceColumn: removed_out_of_bounds
@@ -104,7 +137,7 @@ table fQuality
 
 	column flagged_possible_duplicate
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 76f6cf6b-0bde-4995-ad9e-82fdfb8a479a
 		summarizeBy: none
 		sourceColumn: flagged_possible_duplicate
@@ -113,7 +146,7 @@ table fQuality
 
 	column flagged_likely_copy
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: f288f113-59e2-4645-9786-d1fd5efb8335
 		summarizeBy: none
 		sourceColumn: flagged_likely_copy
@@ -122,7 +155,7 @@ table fQuality
 
 	column final_rows
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: c1556d39-c4a3-4316-8efd-8c20177139e9
 		summarizeBy: none
 		sourceColumn: final_rows

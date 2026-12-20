@@ -24,7 +24,7 @@ Run the pipeline locally with `--root` pointing outside the repo, so local runs 
 - `src/realestate/snapshots.py`: Parquet snapshots, retention, `data/state.json`.
 - `src/realestate/pipeline.py`: orchestration and CLI.
 - `powerbi/power_query.pq`: Power Query (M) code. **Renaming or removing an output column breaks these queries and the dashboard: update this file in the same change.**
-- `powerbi/portugal-real-estate.pbip`: Power BI project (model in TMDL, report). It holds its own copy of the M code in `*.SemanticModel/definition/`: change both places together.
+- `powerbi/portugal-real-estate.pbip`: Power BI project (model in TMDL, report). It holds its own copy of the M code in `*.SemanticModel/definition/`: change both places together. Pages: Overview, Regions, Energy, Data quality. Charts hide medians below 30 listings through the `Reliable Median Price m2` measure. New cleaning steps or energy classes must be added to `dCleaningStep` (and the `Rows Left Out` measure) or `dEnergyClass`.
 - `docs/dataset_limitations.md`: dataset issues and interpretation rules. Read it before any analysis or cleaning change.
 
 ## Data flow and what not to touch
@@ -44,7 +44,7 @@ Run the pipeline locally with `--root` pointing outside the repo, so local runs 
 - No listing ID, so removed or repriced listings cannot be tracked.
 - Very weak coverage in Viseu, Madeira and parts of the Azores. Islands appear in `District`, hence the `region` column.
 - `ConstructionYear` has spikes at 1937, 1950 and 1951 (probably portal defaults); "NC" is the most common energy certificate and its meaning is undocumented.
-- Open decision: `bounds.price_min` is 10,000 € to drop rentals mixed in; raising it to 20,000 € is under consideration.
+- `bounds.price_min` stays at 10,000 € (decided on 2026-12-20): it drops the rentals mixed in, and the listings between 10,000 and 20,000 € are mostly low-priced houses (386 of 502). Changing it later would break the comparison with earlier collections.
 
 ## Conventions
 
@@ -57,7 +57,7 @@ Run the pipeline locally with `--root` pointing outside the repo, so local runs 
 
 1. Pipeline live: done (first collection on 2026-12-20).
 2. DAX study (PL-300 path on Microsoft Learn).
-3. Dashboard: Power Query connection, model (`dCalendar`, region/district and type dimensions), measures (median and weighted price/m², counts without copies), pages: overview, regions with coverage warning, energy certificate, data quality.
+3. Dashboard: model, measures and the four pages are done. A trend page waits for a few weeks of collections.
 4. Publish to the Power BI Service with scheduled refresh; README screenshots.
 5. PL-300 exam.
 

@@ -106,6 +106,32 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272,
+            "y": 86
+          },
+          "nodeIndex": "dCleaningStep",
+          "nodeLineageTag": "df6b1fdf-e281-48c4-a1f1-659ca970e40b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556,
+            "y": 74
+          },
+          "nodeIndex": "dEnergyClass",
+          "nodeLineageTag": "66c8ffc9-c1a7-4ba8-94bf-5fc42c3976f6",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

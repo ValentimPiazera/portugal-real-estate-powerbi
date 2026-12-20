@@ -4,6 +4,8 @@ A Power BI dashboard fed by a pipeline that runs on its own twice a week. It dow
 
 **Data:** [Real Estate Listings in Portugal](https://www.kaggle.com/datasets/luvathoms/portugal-real-estate-2024), by Thomas Gaehtgens, updated weekly on Kaggle. These are listings (asking prices) scraped from Portuguese real estate websites.
 
+> **Project status:** this project was vibe coded (built with an AI assistant) to get it working as fast as possible. Fixes, performance improvements and new features will be made by hand in the future.
+
 > Before analyzing, read **[docs/dataset_limitations.md](docs/dataset_limitations.md)**: the dataset mixes two sources, has about 22% of properties repeated across portals, and its regional coverage is uneven.
 
 ```
@@ -82,7 +84,13 @@ If the push fails with a 403 error, go to **Settings > Actions > General > Workf
 2. Publish to the Power BI Service. Under **Settings > Data source credentials**, use *Anonymous* authentication and *Public* privacy level.
 3. Schedule the refresh a few hours after the GitHub Actions run (Mondays and Thursdays).
 
-Suggested model: a calendar table (`dCalendar`, built in DAX) linked to `collection_date` in `fHistory`, plus region/district and property type dimensions linking the fact tables.
+The report has four pages:
+- **Overview:** price per m² by district and property type, and listings by price band.
+- **Regions:** every district and island with its sample size, and the most and least expensive municipalities.
+- **Energy:** price by energy class, alone and within the same construction period.
+- **Data quality:** what the pipeline leaves out, the price gap between the two sources and the log of each collection.
+
+Medians based on fewer than 30 listings are hidden. The model is a star schema: calendar, district, property type and energy class dimensions linked to the fact tables.
 
 ## Design decisions
 

@@ -49,6 +49,7 @@ table Metadata
 
 	column share_source_a
 		dataType: double
+		formatString: 0.0%
 		lineageTag: e93e8546-64f7-4774-863f-f2efd8e87658
 		summarizeBy: none
 		sourceColumn: share_source_a

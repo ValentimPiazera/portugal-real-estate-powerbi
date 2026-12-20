@@ -1,0 +1,53 @@
+/// Energy certificate classes, from best to worst. NC is kept apart: its meaning is not documented.
+table dEnergyClass
+	lineageTag: 66c8ffc9-c1a7-4ba8-94bf-5fc42c3976f6
+
+	column energy_certificate
+		dataType: string
+		lineageTag: 13af4363-859a-4228-adaf-4ed315a56c18
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [energy_certificate]
+		sortByColumn: class_order
+
+		annotation SummarizationSetBy = User
+
+	column class_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 81a4a00e-4c68-4f66-9e13-14e2adf4a656
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [class_order]
+
+		annotation SummarizationSetBy = User
+
+	column class_group
+		dataType: string
+		lineageTag: 053ab11e-ca5b-4b45-9121-64df6fe796ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [class_group]
+
+		annotation SummarizationSetBy = User
+
+	partition dEnergyClass = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "energy_certificate", STRING, "class_order", INTEGER, "class_group", STRING,
+				    {
+				        { "A+", 1, "A+ to B-" },
+				        { "A", 2, "A+ to B-" },
+				        { "B", 3, "A+ to B-" },
+				        { "B-", 4, "A+ to B-" },
+				        { "C", 5, "C to D" },
+				        { "D", 6, "C to D" },
+				        { "E", 7, "E to G" },
+				        { "F", 8, "E to G" },
+				        { "G", 9, "E to G" },
+				        { "NC", 10, "Not classified" }
+				    }
+				)
+
