@@ -266,7 +266,7 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "-30D"
+                  "Value": "-20D"
                 }
               }
             },
@@ -315,7 +315,7 @@
                           "mid": {
                             "color": {
                               "Literal": {
-                                "Value": "'#E9EDF2'"
+                                "Value": "'#D9DEE5'"
                               }
                             },
                             "value": {
@@ -344,7 +344,7 @@
                             },
                             "color": {
                               "Literal": {
-                                "Value": "'#C3CBD6'"
+                                "Value": "'#9AA6B6'"
                               }
                             }
                           }

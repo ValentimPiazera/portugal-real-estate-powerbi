@@ -3,7 +3,7 @@
 [![Update data](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/update-data.yml/badge.svg)](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/update-data.yml)
 [![CI](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/ci.yml/badge.svg)](https://github.com/ValentimPiazera/portugal-real-estate-powerbi/actions/workflows/ci.yml)
 
-How much have sellers been asking for homes across Portugal, and how far can the data be trusted? This project collects about 200,000 property listings, cleans them with Python and presents them in a four-page Power BI dashboard. The data updates itself through GitHub Actions.
+How much have sellers been asking for homes across Portugal, and how far can the data be trusted? This project collects about 200,000 property listings, cleans them with Python, compares them with official sale prices and presents them in a five-page Power BI dashboard. The data updates itself through GitHub Actions.
 
 > **Project status:** this project was vibe coded (built with an AI assistant) to get it working as fast as possible. Fixes, performance improvements and new features will be made by hand in the future.
 
@@ -17,16 +17,22 @@ Asking prices from the collection of 2026-12-20, with 93,389 unique residential 
 - **Apartments cost more per m² than houses, but mostly because of where they are.** The national medians are 3,576 € and 1,875 €, a ratio of 1.9. Within the same municipality, the typical ratio is 1.3.
 - **Better energy classes are listed at higher prices.** Classes A+ to B- have a median of 4,016 €/m², twice that of classes E to G, and the gap is similar among buildings from 2010 or later. This is not proof of cause: location and quality also differ.
 - **The two sources in the file have different price levels.** Within each of the six districts with the most listings, the median of one source is 19% to 31% higher. The reason is unknown, so trends have to be read by source.
+- **Sellers ask more than homes sell for, almost everywhere.** In 90% of the 157 municipalities with at least 100 listings, the median asking price per m² is above INE's median sale price, by 16% in the typical case and 28% in Lisboa. Read it as a gap, not as a negotiation margin: the listings include some old ones, and the areas may be measured differently.
 - **Many prices are not recent.** The file keeps old listings: of those with a publication date, 41% were published more than 12 months before the collection. The median of the last 12 months is 3,524 €/m², against 2,883 € for the whole file. Only one of the sources has dates, so the two figures do not cover the same listings.
 
 These are asking prices, not sale prices, and some regions are barely covered. The [dataset limitations](docs/dataset_limitations.md) explain what can and cannot be concluded.
 
 ## The dashboard
 
-| Regions | Energy certificate |
+| Asking vs sold | Regions |
 |---|---|
-| ![Regions page: districts with sample size, most and least expensive municipalities](docs/images/regions.png) | ![Energy page: price by energy class and construction period](docs/images/energy.png) |
-| Every district and island, with a warning when there are too few listings | Price by energy class, alone and within the same construction period |
+| ![Asking vs sold page: dot map of the gap between asking and sale prices by municipality, with the largest and smallest gaps](docs/images/sales.png) | ![Regions page: districts with sample size, most and least expensive municipalities](docs/images/regions.png) |
+| A dot map of the gap between asking prices and INE's sale prices, municipality by municipality | Every district and island, with a warning when there are too few listings |
+
+| Energy certificate |
+|---|
+| ![Energy page: price by energy class and construction period](docs/images/energy.png) |
+| Price by energy class, alone and within the same construction period |
 
 | Data quality |
 |---|
@@ -79,7 +85,8 @@ Python (pandas, PyArrow), pytest and Ruff, GitHub Actions, Power BI (Power Query
 ├── tests/             # unit tests and an end-to-end test
 ├── data/              # output tables, written by GitHub Actions
 ├── powerbi/           # Power BI project and commented queries
-├── scripts/           # dashboard screenshots
+├── reference/         # one map point per municipality (official boundaries)
+├── scripts/           # dashboard screenshots and the map points
 ├── docs/              # dataset limitations and images
 └── .github/workflows/ # scheduled update and CI
 ```
@@ -108,4 +115,4 @@ The code is released under the [MIT license](LICENSE). That license does not cov
 
 The data comes from [Real Estate Listings in Portugal](https://www.kaggle.com/datasets/luvathoms/portugal-real-estate-2024), by Thomas Gaehtgens, published on Kaggle under the MIT license. The files in `data/` are derived from it. Another Kaggle user has asked whether that license covers the listings themselves, and the question was still open on 2026-12-20 ([details](docs/dataset_limitations.md#9-open-questions)). This is a non-commercial portfolio project.
 
-The sale prices by municipality come from [INE, Statistics Portugal](https://www.ine.pt) (indicator 0012234, median sale price per m² in the last 12 months), under the CC BY 4.0 license. They are joined to the asking prices without changing them.
+The sale prices by municipality come from [INE, Statistics Portugal](https://www.ine.pt) (indicator 0012234, median sale price per m² in the last 12 months), under the CC BY 4.0 license. They are joined to the asking prices without changing them. The map points come from the [Carta Administrativa Oficial de Portugal (CAOP 2025)](https://www.dgterritorio.gov.pt), by Direção-Geral do Território, under the CC BY 4.0 license: one point per municipality, with the Azores and Madeira moved next to the mainland and not to scale.
