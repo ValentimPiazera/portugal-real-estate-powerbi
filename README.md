@@ -85,7 +85,7 @@ Python (pandas, PyArrow), pytest and Ruff, GitHub Actions, Power BI (Power Query
 ├── tests/             # unit tests and an end-to-end test
 ├── data/              # output tables, written by GitHub Actions
 ├── powerbi/           # Power BI project and commented queries
-├── reference/         # one map point per municipality (official boundaries)
+├── reference/         # map points and outline (official boundaries)
 ├── scripts/           # dashboard screenshots and the map points
 ├── docs/              # dataset limitations and images
 └── .github/workflows/ # scheduled update and CI
@@ -115,4 +115,4 @@ The code is released under the [MIT license](LICENSE). That license does not cov
 
 The data comes from [Real Estate Listings in Portugal](https://www.kaggle.com/datasets/luvathoms/portugal-real-estate-2024), by Thomas Gaehtgens, published on Kaggle under the MIT license. The files in `data/` are derived from it. Another Kaggle user has asked whether that license covers the listings themselves, and the question was still open on 2026-12-20 ([details](docs/dataset_limitations.md#9-open-questions)). This is a non-commercial portfolio project.
 
-The sale prices by municipality come from [INE, Statistics Portugal](https://www.ine.pt) (indicator 0012234, median sale price per m² in the last 12 months), under the CC BY 4.0 license. They are joined to the asking prices without changing them. The map points come from the [Carta Administrativa Oficial de Portugal (CAOP 2025)](https://www.dgterritorio.gov.pt), by Direção-Geral do Território, under the CC BY 4.0 license: one point per municipality, with the Azores and Madeira moved next to the mainland and not to scale.
+The sale prices by municipality come from [INE, Statistics Portugal](https://www.ine.pt) (indicator 0012234, median sale price per m² in the last 12 months), under the CC BY 4.0 license. They are joined to the asking prices without changing them. The map points and the outline of the coast and the districts come from the [Carta Administrativa Oficial de Portugal (CAOP 2025)](https://www.dgterritorio.gov.pt), by Direção-Geral do Território, under the CC BY 4.0 license, simplified for the map, with the Azores and Madeira moved next to the mainland and not to scale.

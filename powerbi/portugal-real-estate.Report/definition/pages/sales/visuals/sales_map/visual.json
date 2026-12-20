@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 174,
-    "z": 10000,
+    "z": 11000,
     "width": 560,
     "height": 488,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -179,14 +179,14 @@
             "start": {
               "expr": {
                 "Literal": {
-                  "Value": "-440D"
+                  "Value": "-450D"
                 }
               }
             },
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "175D"
                 }
               }
             }
@@ -220,14 +220,14 @@
             "start": {
               "expr": {
                 "Literal": {
-                  "Value": "-300D"
+                  "Value": "-310D"
                 }
               }
             },
             "end": {
               "expr": {
                 "Literal": {
-                  "Value": "275D"
+                  "Value": "285D"
                 }
               }
             }
@@ -388,25 +388,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -419,25 +401,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#DDE5F0'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
+                  "Value": "false"
                 }
               }
             }

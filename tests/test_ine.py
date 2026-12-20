@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -6,6 +7,7 @@ import pytest
 from realestate import ine
 from realestate.pipeline import run
 
+ROOT = Path(__file__).resolve().parents[1]
 PERIOD = "2.º Trimestre de 2026"
 META = [
     {
@@ -186,3 +188,12 @@ def test_every_municipality_of_the_points_file_is_unique(cfg):
     assert len(points) == 308  # 278 mainland, 19 Azores, 11 Madeira
     assert points["dtmn"].is_unique
     assert not points[["map_x", "map_y"]].isna().any().any()
+
+
+def test_map_outline_is_light_enough_for_a_scatter_chart():
+    outline = pd.read_csv(ROOT / "reference" / "map_outline.csv")
+    assert set(outline["layer"]) == {"coast", "district", "frame"}
+    assert outline["point_id"].is_unique
+    assert len(outline) < 3500  # the scatter chart samples above that
+    # the same plot frame as the municipality points and the axes of the dot map
+    assert outline["map_x"].between(-450, 175).all() and outline["map_y"].between(-310, 285).all()

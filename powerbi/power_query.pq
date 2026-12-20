@@ -100,6 +100,35 @@ in
 
 
 // ---------------------------------------------------------------------
+// 3c) Query  ->  name: dMapOutline   (points that draw the coast and the district limits)
+// Built by scripts/build_map_files.py from the official boundaries (CAOP 2025, DGT,
+// CC BY 4.0). Drawn under the dot map of the Asking vs sold page; no relationships.
+// ---------------------------------------------------------------------
+let
+    Columns = {
+        {"point_id", Int64.Type},
+        {"layer", type text},
+        {"map_x", type number},
+        {"map_y", type number}
+    },
+    // A static file of the repository (not written by the pipeline), so it is read
+    // from reference/ and not through fnReadGold. Empty if the file does not exist yet.
+    Source = try
+        let
+            Binary = Web.Contents(
+                "https://raw.githubusercontent.com",
+                [RelativePath = GitHubRepo & "/main/reference/map_outline.csv"]
+            ),
+            Csv = Csv.Document(Binary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+            WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true])
+        in
+            Table.TransformColumnTypes(WithHeaders, Columns, "en-US")
+        otherwise #table(List.Transform(Columns, each _{0}), {})
+in
+    Source
+
+
+// ---------------------------------------------------------------------
 // 4) Query  ->  name: fHistory
 // One row per collection x region x district x municipality x type x source. Copies are left
 // out, except in the *_with_copies columns, which are the ones to compare sources with.
