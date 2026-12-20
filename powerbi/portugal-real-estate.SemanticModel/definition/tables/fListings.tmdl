@@ -99,8 +99,7 @@ table fListings
 		lineageTag: 2970bfda-05bb-4363-ae1d-802cd9c64bab
 
 	/// Median asking price, blank when there are fewer than 30 listings.
-	measure 'Reliable Median Price' =
-			IF([Unique Listings] >= 30, [Median Price])
+	measure 'Reliable Median Price' = IF([Unique Listings] >= 30, [Median Price])
 		formatString: #,0 €
 		lineageTag: 6fc535b0-77ce-4111-a7fa-977cdf30776f
 
@@ -125,8 +124,7 @@ table fListings
 		lineageTag: 7d3244f7-edac-42b7-a023-1b66fef22f2d
 
 	/// Median asking price per m2 with the likely copies included, blank below 30 listings. Use it to compare sources: copies are dropped mostly from source B.
-	measure 'Median Price m2 With Copies' =
-			IF(COUNTROWS(fListings) >= 30, MEDIAN(fListings[price_m2]))
+	measure 'Median Price m2 With Copies' = IF(COUNTROWS(fListings) >= 30, MEDIAN(fListings[price_m2]))
 		formatString: #,0 €
 		lineageTag: fab9e46e-9900-423e-810f-2515a495abce
 
@@ -275,14 +273,6 @@ table fListings
 
 		annotation SummarizationSetBy = User
 
-	column copy_type
-		dataType: string
-		lineageTag: ffa5fde8-07d5-4e25-80f9-683cd9b789d1
-		summarizeBy: none
-		sourceColumn: copy_type
-
-		annotation SummarizationSetBy = User
-
 	/// Construction period. 1937, 1950 and 1951 are probably portal defaults, so they have their own group.
 	column construction_period =
 			SWITCH(
@@ -354,6 +344,14 @@ table fListings
 		formatString: 0
 		lineageTag: ba9155a2-8b99-4504-b07c-3b321c746c9e
 		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column copy_type
+		dataType: string
+		lineageTag: ffa5fde8-07d5-4e25-80f9-683cd9b789d1
+		summarizeBy: none
+		sourceColumn: copy_type
 
 		annotation SummarizationSetBy = User
 
