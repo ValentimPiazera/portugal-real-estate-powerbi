@@ -21,5 +21,6 @@ access_token
 
 # Personal files (kept locally, never published)
 personal/
+CLAUDE.md
 docs/limitacoes_dataset.md
 *.local.md

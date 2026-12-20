@@ -99,6 +99,8 @@ To refresh the screenshots on Windows, with Power BI Desktop installed:
 powershell -ExecutionPolicy Bypass -File scripts/capture_pages.ps1
 ```
 
-## Data and credits
+## License and data credits
+
+The code is released under the [MIT license](LICENSE). That license does not cover the data.
 
 The data comes from [Real Estate Listings in Portugal](https://www.kaggle.com/datasets/luvathoms/portugal-real-estate-2024), by Thomas Gaehtgens, published on Kaggle under the MIT license. The files in `data/` are derived from it. Another Kaggle user has asked whether that license covers the listings themselves, and the question was still open on 2026-12-20 ([details](docs/dataset_limitations.md#9-open-questions)). This is a non-commercial portfolio project.
