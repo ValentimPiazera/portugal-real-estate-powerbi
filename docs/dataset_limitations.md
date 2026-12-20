@@ -127,7 +127,7 @@ Of the 21,646 groups of repeated listings, 18,226 involve both sources: the same
 
 - The project's time series starts at the first collection. There is no reliable history before that.
 - **The row count does not measure the market.** Since it is unknown whether old listings leave the file, a growing row count does not mean a growing market.
-- **If source B stops being collected, nothing warns you,** because it has no dates. Watch `share_source_a` in `metadata.csv`: a sudden jump signals a change in the collection, not in the market.
+- **If a source stops being collected, the pipeline stops too.** A fall of more than 10% since the last collection, in the total or in either source, fails the run before anything is written. Smaller or gradual changes still pass: watch `share_source_a` in `metadata.csv`, where a jump signals a change in the collection, not in the market.
 - **If the author stops updating,** the pipeline keeps running, just without new data. The "last collection" card in the dashboard shows this.
 - **The Kaggle metadata is out of date.** It declares coverage from 2018-08-04 to 2026-06-08, but the data has listings from 2014 to December 2026. Trust the data, not the card.
 

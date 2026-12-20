@@ -90,6 +90,7 @@ Suggested model: a calendar table (`dCalendar`, built in DAX) linked to `collect
 - **Copies flagged, not deleted.** Removing copies across portals would be an irreversible decision based on an approximate rule. Flagging them allows comparing results with and without them.
 - **Aggregated history + 4 snapshots.** Since the Kaggle file accumulates listings and has no ID, storing the full dataset at every collection would repeat almost everything. The repository keeps a summary of every collection and only the last 4 full ones.
 - **Hash of the raw file.** Running twice a week never creates duplicate collections: if nothing changed, only the check is logged (which also produces a commit, keeping the schedule alive, since GitHub disables schedules in public repositories after 60 days without activity).
+- **A guard for the history.** If the listings of a source, or the total, fall by more than 10% since the last collection, the run fails and writes nothing: an incomplete file would look like a market drop. If the drop is real, run the workflow with `accept_drop`.
 - **Sums as well as medians.** `sum_price / sum_area` gives the weighted price/m² at any aggregation level. Medians are only valid at the table's grain.
 - **Auditable cleaning.** Every rule lives in `config.yaml` and every step counts the affected rows in `quality_log.csv`. In the first collection, 198,224 raw rows became 119,821 residential listings, or 93,211 unique properties.
 

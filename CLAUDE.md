@@ -8,7 +8,7 @@ The owner is a data science student building a portfolio. He is learning DAX and
 
 ```bash
 pip install -e ".[dev]"          # install (Python 3.11+)
-pytest                           # 37 tests, must stay green
+pytest                           # 40 tests, must stay green
 ruff check . && ruff format .    # lint/format, line length 100
 python -m realestate.pipeline --root /tmp/run --local-source path/to/csv_folder --date 2027-01-05
 ```
@@ -17,7 +17,7 @@ Run the pipeline locally with `--root` pointing outside the repo, so local runs 
 
 ## Architecture
 
-- `config.yaml`: every dataset-specific rule (column mapping, row filters, value replacements, valid ranges, bounds, duplicate key, snapshot retention). Change rules here, not in code.
+- `config.yaml`: every dataset-specific rule (column mapping, row filters, value replacements, valid ranges, bounds, duplicate key, drop limit, snapshot retention). Change rules here, not in code.
 - `src/realestate/ingest.py`: kagglehub download, raw file hash, CSV reading.
 - `src/realestate/cleaning.py`: `clean()` returns the clean DataFrame plus a report dict counting the rows affected by each step. Any new step must add its own count to the report.
 - `src/realestate/aggregations.py`: `collection_summary`, `update_history`, `weekly_publications`.
@@ -33,6 +33,7 @@ Run the pipeline locally with `--root` pointing outside the repo, so local runs 
 - `data/` is written only by the workflow. Do not edit or commit files there by hand.
 - `data/gold/weekly_history.csv` is the only long-term history (Kaggle keeps no old versions and only the last 4 snapshots are stored). Never delete it or regenerate it from scratch.
 - If the raw file hash is unchanged, the pipeline only refreshes `metadata.csv` and `state.json`. Use `--force` (or the workflow's `force` input) to reprocess.
+- If the total or either source falls by more than `safety.max_drop` since the last collection, the run fails before writing anything. Check the Kaggle file first; `--accept-drop` (workflow input `accept_drop`) accepts a real drop. `--force` does not skip this check.
 
 ## Dataset facts that drive the design
 

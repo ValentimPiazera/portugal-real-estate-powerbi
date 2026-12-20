@@ -72,6 +72,7 @@ class Config:
     bounds: Bounds = field(default_factory=Bounds)
     duplicate_key: tuple[str, ...] = ()
     snapshots_to_keep: int = 4
+    max_drop: float = 0.10
 
     def source_columns_used(self) -> list[str]:
         """Every dataset column the config refers to (used for validation)."""
@@ -142,6 +143,10 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         for col, mapping in (data.get("replace_values") or {}).items()
     }
 
+    max_drop = float((data.get("safety") or {}).get("max_drop", 0.10))
+    if not 0 <= max_drop < 1:
+        raise ConfigError(f"'safety.max_drop' must be from 0 to below 1 (0.10 = 10%): {max_drop}")
+
     return Config(
         dataset=str(kaggle.get("dataset", "")),
         file=str(kaggle.get("file", "*.csv")),
@@ -156,4 +161,5 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         bounds=Bounds(**(data.get("bounds") or {})),
         duplicate_key=tuple(data.get("likely_duplicate_key") or ()),
         snapshots_to_keep=int((data.get("storage") or {}).get("snapshots_to_keep", 4)),
+        max_drop=max_drop,
     )

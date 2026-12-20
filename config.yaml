@@ -69,5 +69,11 @@ bounds:
 # (the same property on two portals). They are flagged, not removed.
 likely_duplicate_key: ["price", "district", "municipality", "parish", "property_type", "area_m2"]
 
+# Incomplete downloads: the pipeline stops, without writing anything, when the listings
+# of a source (or the total) fall by more than this share since the last collection.
+# The file tends to accumulate listings, so a large fall is suspicious.
+safety:
+  max_drop: 0.10
+
 storage:
   snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

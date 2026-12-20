@@ -1,7 +1,8 @@
 """Entry point: python -m realestate.pipeline
 
-Flow: download from Kaggle -> check whether it changed -> clean -> save snapshot
--> update gold tables -> update state and metadata.
+Flow: download from Kaggle -> check whether it changed -> clean
+-> check for a suspicious drop -> save snapshot -> update gold tables
+-> update state and metadata.
 """
 
 from __future__ import annotations
@@ -26,6 +27,10 @@ from realestate.snapshots import (
 )
 
 log = logging.getLogger("realestate")
+
+
+class SuspiciousDropError(RuntimeError):
+    """The new collection is much smaller than the last one: probably an incomplete file."""
 
 
 def _paths(root: Path) -> dict[str, Path]:
@@ -77,12 +82,43 @@ def _write_metadata(path: Path, state: dict) -> None:
     _write_csv(pd.DataFrame([{f: state.get(f) for f in fields}]), path)
 
 
+def _count_by_source(total: int, share_a: float | None) -> dict[str, int]:
+    counts = {"total": total}
+    if share_a is not None:
+        counts["source A"] = round(total * share_a)
+        counts["source B"] = total - counts["source A"]
+    return counts
+
+
+def _check_drop(current: pd.DataFrame, share_a: float | None, state: dict, max_drop: float) -> None:
+    """Compares the listings with the last collection, in total and per source.
+
+    Checking each source matters: growth in one could hide the other disappearing.
+    """
+    if not state.get("n_current_listings"):
+        return  # first collection: nothing to compare with
+    before = _count_by_source(state["n_current_listings"], state.get("share_source_a"))
+    now = _count_by_source(len(current), share_a)
+    drops = [
+        f"{name}: {before[name]} -> {now.get(name, 0)} ({now.get(name, 0) / before[name] - 1:.1%})"
+        for name in before
+        if now.get(name, 0) < before[name] * (1 - max_drop)
+    ]
+    if drops:
+        raise SuspiciousDropError(
+            f"Listings fell by more than {max_drop:.0%} since the {state.get('last_collection')} "
+            f"collection: {'; '.join(drops)}. Nothing was written. If the drop is real, run again "
+            "with --accept-drop (or the workflow's accept_drop input)."
+        )
+
+
 def run(
     cfg: Config,
     root: Path,
     collection_date: date,
     local_source: Path | None = None,
     force: bool = False,
+    accept_drop: bool = False,
 ) -> str:
     """Runs the pipeline. Returns 'updated' or 'unchanged'."""
     p = _paths(root)
@@ -109,6 +145,10 @@ def run(
     if listings.empty:
         raise RuntimeError("No rows left after cleaning. Check config.yaml.")
 
+    share_a = (listings["inferred_source"] == "A").mean() if "inferred_source" in listings else None
+    if not accept_drop:
+        _check_drop(listings, share_a, state, cfg.max_drop)
+
     current = listings.copy()
     current.insert(0, "collection_date", pd.Timestamp(collection_date))
 
@@ -123,7 +163,6 @@ def run(
     _write_csv(weekly_publications(current), gold / "weekly_publications.csv")
     _log_quality(gold / "quality_log.csv", collection_date, report)
 
-    share_a = (current["inferred_source"] == "A").mean() if "inferred_source" in current else None
     state.update(
         last_hash=fingerprint,
         last_collection=collection_date.isoformat(),
@@ -153,12 +192,17 @@ def main(argv: list[str] | None = None) -> None:
         help="Collection date (YYYY-MM-DD). Default: today (UTC).",
     )
     parser.add_argument("--force", action="store_true", help="Process even if nothing changed.")
+    parser.add_argument(
+        "--accept-drop",
+        action="store_true",
+        help="Accept a collection much smaller than the last one (see safety.max_drop).",
+    )
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config(args.config)
     collection_date = args.date or datetime.now(UTC).date()
-    status = run(cfg, args.root, collection_date, args.local_source, args.force)
+    status = run(cfg, args.root, collection_date, args.local_source, args.force, args.accept_drop)
     log.info("Final status: %s", status)
 
 
