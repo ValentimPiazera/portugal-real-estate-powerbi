@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "regions_nav",
   "position": {
-    "x": 748,
+    "x": 636,
     "y": 14,
     "z": 3000,
-    "width": 508,
+    "width": 620,
     "height": 36,
     "tabOrder": 3000
   },
@@ -55,7 +55,7 @@
             "columnCount": {
               "expr": {
                 "Literal": {
-                  "Value": "4L"
+                  "Value": "5L"
                 }
               }
             },

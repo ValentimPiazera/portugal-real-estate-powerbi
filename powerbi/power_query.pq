@@ -77,7 +77,8 @@ in
 // 3b) Query  ->  name: dMunicipality   (one row per municipality, with INE's sale price)
 // Median price per m2 of the homes actually sold in the last 12 months, from INE
 // (Statistics Portugal, CC BY 4.0). ine_period says which quarter it refers to.
-// Linked to fListings and fHistory by municipality.
+// Linked to fListings and fHistory by municipality. map_x and map_y place each one on
+// the dot map (km, from the official boundaries; the islands are moved into boxes).
 // ---------------------------------------------------------------------
 let
     Columns = {
@@ -86,7 +87,9 @@ let
         {"region", type text},
         {"ine_code", type text},
         {"ine_sold_price_m2", type number},
-        {"ine_period", type text}
+        {"ine_period", type text},
+        {"map_x", type number},
+        {"map_y", type number}
     },
     // Before the first pipeline run with INE the file does not exist yet: the table
     // stays empty instead of breaking the refresh of the whole report

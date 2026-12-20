@@ -79,6 +79,7 @@ class Config:
     min_group_size: int = 200
     ine_indicator: str | None = None
     ine_aliases: dict[str, str] = field(default_factory=dict)
+    map_points: Path | None = None
 
     def source_columns_used(self) -> list[str]:
         """Every dataset column the config refers to (used for validation)."""
@@ -182,4 +183,6 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         min_group_size=int(safety.get("min_group_size", 200)),
         ine_indicator=str(ine["sale_price_indicator"]) if ine.get("sale_price_indicator") else None,
         ine_aliases={str(k): str(v) for k, v in (ine.get("aliases") or {}).items()},
+        # Relative to the folder of config.yaml, so it works from any working directory
+        map_points=Path(path).parent / ine["map_points"] if ine.get("map_points") else None,
     )

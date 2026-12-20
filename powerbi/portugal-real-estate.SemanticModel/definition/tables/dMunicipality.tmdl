@@ -22,6 +22,36 @@ table dMunicipality
 			MAX(dMunicipality[ine_period])
 		lineageTag: 14902fdd-b4b4-465f-a29f-fb30d9f366db
 
+	/// Municipalities with both a reliable asking median (30+ listings) and an INE sale price.
+	measure 'Municipalities Compared' =
+			COUNTROWS(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Asking vs Sold Gap])))
+		formatString: #,0
+		lineageTag: c2b50788-a3e0-476d-98d4-7ce711857e6e
+
+	/// Median of the asking vs sold gap across the compared municipalities.
+	measure 'Median Gap' =
+			MEDIANX(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Asking vs Sold Gap])), [Asking vs Sold Gap])
+		formatString: +0%;-0%;0%
+		lineageTag: 22003aab-b738-43cb-9d9f-3eae5f18a57e
+
+	/// Share of the compared municipalities where the asking median is above the sale price.
+	measure 'Share Asking Above Sale' =
+			DIVIDE(COUNTROWS(FILTER(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Asking vs Sold Gap])), [Asking vs Sold Gap] > 0)), [Municipalities Compared])
+		formatString: 0%
+		lineageTag: 4c2f47d5-c0d9-4a6e-84fc-3332800f1525
+
+	/// Asking vs sold gap in the municipality of Lisboa.
+	measure 'Gap in Lisboa' =
+			CALCULATE([Asking vs Sold Gap], dMunicipality[municipality] = "Lisboa")
+		formatString: +0%;-0%;0%
+		lineageTag: 81231ad5-25ec-4735-8251-030e5bd33c4d
+
+	/// Helper for the smallest gaps: higher is smaller, and blanks stay last.
+	measure 'Gap Low Rank' =
+			DIVIDE(1, 1 + [Asking vs Sold Gap])
+		isHidden
+		lineageTag: 61f05db4-1113-4f97-9f38-641e21084062
+
 	column municipality
 		dataType: string
 		isKey
@@ -72,6 +102,24 @@ table dMunicipality
 
 		annotation SummarizationSetBy = User
 
+	column map_x
+		dataType: double
+		formatString: 0.0
+		lineageTag: e27a3f3f-cc1a-4ca7-ae8b-c585a53c4bd6
+		summarizeBy: none
+		sourceColumn: map_x
+
+		annotation SummarizationSetBy = User
+
+	column map_y
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3e5adcc0-2181-43c0-b3bc-3e9fb8bbe587
+		summarizeBy: none
+		sourceColumn: map_y
+
+		annotation SummarizationSetBy = User
+
 	partition dMunicipality = m
 		mode: import
 		source =
@@ -82,7 +130,9 @@ table dMunicipality
 				        {"region", type text},
 				        {"ine_code", type text},
 				        {"ine_sold_price_m2", type number},
-				        {"ine_period", type text}
+				        {"ine_period", type text},
+				        {"map_x", type number},
+				        {"map_y", type number}
 				    },
 				    // Before the first pipeline run with INE the file does not exist yet: the table
 				    // stays empty instead of breaking the refresh of the whole report

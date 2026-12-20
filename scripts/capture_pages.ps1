@@ -114,7 +114,7 @@ function Get-VisualArea([string]$PageId) {
         $item = Get-Content $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
         $titleHeight = switch ($item.visual.visualType) {
             "card" { 0 }
-            { $_ -in "clusteredBarChart", "clusteredColumnChart" } { 48 }
+            { $_ -in "clusteredBarChart", "clusteredColumnChart", "scatterChart" } { 48 }
             { $_ -in "tableEx", "pivotTable" } { 80 }
             default { -1 }
         }

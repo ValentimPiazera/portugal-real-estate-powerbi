@@ -21,6 +21,7 @@ BASE = "https://www.ine.pt/ine/json_indicador"
 # INE codes start with 1 on the mainland, 2 in the Azores and 3 in Madeira
 REGION_BY_CODE = {"1": "Mainland", "2": "Azores", "3": "Madeira"}
 COLUMNS = ["municipality", "district", "region", "ine_code", "ine_sold_price_m2", "ine_period"]
+MAP_COLUMNS = ["map_x", "map_y"]
 
 
 class IneError(RuntimeError):
@@ -132,3 +133,27 @@ def municipality_table(
     out = out.merge(ine[["key", "region", "ine_code", "ine_sold_price_m2"]], how="left")
     out["ine_period"] = period
     return out[COLUMNS]
+
+
+def add_map_points(
+    table: pd.DataFrame, points: pd.DataFrame, aliases: dict[str, str]
+) -> pd.DataFrame:
+    """Adds map_x and map_y (km, for plotting) by name and region, like the INE match.
+
+    The name is tried first as in the dataset, then as its alias. It does not use INE's
+    code, so the map still works when INE cannot be reached.
+    """
+    known = points.assign(key=points["municipality"].map(match_key)).drop_duplicates(
+        ["key", "region"]
+    )
+    pairs = set(zip(known["key"], known["region"], strict=True))
+
+    def key(name: str, region: str) -> str:
+        plain = match_key(name)
+        return plain if (plain, region) in pairs else match_key(aliases.get(name, name))
+
+    keys = [key(n, r) for n, r in zip(table["municipality"], table["region"], strict=True)]
+    joined = table.assign(key=keys).merge(
+        known[["key", "region", *MAP_COLUMNS]], on=["key", "region"], how="left"
+    )
+    return joined.drop(columns="key")

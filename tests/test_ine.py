@@ -128,6 +128,7 @@ def test_pipeline_writes_municipalities_and_survives_ine_failures(tmp_path, cfg,
         "Lagoa (São Miguel)",
     }
     assert first["ine_sold_price_m2"].isna().all()
+    assert first["map_x"].notna().all()  # the map does not depend on INE
 
     # INE back on an unchanged file: the prices arrive without a new collection
     monkeypatch.setattr(
@@ -153,3 +154,35 @@ def test_skip_ine_never_calls_it(tmp_path, cfg, raw, answers):
     _write_source(source, raw)
     run(cfg, tmp_path, date(2027, 1, 5), local_source=source, skip_ine=True)
     assert answers == []
+
+
+def test_map_points_use_the_name_first_and_then_the_alias():
+    table = pd.DataFrame(
+        [
+            ("Lagoa (Algarve)", "Faro", "Mainland"),
+            ("Lagoa (São Miguel)", "Ilha de São Miguel", "Azores"),
+            ("Praia da Vitória", "Ilha Terceira", "Azores"),
+            ("Nowhere", "Lisboa", "Mainland"),
+        ],
+        columns=["municipality", "district", "region"],
+    )
+    points = pd.DataFrame(
+        [
+            ("0806", "Lagoa", "Mainland", -28.7, -281.4),
+            ("4201", "Lagoa", "Azores", -203.2, 151.9),
+            ("4302", "Praia da Vitória", "Azores", -267.2, 201.5),
+        ],
+        columns=["dtmn", "municipality", "region", "map_x", "map_y"],
+    )
+    out = ine.add_map_points(table, points, {"Praia da Vitória": "Vila da Praia da Vitória"})
+    x = dict(zip(out["municipality"], out["map_x"], strict=True))
+    assert x["Lagoa (Algarve)"] == -28.7 and x["Lagoa (São Miguel)"] == -203.2
+    assert x["Praia da Vitória"] == -267.2
+    assert pd.isna(x["Nowhere"])
+
+
+def test_every_municipality_of_the_points_file_is_unique(cfg):
+    points = pd.read_csv(cfg.map_points, dtype={"dtmn": str})
+    assert len(points) == 308  # 278 mainland, 19 Azores, 11 Madeira
+    assert points["dtmn"].is_unique
+    assert not points[["map_x", "map_y"]].isna().any().any()

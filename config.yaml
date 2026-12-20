@@ -90,6 +90,9 @@ ine:
   # Names written differently in the dataset and in INE (dataset name: INE name)
   aliases:
     "Praia da Vitória": "Vila da Praia da Vitória"
+  # One point per municipality for the dot map, built by scripts/build_municipality_points.py
+  # from the official boundaries (CAOP 2025, DGT, CC BY 4.0)
+  map_points: "reference/municipality_points.csv"
 
 storage:
   snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

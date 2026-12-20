@@ -1,0 +1,309 @@
+dtmn,municipality,region,map_x,map_y
+0101,Águeda,Mainland,-24.0,103.0
+0102,Albergaria-a-Velha,Mainland,-28.9,114.0
+0103,Anadia,Mainland,-26.4,87.3
+0104,Arouca,Mainland,-11.8,140.2
+0105,Aveiro,Mainland,-40.1,106.6
+0106,Castelo de Paiva,Mainland,-14.8,150.3
+0107,Espinho,Mainland,-41.3,147.5
+0108,Estarreja,Mainland,-37.6,121.4
+0109,Santa Maria da Feira,Mainland,-32.2,143.8
+0110,Ílhavo,Mainland,-48.4,104.8
+0111,Mealhada,Mainland,-26.8,75.5
+0112,Murtosa,Mainland,-45.4,121.5
+0113,Oliveira de Azeméis,Mainland,-29.8,131.1
+0114,Oliveira do Bairro,Mainland,-34.8,94.1
+0115,Ovar,Mainland,-41.6,135.4
+0116,São João da Madeira,Mainland,-30.1,136.6
+0117,Sever do Vouga,Mainland,-20.0,116.5
+0118,Vagos,Mainland,-47.5,92.9
+0119,Vale de Cambra,Mainland,-16.2,129.4
+0201,Aljustrel,Mainland,-5.6,-197.4
+0202,Almodôvar,Mainland,5.5,-243.5
+0203,Alvito,Mainland,8.0,-158.5
+0204,Barrancos,Mainland,94.8,-167.4
+0205,Beja,Mainland,24.2,-188.6
+0206,Castro Verde,Mainland,9.5,-219.1
+0207,Cuba,Mainland,20.7,-162.4
+0208,Ferreira do Alentejo,Mainland,-5.9,-174.7
+0209,Mértola,Mainland,40.8,-225.0
+0210,Moura,Mainland,67.2,-168.7
+0211,Odemira,Mainland,-38.9,-227.1
+0212,Ourique,Mainland,-10.0,-225.6
+0213,Serpa,Mainland,59.2,-189.6
+0214,Vidigueira,Mainland,36.3,-167.3
+0301,Amares,Mainland,-17.6,220.3
+0302,Barcelos,Mainland,-40.2,207.4
+0303,Braga,Mainland,-23.5,207.9
+0304,Cabeceiras de Basto,Mainland,15.0,206.9
+0305,Celorico de Basto,Mainland,8.1,192.7
+0306,Esposende,Mainland,-52.2,208.7
+0307,Fafe,Mainland,-1.2,200.1
+0308,Guimarães,Mainland,-16.6,199.5
+0309,Póvoa de Lanhoso,Mainland,-9.5,213.1
+0310,Terras de Bouro,Mainland,-5.4,229.5
+0311,Vieira do Minho,Mainland,2.7,217.1
+0312,Vila Nova de Famalicão,Mainland,-30.1,193.3
+0313,Vila Verde,Mainland,-27.7,222.3
+0314,Vizela,Mainland,-13.3,189.4
+0401,Alfândega da Fé,Mainland,98.2,188.0
+0402,Bragança,Mainland,115.0,233.6
+0403,Carrazeda de Ansiães,Mainland,67.5,174.5
+0404,Freixo de Espada à Cinta,Mainland,111.7,163.9
+0405,Macedo de Cavaleiros,Mainland,103.2,210.4
+0406,Miranda do Douro,Mainland,152.1,206.0
+0407,Mirandela,Mainland,82.6,207.6
+0408,Mogadouro,Mainland,126.4,185.6
+0409,Torre de Moncorvo,Mainland,98.5,167.5
+0410,Vila Flor,Mainland,80.9,183.9
+0411,Vimioso,Mainland,133.0,212.4
+0412,Vinhais,Mainland,87.5,240.7
+0501,Belmonte,Mainland,68.1,73.8
+0502,Castelo Branco,Mainland,49.6,21.8
+0503,Covilhã,Mainland,50.8,66.5
+0504,Fundão,Mainland,52.8,51.0
+0505,Idanha-a-Nova,Mainland,87.3,23.7
+0506,Oleiros,Mainland,21.0,29.6
+0507,Penamacor,Mainland,83.7,58.0
+0508,Proença-a-Nova,Mainland,23.3,5.6
+0509,Sertã,Mainland,3.1,18.8
+0510,Vila de Rei,Mainland,-1.0,1.9
+0511,Vila Velha de Ródão,Mainland,40.4,-0.1
+0601,Arganil,Mainland,13.0,61.3
+0602,Cantanhede,Mainland,-44.6,77.5
+0603,Coimbra,Mainland,-28.0,61.9
+0604,Condeixa-a-Nova,Mainland,-31.1,48.5
+0605,Figueira da Foz,Mainland,-56.5,55.9
+0606,Góis,Mainland,1.6,46.4
+0607,Lousã,Mainland,-8.4,51.1
+0608,Mira,Mainland,-52.2,86.5
+0609,Miranda do Corvo,Mainland,-17.9,49.1
+0610,Montemor-o-Velho,Mainland,-42.6,60.5
+0611,Oliveira do Hospital,Mainland,23.4,79.0
+0612,Pampilhosa da Serra,Mainland,17.9,44.8
+0613,Penacova,Mainland,-10.9,69.6
+0614,Penela,Mainland,-18.4,37.4
+0615,Soure,Mainland,-43.5,43.9
+0616,Tábua,Mainland,9.6,73.7
+0617,Vila Nova de Poiares,Mainland,-10.6,60.8
+0701,Alandroal,Mainland,65.2,-118.0
+0702,Arraiolos,Mainland,14.2,-98.8
+0703,Borba,Mainland,60.5,-94.0
+0704,Estremoz,Mainland,47.6,-91.1
+0705,Évora,Mainland,19.4,-123.6
+0706,Montemor-o-Novo,Mainland,-7.2,-112.7
+0707,Mora,Mainland,4.6,-83.5
+0708,Mourão,Mainland,79.7,-151.8
+0709,Portel,Mainland,34.4,-150.3
+0710,Redondo,Mainland,47.0,-116.7
+0711,Reguengos de Monsaraz,Mainland,55.5,-143.1
+0712,Vendas Novas,Mainland,-27.4,-113.2
+0713,Viana do Alentejo,Mainland,-4.4,-141.8
+0714,Vila Viçosa,Mainland,66.5,-100.6
+0801,Albufeira,Mainland,-7.2,-280.1
+0802,Alcoutim,Mainland,41.2,-251.4
+0803,Aljezur,Mainland,-59.8,-263.1
+0804,Castro Marim,Mainland,54.4,-264.8
+0805,Faro,Mainland,17.9,-290.2
+0806,Lagoa,Mainland,-28.7,-281.4
+0807,Lagos,Mainland,-54.0,-279.0
+0808,Loulé,Mainland,4.1,-272.4
+0809,Monchique,Mainland,-40.8,-261.6
+0810,Olhão,Mainland,28.7,-289.0
+0811,Portimão,Mainland,-40.1,-274.6
+0812,São Brás de Alportel,Mainland,21.5,-274.4
+0813,Silves,Mainland,-19.1,-266.9
+0814,Tavira,Mainland,39.3,-271.6
+0815,Vila do Bispo,Mainland,-65.4,-287.1
+0816,Vila Real de Santo António,Mainland,61.6,-275.1
+0901,Aguiar da Beira,Mainland,50.6,123.8
+0902,Almeida,Mainland,102.9,107.5
+0903,Celorico da Beira,Mainland,62.5,105.1
+0904,Figueira de Castelo Rodrigo,Mainland,97.9,136.6
+0905,Fornos de Algodres,Mainland,54.5,110.0
+0906,Gouveia,Mainland,45.6,92.3
+0907,Guarda,Mainland,77.0,97.2
+0908,Manteigas,Mainland,50.4,79.9
+0909,Mêda,Mainland,74.4,140.6
+0910,Pinhel,Mainland,86.9,123.9
+0911,Sabugal,Mainland,92.0,82.3
+0912,Seia,Mainland,37.5,79.4
+0913,Trancoso,Mainland,66.8,125.7
+0914,Vila Nova de Foz Côa,Mainland,78.7,154.0
+1001,Alcobaça,Mainland,-71.4,-11.3
+1002,Alvaiázere,Mainland,-23.0,16.4
+1003,Ansião,Mainland,-28.0,30.3
+1004,Batalha,Mainland,-51.4,-4.8
+1005,Bombarral,Mainland,-87.8,-43.1
+1006,Caldas da Rainha,Mainland,-81.5,-29.3
+1007,Castanheira de Pêra,Mainland,-6.1,38.8
+1008,Figueiró dos Vinhos,Mainland,-14.1,29.1
+1009,Leiria,Mainland,-54.7,15.0
+1010,Marinha Grande,Mainland,-71.0,13.8
+1011,Nazaré,Mainland,-77.8,-9.4
+1012,Óbidos,Mainland,-90.8,-32.7
+1013,Pedrógão Grande,Mainland,-4.9,30.5
+1014,Peniche,Mainland,-101.7,-36.1
+1015,Pombal,Mainland,-44.0,27.2
+1016,Porto de Mós,Mainland,-56.3,-11.9
+1101,Alenquer,Mainland,-79.2,-63.3
+1102,Arruda dos Vinhos,Mainland,-82.7,-76.5
+1103,Azambuja,Mainland,-66.6,-59.4
+1104,Cadaval,Mainland,-80.2,-47.1
+1105,Cascais,Mainland,-109.9,-104.3
+1106,Lisboa,Mainland,-88.4,-102.7
+1107,Loures,Mainland,-90.5,-89.5
+1108,Lourinhã,Mainland,-98.3,-46.2
+1109,Mafra,Mainland,-103.1,-77.6
+1110,Oeiras,Mainland,-99.0,-105.4
+1111,Sintra,Mainland,-105.9,-91.7
+1112,Sobral de Monte Agraço,Mainland,-89.3,-74.6
+1113,Torres Vedras,Mainland,-99.0,-61.4
+1114,Vila Franca de Xira,Mainland,-74.2,-83.6
+1115,Amadora,Mainland,-94.8,-100.3
+1116,Odivelas,Mainland,-91.6,-96.4
+1201,Alter do Chão,Mainland,34.5,-49.3
+1202,Arronches,Mainland,76.1,-61.9
+1203,Avis,Mainland,19.4,-65.3
+1204,Campo Maior,Mainland,94.3,-72.3
+1205,Castelo de Vide,Mainland,55.6,-21.2
+1206,Crato,Mainland,43.3,-39.8
+1207,Elvas,Mainland,80.1,-84.4
+1208,Fronteira,Mainland,43.7,-65.3
+1209,Gavião,Mainland,18.9,-24.3
+1210,Marvão,Mainland,66.7,-29.0
+1211,Monforte,Mainland,61.7,-70.9
+1212,Nisa,Mainland,37.7,-16.3
+1213,Ponte de Sor,Mainland,3.2,-54.0
+1214,Portalegre,Mainland,65.1,-43.7
+1215,Sousel,Mainland,34.2,-78.7
+1301,Amarante,Mainland,6.1,179.2
+1302,Baião,Mainland,13.1,166.7
+1303,Felgueiras,Mainland,-6.0,187.1
+1304,Gondomar,Mainland,-30.0,159.3
+1305,Lousada,Mainland,-10.5,180.2
+1306,Maia,Mainland,-41.7,174.4
+1307,Marco de Canaveses,Mainland,0.4,165.8
+1308,Matosinhos,Mainland,-45.1,172.7
+1309,Paços de Ferreira,Mainland,-20.5,180.1
+1310,Paredes,Mainland,-23.1,166.1
+1311,Penafiel,Mainland,-14.2,163.9
+1312,Porto,Mainland,-41.4,166.0
+1313,Póvoa de Varzim,Mainland,-51.5,194.5
+1314,Santo Tirso,Mainland,-26.8,182.5
+1315,Valongo,Mainland,-31.1,170.7
+1316,Vila do Conde,Mainland,-46.3,185.9
+1317,Vila Nova de Gaia,Mainland,-38.3,156.7
+1318,Trofa,Mainland,-36.4,181.6
+1401,Abrantes,Mainland,0.4,-25.4
+1402,Alcanena,Mainland,-47.2,-20.7
+1403,Almeirim,Mainland,-38.1,-55.4
+1404,Alpiarça,Mainland,-37.0,-47.6
+1405,Benavente,Mainland,-57.0,-87.0
+1406,Cartaxo,Mainland,-57.1,-59.0
+1407,Chamusca,Mainland,-22.3,-44.5
+1408,Constância,Mainland,-13.8,-27.3
+1409,Coruche,Mainland,-30.2,-81.2
+1410,Entroncamento,Mainland,-29.9,-22.4
+1411,Ferreira do Zêzere,Mainland,-17.1,6.2
+1412,Golegã,Mainland,-32.4,-31.0
+1413,Mação,Mainland,13.6,-6.6
+1414,Rio Maior,Mainland,-67.1,-35.0
+1415,Salvaterra de Magos,Mainland,-48.5,-68.8
+1416,Santarém,Mainland,-48.2,-37.8
+1417,Sardoal,Mainland,-0.5,-11.8
+1418,Tomar,Mainland,-19.8,-8.4
+1419,Torres Novas,Mainland,-36.9,-17.0
+1420,Vila Nova da Barquinha,Mainland,-25.5,-20.4
+1421,Ourém,Mainland,-37.3,2.2
+1501,Alcácer do Sal,Mainland,-34.8,-144.5
+1502,Alcochete,Mainland,-73.1,-101.8
+1503,Almada,Mainland,-92.6,-115.9
+1504,Barreiro,Mainland,-79.6,-114.4
+1505,Grândola,Mainland,-48.8,-155.7
+1506,Moita,Mainland,-75.4,-112.8
+1507,Montijo,Mainland,-43.1,-102.4
+1508,Palmela,Mainland,-57.4,-115.4
+1509,Santiago do Cacém,Mainland,-32.5,-191.9
+1510,Seixal,Mainland,-85.2,-118.3
+1511,Sesimbra,Mainland,-86.0,-129.6
+1512,Setúbal,Mainland,-66.6,-127.4
+1513,Sines,Mainland,-54.2,-193.1
+1601,Arcos de Valdevez,Mainland,-18.2,248.4
+1602,Caminha,Mainland,-53.3,242.4
+1603,Melgaço,Mainland,-5.3,263.3
+1604,Monção,Mainland,-23.5,262.1
+1605,Paredes de Coura,Mainland,-35.8,249.4
+1606,Ponte da Barca,Mainland,-15.8,237.4
+1607,Ponte de Lima,Mainland,-36.6,230.9
+1608,Valença,Mainland,-39.2,258.2
+1609,Viana do Castelo,Mainland,-52.5,227.8
+1610,Vila Nova de Cerveira,Mainland,-48.0,250.0
+1701,Alijó,Mainland,55.5,180.4
+1702,Boticas,Mainland,32.0,224.3
+1703,Chaves,Mainland,57.0,229.3
+1704,Mesão Frio,Mainland,22.7,165.7
+1705,Mondim de Basto,Mainland,20.5,192.0
+1706,Montalegre,Mainland,23.0,232.0
+1707,Murça,Mainland,55.8,195.4
+1708,Peso da Régua,Mainland,24.9,169.2
+1709,Ribeira de Pena,Mainland,29.1,206.6
+1710,Sabrosa,Mainland,45.0,179.6
+1711,Santa Marta de Penaguião,Mainland,28.1,172.7
+1712,Valpaços,Mainland,65.2,216.2
+1713,Vila Pouca de Aguiar,Mainland,44.4,205.2
+1714,Vila Real,Mainland,30.9,181.4
+1801,Armamar,Mainland,37.5,158.1
+1802,Carregal do Sal,Mainland,13.2,87.9
+1803,Castro Daire,Mainland,15.5,137.5
+1804,Cinfães,Mainland,2.1,151.5
+1805,Lamego,Mainland,26.7,155.9
+1806,Mangualde,Mainland,33.1,102.3
+1807,Moimenta da Beira,Mainland,40.5,143.1
+1808,Mortágua,Mainland,-10.1,83.4
+1809,Nelas,Mainland,24.0,94.9
+1810,Oliveira de Frades,Mainland,-8.4,116.5
+1811,Penalva do Castelo,Mainland,40.1,111.9
+1812,Penedono,Mainland,60.8,146.7
+1813,Resende,Mainland,15.3,156.2
+1814,Santa Comba Dão,Mainland,1.8,81.2
+1815,São João da Pesqueira,Mainland,60.8,160.0
+1816,São Pedro do Sul,Mainland,2.6,129.3
+1817,Sátão,Mainland,39.1,123.3
+1818,Sernancelhe,Mainland,52.4,138.9
+1819,Tabuaço,Mainland,48.0,158.0
+1820,Tarouca,Mainland,30.2,149.9
+1821,Tondela,Mainland,-0.9,97.3
+1822,Vila Nova de Paiva,Mainland,31.8,132.0
+1823,Viseu,Mainland,19.7,113.4
+1824,Vouzela,Mainland,-1.3,111.8
+3101,Calheta,Madeira,-352.0,-239.8
+3102,Câmara de Lobos,Madeira,-336.3,-245.9
+3103,Funchal,Madeira,-331.5,-247.5
+3104,Machico,Madeira,-321.2,-242.2
+3105,Ponta do Sol,Madeira,-344.8,-244.0
+3106,Porto Moniz,Madeira,-348.9,-235.6
+3107,Ribeira Brava,Madeira,-340.4,-245.7
+3108,Santa Cruz,Madeira,-325.0,-247.4
+3109,Santana,Madeira,-330.2,-239.3
+3110,São Vicente,Madeira,-338.6,-238.3
+3201,Porto Santo,Madeira,-287.9,-213.8
+4101,Vila do Porto,Azores,-186.6,113.7
+4201,Lagoa,Azores,-203.2,151.9
+4202,Nordeste,Azores,-191.1,155.7
+4203,Ponta Delgada,Azores,-211.1,155.9
+4204,Povoação,Azores,-192.7,153.1
+4205,Ribeira Grande,Azores,-199.3,155.5
+4206,Vila Franca do Campo,Azores,-198.9,152.2
+4301,Angra do Heroísmo,Azores,-272.1,200.6
+4302,Praia da Vitória,Azores,-267.2,201.5
+4401,Santa Cruz da Graciosa,Azores,-300.9,217.1
+4501,Calheta de São Jorge,Azores,-297.8,194.6
+4502,Velas,Azores,-306.9,199.1
+4601,Lajes do Pico,Azores,-308.5,186.2
+4602,Madalena,Azores,-319.1,188.9
+4603,São Roque do Pico,Azores,-313.7,189.4
+4701,Horta,Azores,-328.1,193.5
+4801,Lajes das Flores,Azores,-427.0,235.9
+4802,Santa Cruz das Flores,Azores,-426.0,238.1
+4901,Corvo,Azores,-422.4,249.2

@@ -121,6 +121,12 @@ def _update_municipalities(gold: Path, cfg: Config, skip_ine: bool) -> None:
     if prices is None and old is not None:
         kept = old.set_index("municipality")[ine.COLUMNS[3:]]
         table = table[ine.COLUMNS[:3]].join(kept, on="municipality")
+    if cfg.map_points and cfg.map_points.exists():
+        points = pd.read_csv(cfg.map_points, dtype={"dtmn": str})
+        table = ine.add_map_points(table, points, cfg.ine_aliases)
+        without = table.loc[table["map_x"].isna(), "municipality"].tolist()
+        if without:
+            log.warning("Municipalities without a map point: %s", without)
     missing = table.loc[table["ine_code"].isna(), "municipality"].tolist()
     if prices is not None and missing:
         log.warning("Municipalities without a match in INE: %s", missing)
