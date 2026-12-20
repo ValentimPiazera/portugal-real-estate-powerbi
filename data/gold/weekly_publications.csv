@@ -443,7 +443,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-02-12,Mainland,Évora,House,2,1379.16
 2024-02-19,Azores,Ilha de São Miguel,House,1,1012.27
 2024-02-19,Mainland,Aveiro,House,4,2021.91
-2024-02-19,Mainland,Braga,Apartment,8,4016.6
+2024-02-19,Mainland,Braga,Apartment,9,4051.72
 2024-02-19,Mainland,Braga,House,6,1376.92
 2024-02-19,Mainland,Castelo Branco,House,5,481.48
 2024-02-19,Mainland,Coimbra,Apartment,2,2269.88
@@ -770,6 +770,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-05-13,Mainland,Viana do Castelo,House,2,1363.8
 2024-05-13,Mainland,Vila Real,House,4,1838.26
 2024-05-13,Mainland,Évora,House,3,2301.59
+2024-05-20,Azores,Ilha de Santa Maria,House,1,1078.12
 2024-05-20,Azores,Ilha de São Miguel,House,1,1861.11
 2024-05-20,Mainland,Aveiro,Apartment,3,2212.96
 2024-05-20,Mainland,Aveiro,House,7,727.27
@@ -793,7 +794,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-05-20,Mainland,Porto,House,7,1472.22
 2024-05-20,Mainland,Santarém,House,5,1307.19
 2024-05-20,Mainland,Setúbal,Apartment,8,2494.18
-2024-05-20,Mainland,Setúbal,House,6,3100.28
+2024-05-20,Mainland,Setúbal,House,7,2580.65
 2024-05-20,Mainland,Vila Real,House,10,1169.05
 2024-05-20,Mainland,Évora,Apartment,1,2902.17
 2024-05-20,Mainland,Évora,House,1,1250.0
@@ -819,13 +820,13 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-05-27,Mainland,Lisboa,Studio,1,3636.36
 2024-05-27,Mainland,Portalegre,House,1,1465.52
 2024-05-27,Mainland,Porto,Apartment,20,2818.74
-2024-05-27,Mainland,Porto,House,10,2055.54
+2024-05-27,Mainland,Porto,House,11,1911.76
 2024-05-27,Mainland,Porto,Studio,6,4807.69
 2024-05-27,Mainland,Santarém,House,5,2093.22
 2024-05-27,Mainland,Setúbal,Apartment,10,2492.15
 2024-05-27,Mainland,Setúbal,House,4,3139.05
 2024-05-27,Mainland,Vila Real,House,2,1320.44
-2024-05-27,Mainland,Évora,House,2,1496.74
+2024-05-27,Mainland,Évora,House,3,1893.49
 2024-06-03,Mainland,Aveiro,Apartment,3,2439.02
 2024-06-03,Mainland,Aveiro,House,9,1747.5
 2024-06-03,Mainland,Beja,Apartment,1,1916.67
@@ -904,7 +905,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-06-17,Mainland,Porto,Apartment,16,4493.46
 2024-06-17,Mainland,Porto,House,10,1211.65
 2024-06-17,Mainland,Santarém,Apartment,3,1444.44
-2024-06-17,Mainland,Santarém,House,3,1805.56
+2024-06-17,Mainland,Santarém,House,4,1319.44
 2024-06-17,Mainland,Setúbal,Apartment,12,2542.77
 2024-06-17,Mainland,Setúbal,House,9,2633.93
 2024-06-17,Mainland,Viana do Castelo,House,3,744.19
@@ -923,11 +924,11 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-06-24,Mainland,Castelo Branco,House,7,459.18
 2024-06-24,Mainland,Coimbra,Apartment,4,1835.37
 2024-06-24,Mainland,Coimbra,House,3,1780.82
-2024-06-24,Mainland,Faro,Apartment,19,4154.93
+2024-06-24,Mainland,Faro,Apartment,21,4111.11
 2024-06-24,Mainland,Faro,House,6,2129.94
 2024-06-24,Mainland,Guarda,House,6,556.27
 2024-06-24,Mainland,Leiria,Apartment,5,2760.77
-2024-06-24,Mainland,Leiria,House,13,1520.0
+2024-06-24,Mainland,Leiria,House,14,1423.72
 2024-06-24,Mainland,Lisboa,Apartment,42,4258.24
 2024-06-24,Mainland,Lisboa,House,24,3357.69
 2024-06-24,Mainland,Portalegre,Apartment,1,474.59
@@ -943,7 +944,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-07-01,Azores,Ilha de Santa Maria,House,1,1288.14
 2024-07-01,Mainland,Aveiro,Apartment,17,2798.17
 2024-07-01,Mainland,Aveiro,House,7,1983.47
-2024-07-01,Mainland,Beja,House,3,990.0
+2024-07-01,Mainland,Beja,House,4,770.0
 2024-07-01,Mainland,Braga,Apartment,6,2743.36
 2024-07-01,Mainland,Braga,House,10,1833.74
 2024-07-01,Mainland,Bragança,House,3,633.33
@@ -974,7 +975,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-07-08,Mainland,Braga,House,12,1251.26
 2024-07-08,Mainland,Bragança,House,1,1797.39
 2024-07-08,Mainland,Castelo Branco,Apartment,1,833.0
-2024-07-08,Mainland,Castelo Branco,House,3,1006.1
+2024-07-08,Mainland,Castelo Branco,House,4,969.15
 2024-07-08,Mainland,Coimbra,Apartment,8,1699.64
 2024-07-08,Mainland,Coimbra,House,11,2000.0
 2024-07-08,Mainland,Faro,Apartment,12,4132.35
@@ -984,7 +985,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-07-08,Mainland,Leiria,House,6,2151.24
 2024-07-08,Mainland,Lisboa,Apartment,48,3401.4
 2024-07-08,Mainland,Lisboa,House,12,2218.6
-2024-07-08,Mainland,Portalegre,House,3,1312.12
+2024-07-08,Mainland,Portalegre,House,4,1125.98
 2024-07-08,Mainland,Porto,Apartment,17,2669.64
 2024-07-08,Mainland,Porto,House,20,2327.31
 2024-07-08,Mainland,Santarém,Apartment,3,1686.75
@@ -1007,7 +1008,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-07-15,Mainland,Coimbra,Apartment,14,3942.84
 2024-07-15,Mainland,Coimbra,House,10,1207.14
 2024-07-15,Mainland,Faro,Apartment,16,3975.26
-2024-07-15,Mainland,Faro,House,4,2549.55
+2024-07-15,Mainland,Faro,House,5,2666.67
 2024-07-15,Mainland,Guarda,House,2,371.03
 2024-07-15,Mainland,Leiria,Apartment,3,2681.82
 2024-07-15,Mainland,Leiria,House,3,1312.5
@@ -1067,7 +1068,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-07-29,Mainland,Castelo Branco,House,12,834.62
 2024-07-29,Mainland,Coimbra,Apartment,7,2926.83
 2024-07-29,Mainland,Coimbra,House,7,895.35
-2024-07-29,Mainland,Faro,Apartment,25,4929.58
+2024-07-29,Mainland,Faro,Apartment,26,4881.46
 2024-07-29,Mainland,Faro,House,11,3648.92
 2024-07-29,Mainland,Guarda,Apartment,3,1151.32
 2024-07-29,Mainland,Guarda,House,3,722.73
@@ -1093,6 +1094,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-08-05,Azores,Ilha de Santa Maria,House,1,938.97
 2024-08-05,Mainland,Aveiro,Apartment,5,2008.06
 2024-08-05,Mainland,Aveiro,House,6,1262.84
+2024-08-05,Mainland,Beja,Apartment,1,1389.02
 2024-08-05,Mainland,Beja,House,2,396.28
 2024-08-05,Mainland,Braga,Apartment,39,3413.19
 2024-08-05,Mainland,Braga,House,13,1489.03
@@ -1165,7 +1167,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-08-19,Mainland,Coimbra,Apartment,8,2414.11
 2024-08-19,Mainland,Coimbra,House,7,1666.67
 2024-08-19,Mainland,Faro,Apartment,9,1821.18
-2024-08-19,Mainland,Faro,House,10,1273.21
+2024-08-19,Mainland,Faro,House,11,1875.0
 2024-08-19,Mainland,Guarda,Duplex,1,1064.94
 2024-08-19,Mainland,Guarda,House,4,742.84
 2024-08-19,Mainland,Leiria,Apartment,3,1578.31
@@ -1306,7 +1308,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-09-16,Mainland,Porto,Duplex,2,6045.7
 2024-09-16,Mainland,Porto,House,20,2367.28
 2024-09-16,Mainland,Santarém,Apartment,7,1602.56
-2024-09-16,Mainland,Santarém,House,11,1682.93
+2024-09-16,Mainland,Santarém,House,12,1480.48
 2024-09-16,Mainland,Setúbal,Apartment,17,2735.29
 2024-09-16,Mainland,Setúbal,Duplex,1,2052.94
 2024-09-16,Mainland,Setúbal,House,13,2669.64
@@ -1383,7 +1385,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-10-07,Mainland,Leiria,House,13,1659.66
 2024-10-07,Mainland,Lisboa,Apartment,126,4803.06
 2024-10-07,Mainland,Lisboa,Duplex,1,5458.82
-2024-10-07,Mainland,Lisboa,House,29,3794.12
+2024-10-07,Mainland,Lisboa,House,30,3850.18
 2024-10-07,Mainland,Portalegre,Apartment,3,831.85
 2024-10-07,Mainland,Portalegre,House,5,549.45
 2024-10-07,Mainland,Porto,Apartment,74,2692.76
@@ -1423,7 +1425,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-10-14,Mainland,Santarém,Apartment,17,2101.77
 2024-10-14,Mainland,Santarém,House,14,1347.4
 2024-10-14,Mainland,Setúbal,Apartment,43,2629.13
-2024-10-14,Mainland,Setúbal,House,18,3160.82
+2024-10-14,Mainland,Setúbal,House,19,3174.27
 2024-10-14,Mainland,Viana do Castelo,Apartment,4,2236.36
 2024-10-14,Mainland,Viana do Castelo,Duplex,1,1931.82
 2024-10-14,Mainland,Viana do Castelo,House,6,1491.66
@@ -1485,7 +1487,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-10-28,Mainland,Guarda,House,2,946.78
 2024-10-28,Mainland,Leiria,Apartment,5,2857.14
 2024-10-28,Mainland,Leiria,House,16,1627.22
-2024-10-28,Mainland,Lisboa,Apartment,153,3787.88
+2024-10-28,Mainland,Lisboa,Apartment,154,3832.72
 2024-10-28,Mainland,Lisboa,Duplex,1,5466.1
 2024-10-28,Mainland,Lisboa,House,40,2698.02
 2024-10-28,Mainland,Portalegre,House,9,903.61
@@ -1495,7 +1497,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-10-28,Mainland,Santarém,House,21,1333.33
 2024-10-28,Mainland,Setúbal,Apartment,35,2831.33
 2024-10-28,Mainland,Setúbal,Duplex,1,2677.42
-2024-10-28,Mainland,Setúbal,House,19,3608.25
+2024-10-28,Mainland,Setúbal,House,20,3627.04
 2024-10-28,Mainland,Viana do Castelo,House,5,1000.0
 2024-10-28,Mainland,Vila Real,Apartment,1,2371.79
 2024-10-28,Mainland,Vila Real,House,3,653.15
@@ -1553,7 +1555,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-11-11,Mainland,Leiria,House,10,1523.55
 2024-11-11,Mainland,Lisboa,Apartment,167,4187.5
 2024-11-11,Mainland,Lisboa,Duplex,1,12058.82
-2024-11-11,Mainland,Lisboa,House,31,2629.63
+2024-11-11,Mainland,Lisboa,House,32,2696.93
 2024-11-11,Mainland,Portalegre,Apartment,1,1891.89
 2024-11-11,Mainland,Portalegre,House,5,1291.04
 2024-11-11,Mainland,Porto,Apartment,59,2588.24
@@ -1596,7 +1598,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-11-18,Mainland,Porto,Studio,1,4950.0
 2024-11-18,Mainland,Santarém,Apartment,8,1496.66
 2024-11-18,Mainland,Santarém,House,13,2236.84
-2024-11-18,Mainland,Setúbal,Apartment,46,2649.78
+2024-11-18,Mainland,Setúbal,Apartment,47,2650.0
 2024-11-18,Mainland,Setúbal,Duplex,1,2265.15
 2024-11-18,Mainland,Setúbal,House,27,2420.38
 2024-11-18,Mainland,Viana do Castelo,House,4,1494.05
@@ -1690,7 +1692,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-12-09,Mainland,Santarém,Apartment,9,1454.55
 2024-12-09,Mainland,Santarém,House,12,1397.1
 2024-12-09,Mainland,Setúbal,Apartment,36,2474.88
-2024-12-09,Mainland,Setúbal,House,13,2500.0
+2024-12-09,Mainland,Setúbal,House,14,2500.0
 2024-12-09,Mainland,Viana do Castelo,Apartment,2,1660.36
 2024-12-09,Mainland,Viana do Castelo,House,9,3347.11
 2024-12-09,Mainland,Vila Real,House,6,606.82
@@ -1740,7 +1742,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2024-12-23,Mainland,Guarda,Apartment,1,714.29
 2024-12-23,Mainland,Guarda,House,5,600.0
 2024-12-23,Mainland,Leiria,House,5,1956.52
-2024-12-23,Mainland,Lisboa,Apartment,41,4621.21
+2024-12-23,Mainland,Lisboa,Apartment,42,4593.94
 2024-12-23,Mainland,Lisboa,House,9,3391.96
 2024-12-23,Mainland,Portalegre,Apartment,1,1486.49
 2024-12-23,Mainland,Portalegre,House,1,1212.12
@@ -1827,7 +1829,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2025-01-13,Mainland,Leiria,Duplex,2,1803.8
 2025-01-13,Mainland,Leiria,House,7,1607.14
 2025-01-13,Mainland,Lisboa,Apartment,131,4817.07
-2025-01-13,Mainland,Lisboa,House,38,3438.74
+2025-01-13,Mainland,Lisboa,House,39,3295.45
 2025-01-13,Mainland,Portalegre,Apartment,3,1289.47
 2025-01-13,Mainland,Portalegre,House,4,903.5
 2025-01-13,Mainland,Porto,Apartment,46,3103.6
@@ -1890,7 +1892,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2025-01-27,Mainland,Leiria,Apartment,2,1877.88
 2025-01-27,Mainland,Leiria,House,6,1339.02
 2025-01-27,Mainland,Lisboa,Apartment,62,4028.32
-2025-01-27,Mainland,Lisboa,House,25,3582.55
+2025-01-27,Mainland,Lisboa,House,26,3496.24
 2025-01-27,Mainland,Portalegre,House,3,1609.68
 2025-01-27,Mainland,Porto,Apartment,25,3125.0
 2025-01-27,Mainland,Porto,House,20,2311.11
@@ -2119,6 +2121,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2025-04-21,Mainland,Setúbal,House,1,3253.97
 2025-04-21,Mainland,Viana do Castelo,House,1,1797.04
 2025-04-21,Mainland,Vila Real,House,1,1525.42
+2025-04-21,Mainland,Évora,House,1,353.54
 2025-04-28,Mainland,Aveiro,Apartment,1,3178.57
 2025-04-28,Mainland,Aveiro,House,4,1666.08
 2025-04-28,Mainland,Beja,House,1,1800.0
@@ -3126,7 +3129,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-01-26,Mainland,Viana do Castelo,House,5,1387.96
 2026-01-26,Mainland,Vila Real,Apartment,2,2464.58
 2026-01-26,Mainland,Vila Real,House,2,1330.91
-2026-01-26,Mainland,Évora,House,1,1445.08
+2026-01-26,Mainland,Évora,House,2,1347.54
 2026-02-02,Mainland,Aveiro,Apartment,4,4659.94
 2026-02-02,Mainland,Aveiro,House,3,3529.41
 2026-02-02,Mainland,Beja,House,4,938.34
@@ -3229,7 +3232,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-02-23,Mainland,Guarda,House,5,856.05
 2026-02-23,Mainland,Leiria,Apartment,24,5150.0
 2026-02-23,Mainland,Leiria,House,16,1889.3
-2026-02-23,Mainland,Lisboa,Apartment,98,8249.4
+2026-02-23,Mainland,Lisboa,Apartment,100,8249.4
 2026-02-23,Mainland,Lisboa,House,41,3589.74
 2026-02-23,Mainland,Portalegre,Apartment,2,601.27
 2026-02-23,Mainland,Portalegre,House,5,1196.17
@@ -3366,7 +3369,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-03-23,Mainland,Leiria,Apartment,6,8736.38
 2026-03-23,Mainland,Leiria,House,16,1831.85
 2026-03-23,Mainland,Lisboa,Apartment,218,5677.84
-2026-03-23,Mainland,Lisboa,House,35,3451.33
+2026-03-23,Mainland,Lisboa,House,36,3511.38
 2026-03-23,Mainland,Portalegre,Apartment,1,1166.67
 2026-03-23,Mainland,Portalegre,House,1,1977.61
 2026-03-23,Mainland,Porto,Apartment,100,4227.15
@@ -3396,14 +3399,14 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-03-30,Mainland,Leiria,Apartment,4,3711.14
 2026-03-30,Mainland,Leiria,House,16,1537.4
 2026-03-30,Mainland,Lisboa,Apartment,103,4382.72
-2026-03-30,Mainland,Lisboa,House,35,3696.3
+2026-03-30,Mainland,Lisboa,House,38,3944.28
 2026-03-30,Mainland,Lisboa,Studio,1,6571.43
 2026-03-30,Mainland,Portalegre,House,6,1391.37
 2026-03-30,Mainland,Porto,Apartment,51,3311.0
 2026-03-30,Mainland,Porto,House,29,2256.1
 2026-03-30,Mainland,Santarém,Apartment,6,2216.95
 2026-03-30,Mainland,Santarém,House,10,1851.78
-2026-03-30,Mainland,Setúbal,Apartment,50,3876.08
+2026-03-30,Mainland,Setúbal,Apartment,51,3869.05
 2026-03-30,Mainland,Setúbal,House,2,4855.02
 2026-03-30,Mainland,Viana do Castelo,House,6,1596.62
 2026-03-30,Mainland,Vila Real,House,4,936.88
@@ -3426,7 +3429,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-04-06,Mainland,Leiria,Apartment,5,3024.69
 2026-04-06,Mainland,Leiria,House,15,2100.0
 2026-04-06,Mainland,Lisboa,Apartment,132,5324.45
-2026-04-06,Mainland,Lisboa,House,47,4861.11
+2026-04-06,Mainland,Lisboa,House,55,5089.06
 2026-04-06,Mainland,Portalegre,House,8,1286.16
 2026-04-06,Mainland,Porto,Apartment,48,4230.76
 2026-04-06,Mainland,Porto,House,27,1967.21
@@ -3455,9 +3458,9 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-04-13,Mainland,Guarda,House,5,975.0
 2026-04-13,Mainland,Leiria,Apartment,8,3478.62
 2026-04-13,Mainland,Leiria,House,21,1744.19
-2026-04-13,Mainland,Lisboa,Apartment,118,4572.04
+2026-04-13,Mainland,Lisboa,Apartment,120,4589.14
 2026-04-13,Mainland,Lisboa,Duplex,2,7909.3
-2026-04-13,Mainland,Lisboa,House,52,3821.96
+2026-04-13,Mainland,Lisboa,House,53,3790.18
 2026-04-13,Mainland,Portalegre,Apartment,1,2473.68
 2026-04-13,Mainland,Portalegre,House,9,1798.42
 2026-04-13,Mainland,Porto,Apartment,105,3931.82
@@ -3531,7 +3534,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-04-27,Mainland,Porto,House,32,2898.98
 2026-04-27,Mainland,Santarém,Apartment,14,2403.85
 2026-04-27,Mainland,Santarém,House,16,1875.0
-2026-04-27,Mainland,Setúbal,Apartment,38,3897.9
+2026-04-27,Mainland,Setúbal,Apartment,39,3906.9
 2026-04-27,Mainland,Setúbal,House,20,3566.66
 2026-04-27,Mainland,Viana do Castelo,Apartment,9,4319.15
 2026-04-27,Mainland,Viana do Castelo,House,2,1286.51
@@ -3554,7 +3557,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-05-04,Mainland,Guarda,House,7,898.88
 2026-05-04,Mainland,Leiria,Apartment,3,2521.74
 2026-05-04,Mainland,Leiria,House,14,2020.7
-2026-05-04,Mainland,Lisboa,Apartment,138,4933.98
+2026-05-04,Mainland,Lisboa,Apartment,139,4901.96
 2026-05-04,Mainland,Lisboa,Duplex,2,5372.24
 2026-05-04,Mainland,Lisboa,House,44,4891.75
 2026-05-04,Mainland,Portalegre,House,7,1530.61
@@ -3570,7 +3573,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-05-04,Mainland,Vila Real,Apartment,1,1961.54
 2026-05-04,Mainland,Vila Real,House,5,600.0
 2026-05-04,Mainland,Évora,Apartment,1,1800.0
-2026-05-04,Mainland,Évora,House,12,2557.41
+2026-05-04,Mainland,Évora,House,13,2644.23
 2026-05-11,Azores,Ilha de São Miguel,House,1,2552.08
 2026-05-11,Mainland,Aveiro,Apartment,43,2132.35
 2026-05-11,Mainland,Aveiro,House,17,1737.45
@@ -3596,7 +3599,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-05-11,Mainland,Portalegre,House,6,1372.42
 2026-05-11,Mainland,Porto,Apartment,59,3222.22
 2026-05-11,Mainland,Porto,House,39,2289.16
-2026-05-11,Mainland,Santarém,Apartment,12,1919.12
+2026-05-11,Mainland,Santarém,Apartment,13,1907.22
 2026-05-11,Mainland,Santarém,House,14,1832.25
 2026-05-11,Mainland,Setúbal,Apartment,44,3688.54
 2026-05-11,Mainland,Setúbal,Duplex,1,2935.9
@@ -3625,7 +3628,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-05-18,Mainland,Guarda,House,4,697.7
 2026-05-18,Mainland,Leiria,Apartment,10,3182.33
 2026-05-18,Mainland,Leiria,House,8,1700.74
-2026-05-18,Mainland,Lisboa,Apartment,184,4741.07
+2026-05-18,Mainland,Lisboa,Apartment,185,4750.0
 2026-05-18,Mainland,Lisboa,Duplex,2,2799.97
 2026-05-18,Mainland,Lisboa,House,51,4452.05
 2026-05-18,Mainland,Portalegre,House,2,1193.72
@@ -3690,7 +3693,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-06-01,Mainland,Guarda,House,6,1081.78
 2026-06-01,Mainland,Leiria,Apartment,2,3902.78
 2026-06-01,Mainland,Leiria,House,12,2023.2
-2026-06-01,Mainland,Lisboa,Apartment,137,5067.8
+2026-06-01,Mainland,Lisboa,Apartment,139,5067.8
 2026-06-01,Mainland,Lisboa,Duplex,1,8074.07
 2026-06-01,Mainland,Lisboa,House,40,4666.41
 2026-06-01,Mainland,Portalegre,House,7,1050.72
@@ -3737,7 +3740,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-06-08,Mainland,Vila Real,Apartment,1,2235.29
 2026-06-08,Mainland,Vila Real,House,4,1178.88
 2026-06-08,Mainland,Évora,Apartment,2,1859.74
-2026-06-08,Mainland,Évora,House,8,2512.8
+2026-06-08,Mainland,Évora,House,9,2475.41
 2026-06-15,Azores,Ilha de Santa Maria,House,1,1597.32
 2026-06-15,Madeira,Ilha da Madeira,House,1,5588.24
 2026-06-15,Mainland,Aveiro,Apartment,23,3358.02
@@ -3756,7 +3759,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-06-15,Mainland,Guarda,House,10,889.17
 2026-06-15,Mainland,Leiria,Apartment,11,2850.0
 2026-06-15,Mainland,Leiria,House,17,2000.0
-2026-06-15,Mainland,Lisboa,Apartment,336,6349.0
+2026-06-15,Mainland,Lisboa,Apartment,338,6341.18
 2026-06-15,Mainland,Lisboa,Duplex,3,12692.31
 2026-06-15,Mainland,Lisboa,House,60,5178.02
 2026-06-15,Mainland,Portalegre,Apartment,2,1867.82
@@ -3876,7 +3879,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-07-06,Mainland,Vila Real,Apartment,10,3987.96
 2026-07-06,Mainland,Vila Real,House,4,760.0
 2026-07-06,Mainland,Évora,Apartment,1,3505.75
-2026-07-06,Mainland,Évora,House,6,2284.3
+2026-07-06,Mainland,Évora,House,7,1779.14
 2026-07-13,Mainland,Aveiro,Apartment,30,3920.0
 2026-07-13,Mainland,Aveiro,House,16,2053.26
 2026-07-13,Mainland,Beja,House,3,1225.49
@@ -3901,7 +3904,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-07-13,Mainland,Portalegre,Apartment,3,1122.54
 2026-07-13,Mainland,Portalegre,House,9,1058.39
 2026-07-13,Mainland,Porto,Apartment,120,3221.06
-2026-07-13,Mainland,Porto,House,34,2522.62
+2026-07-13,Mainland,Porto,House,35,2412.5
 2026-07-13,Mainland,Santarém,Apartment,5,2466.67
 2026-07-13,Mainland,Santarém,House,21,1725.15
 2026-07-13,Mainland,Setúbal,Apartment,74,4395.7
@@ -3913,7 +3916,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-07-13,Mainland,Viseu,House,1,2763.89
 2026-07-13,Mainland,Évora,House,8,1633.05
 2026-07-20,Azores,Ilha de São Miguel,House,1,5701.75
-2026-07-20,Mainland,Aveiro,Apartment,16,2929.96
+2026-07-20,Mainland,Aveiro,Apartment,17,2922.41
 2026-07-20,Mainland,Aveiro,House,19,2107.14
 2026-07-20,Mainland,Beja,Apartment,1,2407.41
 2026-07-20,Mainland,Beja,House,3,2156.25
@@ -3997,7 +4000,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-08-03,Mainland,Faro,House,14,3137.5
 2026-08-03,Mainland,Guarda,Apartment,1,1500.0
 2026-08-03,Mainland,Guarda,House,3,1023.62
-2026-08-03,Mainland,Leiria,Apartment,29,3660.71
+2026-08-03,Mainland,Leiria,Apartment,30,3628.6
 2026-08-03,Mainland,Leiria,House,11,1416.37
 2026-08-03,Mainland,Lisboa,Apartment,121,5384.62
 2026-08-03,Mainland,Lisboa,Duplex,1,5629.27
@@ -4029,9 +4032,9 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-08-10,Mainland,Faro,House,15,5806.45
 2026-08-10,Mainland,Guarda,Apartment,1,1392.41
 2026-08-10,Mainland,Guarda,House,7,860.0
-2026-08-10,Mainland,Leiria,Apartment,10,2875.36
+2026-08-10,Mainland,Leiria,Apartment,12,2979.21
 2026-08-10,Mainland,Leiria,House,21,2017.17
-2026-08-10,Mainland,Lisboa,Apartment,168,5218.01
+2026-08-10,Mainland,Lisboa,Apartment,169,5197.92
 2026-08-10,Mainland,Lisboa,Duplex,2,6533.5
 2026-08-10,Mainland,Lisboa,House,49,4767.44
 2026-08-10,Mainland,Portalegre,Apartment,1,1722.22
@@ -4098,8 +4101,8 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-08-24,Mainland,Guarda,House,9,894.74
 2026-08-24,Mainland,Leiria,Apartment,21,2830.69
 2026-08-24,Mainland,Leiria,House,15,2357.41
-2026-08-24,Mainland,Lisboa,Apartment,189,5166.67
-2026-08-24,Mainland,Lisboa,House,40,4075.0
+2026-08-24,Mainland,Lisboa,Apartment,190,5163.98
+2026-08-24,Mainland,Lisboa,House,41,4150.0
 2026-08-24,Mainland,Portalegre,Apartment,3,2402.6
 2026-08-24,Mainland,Portalegre,House,12,1092.19
 2026-08-24,Mainland,Porto,Apartment,48,3219.52
@@ -4149,7 +4152,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-08-31,Mainland,Vila Real,Apartment,2,2227.94
 2026-08-31,Mainland,Vila Real,House,6,1520.84
 2026-08-31,Mainland,Évora,Apartment,1,2305.88
-2026-08-31,Mainland,Évora,House,8,1996.06
+2026-08-31,Mainland,Évora,House,9,2072.92
 2026-09-07,Mainland,Aveiro,Apartment,12,3423.89
 2026-09-07,Mainland,Aveiro,House,9,2268.79
 2026-09-07,Mainland,Beja,House,5,1575.0
@@ -4241,7 +4244,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-09-21,Mainland,Portalegre,House,5,950.0
 2026-09-21,Mainland,Porto,Apartment,192,6550.66
 2026-09-21,Mainland,Porto,House,43,2388.06
-2026-09-21,Mainland,Santarém,Apartment,15,2454.55
+2026-09-21,Mainland,Santarém,Apartment,16,2464.78
 2026-09-21,Mainland,Santarém,House,30,1785.71
 2026-09-21,Mainland,Setúbal,Apartment,83,4657.53
 2026-09-21,Mainland,Setúbal,Duplex,2,3138.96
@@ -4294,7 +4297,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-10-05,Mainland,Braga,House,28,1799.7
 2026-10-05,Mainland,Bragança,House,2,1503.62
 2026-10-05,Mainland,Castelo Branco,Apartment,2,2217.33
-2026-10-05,Mainland,Castelo Branco,House,4,861.55
+2026-10-05,Mainland,Castelo Branco,House,5,833.1
 2026-10-05,Mainland,Coimbra,Apartment,9,3125.0
 2026-10-05,Mainland,Coimbra,House,20,1231.86
 2026-10-05,Mainland,Faro,Apartment,49,4482.76
@@ -4337,7 +4340,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-10-12,Mainland,Guarda,House,5,815.05
 2026-10-12,Mainland,Leiria,Apartment,22,3652.32
 2026-10-12,Mainland,Leiria,House,22,1885.87
-2026-10-12,Mainland,Lisboa,Apartment,246,5205.38
+2026-10-12,Mainland,Lisboa,Apartment,248,5205.38
 2026-10-12,Mainland,Lisboa,Duplex,3,9954.55
 2026-10-12,Mainland,Lisboa,House,57,4601.23
 2026-10-12,Mainland,Portalegre,Apartment,1,1951.22
@@ -4417,7 +4420,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-10-26,Mainland,Santarém,House,38,1661.22
 2026-10-26,Mainland,Setúbal,Apartment,69,3579.55
 2026-10-26,Mainland,Setúbal,Duplex,1,2258.06
-2026-10-26,Mainland,Setúbal,House,32,3980.42
+2026-10-26,Mainland,Setúbal,House,33,3918.92
 2026-10-26,Mainland,Viana do Castelo,Apartment,2,2701.37
 2026-10-26,Mainland,Viana do Castelo,House,4,2750.12
 2026-10-26,Mainland,Vila Real,House,9,1250.0
@@ -4451,7 +4454,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-11-02,Mainland,Santarém,House,22,2196.24
 2026-11-02,Mainland,Setúbal,Apartment,47,3775.51
 2026-11-02,Mainland,Setúbal,Duplex,1,2975.6
-2026-11-02,Mainland,Setúbal,House,17,4123.97
+2026-11-02,Mainland,Setúbal,House,18,4163.76
 2026-11-02,Mainland,Viana do Castelo,Apartment,3,2271.21
 2026-11-02,Mainland,Viana do Castelo,House,6,1424.31
 2026-11-02,Mainland,Vila Real,Apartment,1,1630.43
@@ -4477,7 +4480,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-11-09,Mainland,Guarda,House,2,1859.4
 2026-11-09,Mainland,Leiria,Apartment,7,2405.17
 2026-11-09,Mainland,Leiria,House,13,2777.78
-2026-11-09,Mainland,Lisboa,Apartment,170,5155.54
+2026-11-09,Mainland,Lisboa,Apartment,171,5151.52
 2026-11-09,Mainland,Lisboa,Duplex,1,5133.33
 2026-11-09,Mainland,Lisboa,House,48,4099.61
 2026-11-09,Mainland,Portalegre,House,8,1631.2
@@ -4512,7 +4515,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-11-16,Mainland,Guarda,House,2,756.96
 2026-11-16,Mainland,Leiria,Apartment,13,4351.85
 2026-11-16,Mainland,Leiria,House,19,2470.59
-2026-11-16,Mainland,Lisboa,Apartment,165,4791.67
+2026-11-16,Mainland,Lisboa,Apartment,166,4800.6
 2026-11-16,Mainland,Lisboa,Duplex,2,5911.57
 2026-11-16,Mainland,Lisboa,House,51,3565.22
 2026-11-16,Mainland,Portalegre,Apartment,1,1114.46
@@ -4594,7 +4597,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-11-30,Mainland,Setúbal,House,20,4008.61
 2026-11-30,Mainland,Viana do Castelo,House,4,2900.73
 2026-11-30,Mainland,Évora,Apartment,3,2707.07
-2026-11-30,Mainland,Évora,House,4,1807.19
+2026-11-30,Mainland,Évora,House,5,2403.85
 2026-12-07,Mainland,Aveiro,Apartment,38,4440.48
 2026-12-07,Mainland,Aveiro,House,15,1612.9
 2026-12-07,Mainland,Beja,Apartment,1,2464.29
@@ -4624,7 +4627,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-12-07,Mainland,Setúbal,House,14,4118.43
 2026-12-07,Mainland,Viana do Castelo,Apartment,1,5091.84
 2026-12-07,Mainland,Vila Real,Apartment,1,1338.58
-2026-12-07,Mainland,Vila Real,House,3,217.29
+2026-12-07,Mainland,Vila Real,House,4,436.02
 2026-12-07,Mainland,Évora,Apartment,3,2812.5
 2026-12-07,Mainland,Évora,House,9,1369.23
 2026-12-14,Azores,Ilha Terceira,House,1,3666.67
@@ -4644,7 +4647,7 @@ publication_week,region,district,property_type,n_listings,median_price_m2
 2026-12-14,Mainland,Guarda,House,3,541.67
 2026-12-14,Mainland,Leiria,Apartment,12,2733.43
 2026-12-14,Mainland,Leiria,House,11,1860.0
-2026-12-14,Mainland,Lisboa,Apartment,116,5527.78
+2026-12-14,Mainland,Lisboa,Apartment,118,5590.28
 2026-12-14,Mainland,Lisboa,Duplex,1,10787.67
 2026-12-14,Mainland,Lisboa,House,52,4121.46
 2026-12-14,Mainland,Portalegre,House,4,990.97
