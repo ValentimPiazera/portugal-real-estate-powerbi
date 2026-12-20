@@ -1,0 +1,2 @@
+collection_date,raw_rows,removed_exact_duplicates,removed_keep_type,removed_exclude_district,area_m2_from_totalarea,invalidated_bedrooms,invalidated_bathrooms,invalidated_construction_year,removed_incomplete,removed_out_of_bounds,flagged_possible_duplicate,flagged_likely_copy,final_rows
+2026-12-20,198224,11979,64506,26,5,10,6345,0,367,1525,48256,26610,119821

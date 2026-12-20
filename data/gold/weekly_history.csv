@@ -1,0 +1,1068 @@
+collection_date,region,district,municipality,property_type,inferred_source,n_listings,sum_price,sum_area,median_price,median_price_m2
+2026-12-20,Azores,Ilha Terceira,Angra do Heroísmo,Apartment,A,3,885000.0,269.0,295000.0,3314.61
+2026-12-20,Azores,Ilha Terceira,Angra do Heroísmo,House,A,11,3794900.0,3494.0,398000.0,1962.62
+2026-12-20,Azores,Ilha Terceira,Angra do Heroísmo,House,B,1,140000.0,63.0,140000.0,2222.22
+2026-12-20,Azores,Ilha Terceira,Praia da Vitória,House,A,11,5508000.0,2405.0,320000.0,2127.66
+2026-12-20,Azores,Ilha Terceira,Praia da Vitória,House,B,2,1569000.0,649.0,784500.0,1912.48
+2026-12-20,Azores,Ilha das Flores,Santa Cruz das Flores,House,A,1,150000.0,130.0,150000.0,1153.85
+2026-12-20,Azores,Ilha de Santa Maria,Vila do Porto,Apartment,B,1,150000.0,883.0,150000.0,169.88
+2026-12-20,Azores,Ilha de Santa Maria,Vila do Porto,House,A,70,13422000.0,8568.0,160000.0,1616.29
+2026-12-20,Azores,Ilha de Santa Maria,Vila do Porto,House,B,28,5646700.0,4072.0,175000.0,1585.44
+2026-12-20,Azores,Ilha de São Miguel,Lagoa (São Miguel),House,A,1,295000.0,19.0,295000.0,15526.32
+2026-12-20,Azores,Ilha de São Miguel,Ponta Delgada,Apartment,A,3,1080000.0,348.0,390000.0,2892.86
+2026-12-20,Azores,Ilha de São Miguel,Ponta Delgada,Apartment,B,1,123000.0,72.0,123000.0,1708.33
+2026-12-20,Azores,Ilha de São Miguel,Ponta Delgada,House,A,7,3415000.0,1701.0,490000.0,2552.08
+2026-12-20,Azores,Ilha de São Miguel,Ponta Delgada,House,B,1,399000.0,298.0,399000.0,1338.93
+2026-12-20,Azores,Ilha de São Miguel,Ribeira Grande,House,A,13,3667900.0,1409.0,232000.0,2068.97
+2026-12-20,Azores,Ilha de São Miguel,Ribeira Grande,House,B,5,895000.0,675.0,150000.0,1027.4
+2026-12-20,Azores,Ilha de São Miguel,Vila Franca do Campo,House,A,1,299950.0,170.0,299950.0,1764.41
+2026-12-20,Azores,Ilha de São Miguel,Vila Franca do Campo,House,B,1,750000.0,256.0,750000.0,2929.69
+2026-12-20,Azores,Ilha do Faial,Horta,House,A,3,793400.0,404.0,250000.0,2141.9
+2026-12-20,Azores,Ilha do Pico,São Roque do Pico,House,A,1,139000.0,119.0,139000.0,1168.07
+2026-12-20,Madeira,Ilha da Madeira,Funchal,House,B,1,750000.0,300.0,750000.0,2500.0
+2026-12-20,Madeira,Ilha da Madeira,Machico,House,A,1,260000.0,82.0,260000.0,3170.73
+2026-12-20,Madeira,Ilha da Madeira,Machico,House,B,1,90000.0,60.0,90000.0,1500.0
+2026-12-20,Madeira,Ilha da Madeira,Porto Moniz,House,A,2,388000.0,127.0,194000.0,3858.64
+2026-12-20,Madeira,Ilha da Madeira,Porto Moniz,House,B,1,945000.0,309.0,945000.0,3058.25
+2026-12-20,Madeira,Ilha de Porto Santo,Porto Santo,Apartment,A,1,285000.0,69.0,285000.0,4130.43
+2026-12-20,Madeira,Ilha de Porto Santo,Porto Santo,Apartment,B,1,185000.0,87.0,185000.0,2126.44
+2026-12-20,Madeira,Ilha de Porto Santo,Porto Santo,House,A,4,1120000.0,410.0,292500.0,2866.38
+2026-12-20,Madeira,Ilha de Porto Santo,Porto Santo,House,B,1,375000.0,112.0,375000.0,3348.21
+2026-12-20,Mainland,Aveiro,Albergaria-a-Velha,Apartment,A,28,5998200.0,2811.0,197250.0,2068.02
+2026-12-20,Mainland,Aveiro,Albergaria-a-Velha,Apartment,B,11,1588000.0,1185.0,140000.0,1358.78
+2026-12-20,Mainland,Aveiro,Albergaria-a-Velha,House,A,57,11355790.0,8577.0,175000.0,1442.31
+2026-12-20,Mainland,Aveiro,Albergaria-a-Velha,House,B,11,1762800.0,1332.0,135000.0,1308.57
+2026-12-20,Mainland,Aveiro,Anadia,Apartment,A,47,9268880.0,5561.0,204880.0,1956.9
+2026-12-20,Mainland,Aveiro,Anadia,Apartment,B,11,2208500.0,1227.0,210000.0,2096.15
+2026-12-20,Mainland,Aveiro,Anadia,House,A,218,47260479.0,39894.0,174500.0,1266.82
+2026-12-20,Mainland,Aveiro,Anadia,House,B,46,6821290.0,10736.0,111000.0,723.2
+2026-12-20,Mainland,Aveiro,Anadia,Studio,A,1,80000.0,80.0,80000.0,1000.0
+2026-12-20,Mainland,Aveiro,Arouca,Apartment,A,3,815000.0,353.0,275000.0,2387.39
+2026-12-20,Mainland,Aveiro,Arouca,Apartment,B,5,1280000.0,575.0,255000.0,2252.25
+2026-12-20,Mainland,Aveiro,Arouca,House,A,30,9353900.0,5447.0,277500.0,1602.56
+2026-12-20,Mainland,Aveiro,Arouca,House,B,7,861000.0,872.0,88000.0,968.99
+2026-12-20,Mainland,Aveiro,Aveiro,Apartment,A,513,204384493.0,50067.0,377500.0,4272.73
+2026-12-20,Mainland,Aveiro,Aveiro,Apartment,B,121,33674450.0,11344.0,245000.0,3203.12
+2026-12-20,Mainland,Aveiro,Aveiro,Duplex,A,5,3152954.0,886.0,547772.0,3197.67
+2026-12-20,Mainland,Aveiro,Aveiro,Duplex,B,1,230000.0,146.0,230000.0,1575.34
+2026-12-20,Mainland,Aveiro,Aveiro,House,A,198,83382170.0,37806.0,349750.0,2060.66
+2026-12-20,Mainland,Aveiro,Aveiro,House,B,52,19669700.0,9434.0,250000.0,1754.4
+2026-12-20,Mainland,Aveiro,Aveiro,Studio,A,1,125000.0,110.0,125000.0,1136.36
+2026-12-20,Mainland,Aveiro,Castelo de Paiva,Apartment,A,30,6425900.0,3442.0,218940.0,2059.3
+2026-12-20,Mainland,Aveiro,Castelo de Paiva,Apartment,B,6,1275000.0,752.0,211500.0,1542.16
+2026-12-20,Mainland,Aveiro,Castelo de Paiva,House,A,38,8635300.0,5407.0,233000.0,1859.3
+2026-12-20,Mainland,Aveiro,Castelo de Paiva,House,B,4,334000.0,440.0,50750.0,625.88
+2026-12-20,Mainland,Aveiro,Espinho,Apartment,A,127,42963350.0,12022.0,300000.0,3545.45
+2026-12-20,Mainland,Aveiro,Espinho,Apartment,B,15,3855600.0,1311.0,255000.0,3217.82
+2026-12-20,Mainland,Aveiro,Espinho,House,A,51,23058500.0,10096.0,320000.0,2155.17
+2026-12-20,Mainland,Aveiro,Espinho,House,B,15,6559250.0,3455.0,340000.0,2142.86
+2026-12-20,Mainland,Aveiro,Estarreja,Apartment,A,54,14105300.0,4925.0,241500.0,3198.21
+2026-12-20,Mainland,Aveiro,Estarreja,Apartment,B,1,185000.0,81.0,185000.0,2283.95
+2026-12-20,Mainland,Aveiro,Estarreja,House,A,87,23152100.0,14683.0,220000.0,1544.12
+2026-12-20,Mainland,Aveiro,Estarreja,House,B,24,5311800.0,4583.0,237000.0,1238.03
+2026-12-20,Mainland,Aveiro,Mealhada,Apartment,A,23,4404900.0,2789.0,185000.0,1559.63
+2026-12-20,Mainland,Aveiro,Mealhada,Apartment,B,10,1566000.0,1463.0,160000.0,1292.9
+2026-12-20,Mainland,Aveiro,Mealhada,House,A,86,16988200.0,14942.0,155000.0,1121.1
+2026-12-20,Mainland,Aveiro,Mealhada,House,B,15,2676000.0,2535.0,200000.0,1250.0
+2026-12-20,Mainland,Aveiro,Murtosa,Apartment,A,20,4112400.0,1972.0,199000.0,2668.85
+2026-12-20,Mainland,Aveiro,Murtosa,Apartment,B,7,944700.0,669.0,133000.0,1236.56
+2026-12-20,Mainland,Aveiro,Murtosa,House,A,52,16036100.0,8851.0,254500.0,1670.46
+2026-12-20,Mainland,Aveiro,Murtosa,House,B,10,2866700.0,1711.0,229450.0,1217.81
+2026-12-20,Mainland,Aveiro,Oliveira de Azeméis,Apartment,A,91,19732100.0,10657.0,229900.0,1920.29
+2026-12-20,Mainland,Aveiro,Oliveira de Azeméis,Apartment,B,18,3073900.0,2300.0,157250.0,1456.03
+2026-12-20,Mainland,Aveiro,Oliveira de Azeméis,House,A,102,27222560.0,22193.0,227450.0,1411.7
+2026-12-20,Mainland,Aveiro,Oliveira de Azeméis,House,B,39,9962400.0,9006.0,240000.0,1419.89
+2026-12-20,Mainland,Aveiro,Oliveira do Bairro,Apartment,A,56,12201700.0,6320.0,219000.0,1974.72
+2026-12-20,Mainland,Aveiro,Oliveira do Bairro,Apartment,B,19,3531400.0,2487.0,180000.0,1500.0
+2026-12-20,Mainland,Aveiro,Oliveira do Bairro,House,A,88,23217740.0,16747.0,259495.0,1565.14
+2026-12-20,Mainland,Aveiro,Oliveira do Bairro,House,B,20,4543400.0,3814.0,238500.0,1275.99
+2026-12-20,Mainland,Aveiro,Ovar,Apartment,A,132,32930000.0,11453.0,238500.0,2948.04
+2026-12-20,Mainland,Aveiro,Ovar,Apartment,B,24,4276200.0,2437.0,177450.0,1792.86
+2026-12-20,Mainland,Aveiro,Ovar,Duplex,A,1,197500.0,96.0,197500.0,2057.29
+2026-12-20,Mainland,Aveiro,Ovar,House,A,171,61660900.0,30323.0,295000.0,1963.93
+2026-12-20,Mainland,Aveiro,Ovar,House,B,39,11277600.0,7775.0,240000.0,1537.76
+2026-12-20,Mainland,Aveiro,Santa Maria da Feira,Apartment,A,200,54808890.0,22741.0,256950.0,2499.5
+2026-12-20,Mainland,Aveiro,Santa Maria da Feira,Apartment,B,44,10154390.0,5152.0,177500.0,1739.8
+2026-12-20,Mainland,Aveiro,Santa Maria da Feira,House,A,256,96991090.0,55510.0,340000.0,1789.3
+2026-12-20,Mainland,Aveiro,Santa Maria da Feira,House,B,89,25926400.0,19384.0,285000.0,1461.19
+2026-12-20,Mainland,Aveiro,Sever do Vouga,Apartment,A,3,530000.0,415.0,165000.0,1344.54
+2026-12-20,Mainland,Aveiro,Sever do Vouga,Apartment,B,3,613000.0,491.0,219000.0,1258.62
+2026-12-20,Mainland,Aveiro,Sever do Vouga,House,A,29,4306100.0,4801.0,80000.0,772.02
+2026-12-20,Mainland,Aveiro,Sever do Vouga,House,B,8,1047000.0,1288.0,102000.0,806.45
+2026-12-20,Mainland,Aveiro,São João da Madeira,Apartment,A,131,34581428.0,14142.0,251000.0,2666.67
+2026-12-20,Mainland,Aveiro,São João da Madeira,Apartment,B,21,3769750.0,2335.0,169500.0,1611.83
+2026-12-20,Mainland,Aveiro,São João da Madeira,Duplex,A,1,395000.0,288.0,395000.0,1371.53
+2026-12-20,Mainland,Aveiro,São João da Madeira,House,A,20,7249200.0,3938.0,281500.0,1847.08
+2026-12-20,Mainland,Aveiro,São João da Madeira,House,B,5,1255000.0,801.0,245000.0,2152.54
+2026-12-20,Mainland,Aveiro,Vagos,Apartment,A,68,23388566.0,8692.0,277500.0,2828.23
+2026-12-20,Mainland,Aveiro,Vagos,Apartment,B,14,3390000.0,1558.0,252500.0,2213.47
+2026-12-20,Mainland,Aveiro,Vagos,House,A,56,26961400.0,12729.0,350000.0,1893.02
+2026-12-20,Mainland,Aveiro,Vagos,House,B,15,4055400.0,2632.0,285000.0,1202.53
+2026-12-20,Mainland,Aveiro,Vale de Cambra,Apartment,A,17,3349600.0,1747.0,200000.0,2019.23
+2026-12-20,Mainland,Aveiro,Vale de Cambra,Apartment,B,10,1612000.0,1013.0,165000.0,1446.84
+2026-12-20,Mainland,Aveiro,Vale de Cambra,House,A,88,15746200.0,13284.0,124500.0,924.88
+2026-12-20,Mainland,Aveiro,Vale de Cambra,House,B,29,3941800.0,5163.0,98000.0,775.0
+2026-12-20,Mainland,Aveiro,Águeda,Apartment,A,68,14733198.0,7058.0,210000.0,2136.02
+2026-12-20,Mainland,Aveiro,Águeda,Apartment,B,24,3776000.0,2429.0,150000.0,1697.34
+2026-12-20,Mainland,Aveiro,Águeda,House,A,169,41492080.0,31542.0,195000.0,1456.14
+2026-12-20,Mainland,Aveiro,Águeda,House,B,45,8116600.0,8244.0,140000.0,1196.97
+2026-12-20,Mainland,Aveiro,Ílhavo,Apartment,A,153,54868330.0,15611.0,300000.0,3239.44
+2026-12-20,Mainland,Aveiro,Ílhavo,Apartment,B,45,15095400.0,4188.0,229000.0,2647.06
+2026-12-20,Mainland,Aveiro,Ílhavo,Duplex,A,1,350000.0,105.0,350000.0,3333.33
+2026-12-20,Mainland,Aveiro,Ílhavo,House,A,100,42894400.0,17984.0,347000.0,2251.94
+2026-12-20,Mainland,Aveiro,Ílhavo,House,B,31,10087500.0,5165.0,275000.0,1879.23
+2026-12-20,Mainland,Beja,Aljustrel,Apartment,A,2,390000.0,265.0,195000.0,1549.46
+2026-12-20,Mainland,Beja,Aljustrel,House,A,37,7064900.0,5155.0,119500.0,1008.77
+2026-12-20,Mainland,Beja,Aljustrel,House,B,13,1174500.0,1447.0,78000.0,866.67
+2026-12-20,Mainland,Beja,Almodôvar,Apartment,A,1,166000.0,125.0,166000.0,1328.0
+2026-12-20,Mainland,Beja,Almodôvar,House,A,5,2896000.0,903.0,189000.0,1575.0
+2026-12-20,Mainland,Beja,Almodôvar,House,B,4,385750.0,356.0,62375.0,812.7
+2026-12-20,Mainland,Beja,Alvito,Apartment,A,1,115000.0,161.0,115000.0,714.29
+2026-12-20,Mainland,Beja,Alvito,Apartment,B,1,150000.0,161.0,150000.0,931.68
+2026-12-20,Mainland,Beja,Alvito,House,A,8,1553000.0,978.0,187000.0,2014.54
+2026-12-20,Mainland,Beja,Alvito,House,B,2,294000.0,181.0,147000.0,1672.56
+2026-12-20,Mainland,Beja,Barrancos,House,A,5,541900.0,489.0,82000.0,1360.0
+2026-12-20,Mainland,Beja,Barrancos,House,B,1,34500.0,76.0,34500.0,453.95
+2026-12-20,Mainland,Beja,Beja,Apartment,A,38,7518700.0,4312.0,171000.0,1609.08
+2026-12-20,Mainland,Beja,Beja,Apartment,B,13,2582000.0,1687.0,145000.0,1461.54
+2026-12-20,Mainland,Beja,Beja,Duplex,B,1,149000.0,53.0,149000.0,2811.32
+2026-12-20,Mainland,Beja,Beja,House,A,62,13892750.0,10603.0,150000.0,1251.05
+2026-12-20,Mainland,Beja,Beja,House,B,26,13163000.0,4397.0,110000.0,1028.6
+2026-12-20,Mainland,Beja,Castro Verde,Apartment,A,1,265000.0,136.0,265000.0,1948.53
+2026-12-20,Mainland,Beja,Castro Verde,House,A,16,2637500.0,1588.0,134950.0,1783.02
+2026-12-20,Mainland,Beja,Castro Verde,House,B,2,375000.0,561.0,187500.0,683.44
+2026-12-20,Mainland,Beja,Cuba,Apartment,A,1,225000.0,170.0,225000.0,1323.53
+2026-12-20,Mainland,Beja,Cuba,House,A,18,4522940.0,2425.0,202500.0,1457.25
+2026-12-20,Mainland,Beja,Cuba,House,B,5,939890.0,800.0,177500.0,1287.88
+2026-12-20,Mainland,Beja,Ferreira do Alentejo,Apartment,A,2,335000.0,221.0,167500.0,1485.97
+2026-12-20,Mainland,Beja,Ferreira do Alentejo,House,A,23,5081500.0,4572.0,175000.0,1211.18
+2026-12-20,Mainland,Beja,Ferreira do Alentejo,House,B,4,710500.0,637.0,190750.0,1081.1
+2026-12-20,Mainland,Beja,Moura,Apartment,A,5,813400.0,578.0,147900.0,1216.05
+2026-12-20,Mainland,Beja,Moura,Apartment,B,2,226750.0,224.0,113375.0,1101.34
+2026-12-20,Mainland,Beja,Moura,House,A,97,10356150.0,14263.0,86000.0,798.0
+2026-12-20,Mainland,Beja,Moura,House,B,32,2648500.0,4861.0,67750.0,601.16
+2026-12-20,Mainland,Beja,Mértola,House,A,16,1903350.0,1697.0,70750.0,1196.38
+2026-12-20,Mainland,Beja,Mértola,House,B,3,463900.0,502.0,116000.0,1333.33
+2026-12-20,Mainland,Beja,Odemira,Apartment,A,28,7996000.0,2370.0,252500.0,2889.38
+2026-12-20,Mainland,Beja,Odemira,Apartment,B,4,810000.0,272.0,200000.0,3149.5
+2026-12-20,Mainland,Beja,Odemira,House,A,140,42693190.0,18260.0,228500.0,2359.96
+2026-12-20,Mainland,Beja,Odemira,House,B,40,9397000.0,5685.0,197500.0,1522.72
+2026-12-20,Mainland,Beja,Ourique,House,A,26,5132399.0,4288.0,169500.0,1209.52
+2026-12-20,Mainland,Beja,Ourique,House,B,4,640000.0,542.0,160000.0,1186.82
+2026-12-20,Mainland,Beja,Serpa,Apartment,A,1,110000.0,90.0,110000.0,1222.22
+2026-12-20,Mainland,Beja,Serpa,House,A,23,4328500.0,4898.0,175000.0,756.52
+2026-12-20,Mainland,Beja,Serpa,House,B,5,548000.0,668.0,89000.0,712.0
+2026-12-20,Mainland,Beja,Vidigueira,Apartment,A,1,130000.0,29.0,130000.0,4482.76
+2026-12-20,Mainland,Beja,Vidigueira,House,A,39,6546100.0,6868.0,130000.0,1041.67
+2026-12-20,Mainland,Beja,Vidigueira,House,B,12,1275400.0,1445.0,98500.0,844.45
+2026-12-20,Mainland,Braga,Amares,Apartment,A,89,19114200.0,8532.0,205000.0,2394.31
+2026-12-20,Mainland,Braga,Amares,Apartment,B,15,2716500.0,1742.0,164900.0,1627.27
+2026-12-20,Mainland,Braga,Amares,House,A,179,54545940.0,39639.0,269900.0,1477.88
+2026-12-20,Mainland,Braga,Amares,House,B,37,10140950.0,8324.0,234900.0,1138.96
+2026-12-20,Mainland,Braga,Barcelos,Apartment,A,108,27750700.0,12238.0,256000.0,2327.38
+2026-12-20,Mainland,Braga,Barcelos,Apartment,B,43,9310900.0,5269.0,215000.0,1861.76
+2026-12-20,Mainland,Braga,Barcelos,Duplex,A,1,299000.0,153.0,299000.0,1954.25
+2026-12-20,Mainland,Braga,Barcelos,House,A,207,78751700.0,49750.0,320000.0,1543.62
+2026-12-20,Mainland,Braga,Barcelos,House,B,45,11624700.0,10738.0,225000.0,1093.75
+2026-12-20,Mainland,Braga,Braga,Apartment,A,1004,303532495.0,111426.0,275000.0,2706.73
+2026-12-20,Mainland,Braga,Braga,Apartment,B,287,62572725.0,28743.0,200000.0,2113.64
+2026-12-20,Mainland,Braga,Braga,Duplex,A,3,880600.0,270.0,320000.0,3308.82
+2026-12-20,Mainland,Braga,Braga,House,A,464,228845389.0,118497.0,429450.0,1965.28
+2026-12-20,Mainland,Braga,Braga,House,B,136,48013789.0,30981.0,325000.0,1509.36
+2026-12-20,Mainland,Braga,Cabeceiras de Basto,Apartment,A,23,4159700.0,2558.0,185000.0,1747.25
+2026-12-20,Mainland,Braga,Cabeceiras de Basto,Apartment,B,2,274000.0,214.0,137000.0,1346.78
+2026-12-20,Mainland,Braga,Cabeceiras de Basto,House,A,180,39085909.0,31364.0,195000.0,1247.53
+2026-12-20,Mainland,Braga,Cabeceiras de Basto,House,B,18,4039890.0,4241.0,190250.0,891.6
+2026-12-20,Mainland,Braga,Celorico de Basto,Apartment,A,40,6859689.0,3370.0,167500.0,2114.74
+2026-12-20,Mainland,Braga,Celorico de Basto,Apartment,B,3,394000.0,468.0,135000.0,1000.0
+2026-12-20,Mainland,Braga,Celorico de Basto,House,A,182,37888189.0,35794.0,160000.0,989.36
+2026-12-20,Mainland,Braga,Celorico de Basto,House,B,36,6165280.0,7461.0,120750.0,866.06
+2026-12-20,Mainland,Braga,Esposende,Apartment,A,45,13905499.0,4943.0,289000.0,2924.53
+2026-12-20,Mainland,Braga,Esposende,Apartment,B,10,2304800.0,925.0,237500.0,2430.86
+2026-12-20,Mainland,Braga,Esposende,House,A,81,49768950.0,19419.0,475000.0,2266.52
+2026-12-20,Mainland,Braga,Esposende,House,B,11,4941850.0,2496.0,440000.0,2159.53
+2026-12-20,Mainland,Braga,Fafe,Apartment,A,84,23833950.0,10880.0,272650.0,2057.34
+2026-12-20,Mainland,Braga,Fafe,Apartment,B,16,3058150.0,2030.0,170000.0,1482.77
+2026-12-20,Mainland,Braga,Fafe,House,A,286,76060429.0,55154.0,244950.0,1445.08
+2026-12-20,Mainland,Braga,Fafe,House,B,52,12828200.0,9477.0,230000.0,1327.88
+2026-12-20,Mainland,Braga,Guimarães,Apartment,A,384,106925740.0,45012.0,246000.0,2239.32
+2026-12-20,Mainland,Braga,Guimarães,Apartment,B,142,31272980.0,16640.0,205400.0,1953.0
+2026-12-20,Mainland,Braga,Guimarães,Duplex,A,1,400000.0,180.0,400000.0,2222.22
+2026-12-20,Mainland,Braga,Guimarães,Duplex,B,1,950000.0,389.0,950000.0,2442.16
+2026-12-20,Mainland,Braga,Guimarães,House,A,481,186566609.0,100940.0,278000.0,1753.25
+2026-12-20,Mainland,Braga,Guimarães,House,B,181,58445120.0,34661.0,249000.0,1491.71
+2026-12-20,Mainland,Braga,Guimarães,Studio,A,2,184000.0,60.0,92000.0,3137.14
+2026-12-20,Mainland,Braga,Póvoa de Lanhoso,Apartment,A,31,6864500.0,3519.0,219900.0,2151.79
+2026-12-20,Mainland,Braga,Póvoa de Lanhoso,Apartment,B,17,2945290.0,2052.0,168000.0,1388.43
+2026-12-20,Mainland,Braga,Póvoa de Lanhoso,House,A,233,64012479.0,49567.0,230000.0,1341.99
+2026-12-20,Mainland,Braga,Póvoa de Lanhoso,House,B,85,19270400.0,15963.0,219900.0,1190.48
+2026-12-20,Mainland,Braga,Terras de Bouro,Apartment,A,7,1269500.0,722.0,159900.0,2125.2
+2026-12-20,Mainland,Braga,Terras de Bouro,House,A,143,42061890.0,27230.0,219900.0,1323.53
+2026-12-20,Mainland,Braga,Terras de Bouro,House,B,23,5031020.0,4287.0,136500.0,1200.0
+2026-12-20,Mainland,Braga,Vieira do Minho,Apartment,A,54,12712950.0,6141.0,240125.0,2328.82
+2026-12-20,Mainland,Braga,Vieira do Minho,Apartment,B,11,1985000.0,1482.0,185000.0,1343.28
+2026-12-20,Mainland,Braga,Vieira do Minho,House,A,139,40169185.0,25313.0,179000.0,1147.97
+2026-12-20,Mainland,Braga,Vieira do Minho,House,B,25,4694400.0,4189.0,139000.0,1065.85
+2026-12-20,Mainland,Braga,Vila Nova de Famalicão,Apartment,A,313,79037938.0,35759.0,250000.0,2276.42
+2026-12-20,Mainland,Braga,Vila Nova de Famalicão,Apartment,B,68,15092248.0,7728.0,209900.0,2001.92
+2026-12-20,Mainland,Braga,Vila Nova de Famalicão,House,A,369,129349557.0,73076.0,320000.0,1906.08
+2026-12-20,Mainland,Braga,Vila Nova de Famalicão,House,B,115,29557188.0,21290.0,239000.0,1503.01
+2026-12-20,Mainland,Braga,Vila Verde,Apartment,A,114,30733425.0,14005.0,245500.0,2149.04
+2026-12-20,Mainland,Braga,Vila Verde,Apartment,B,34,6964220.0,4068.0,199900.0,1804.54
+2026-12-20,Mainland,Braga,Vila Verde,House,A,330,96922009.0,68545.0,269000.0,1482.65
+2026-12-20,Mainland,Braga,Vila Verde,House,B,78,21387290.0,16323.0,271200.0,1445.99
+2026-12-20,Mainland,Braga,Vizela,Apartment,A,67,15858000.0,5544.0,240000.0,3246.75
+2026-12-20,Mainland,Braga,Vizela,Apartment,B,4,878000.0,453.0,172000.0,1687.5
+2026-12-20,Mainland,Braga,Vizela,House,A,36,14389090.0,8378.0,298750.0,1532.05
+2026-12-20,Mainland,Braga,Vizela,House,B,16,4842700.0,3787.0,263500.0,1351.84
+2026-12-20,Mainland,Bragança,Alfândega da Fé,House,A,7,1053250.0,802.0,99000.0,825.89
+2026-12-20,Mainland,Bragança,Alfândega da Fé,House,B,1,55000.0,292.0,55000.0,188.36
+2026-12-20,Mainland,Bragança,Bragança,Apartment,A,63,10917400.0,6834.0,170000.0,1605.69
+2026-12-20,Mainland,Bragança,Bragança,Apartment,B,18,2388000.0,1768.0,136000.0,1313.72
+2026-12-20,Mainland,Bragança,Bragança,Duplex,B,1,225000.0,130.0,225000.0,1730.77
+2026-12-20,Mainland,Bragança,Bragança,House,A,85,18668795.0,16739.0,160000.0,974.62
+2026-12-20,Mainland,Bragança,Bragança,House,B,17,2982000.0,2731.0,170000.0,1055.56
+2026-12-20,Mainland,Bragança,Carrazeda de Ansiães,House,A,21,2876600.0,3383.0,75000.0,575.0
+2026-12-20,Mainland,Bragança,Carrazeda de Ansiães,House,B,1,70000.0,168.0,70000.0,416.67
+2026-12-20,Mainland,Bragança,Freixo de Espada à Cinta,House,A,13,2093500.0,2599.0,69000.0,777.78
+2026-12-20,Mainland,Bragança,Macedo de Cavaleiros,Apartment,A,19,2009900.0,1749.0,85000.0,1062.5
+2026-12-20,Mainland,Bragança,Macedo de Cavaleiros,Apartment,B,5,771000.0,651.0,138000.0,1095.24
+2026-12-20,Mainland,Bragança,Macedo de Cavaleiros,House,A,38,6455700.0,7123.0,148450.0,806.0
+2026-12-20,Mainland,Bragança,Macedo de Cavaleiros,House,B,5,976000.0,1023.0,237000.0,817.24
+2026-12-20,Mainland,Bragança,Miranda do Douro,House,A,13,1640900.0,2371.0,80000.0,727.27
+2026-12-20,Mainland,Bragança,Miranda do Douro,House,B,2,279000.0,446.0,139500.0,677.08
+2026-12-20,Mainland,Bragança,Mirandela,Apartment,A,7,1306500.0,781.0,175000.0,1737.59
+2026-12-20,Mainland,Bragança,Mirandela,Apartment,B,1,197000.0,127.0,197000.0,1551.18
+2026-12-20,Mainland,Bragança,Mirandela,Duplex,B,1,125000.0,108.0,125000.0,1157.41
+2026-12-20,Mainland,Bragança,Mirandela,House,A,36,8688000.0,6624.0,190000.0,1293.86
+2026-12-20,Mainland,Bragança,Mirandela,House,B,8,1546150.0,1482.0,125000.0,1239.97
+2026-12-20,Mainland,Bragança,Mogadouro,House,A,17,2389000.0,3258.0,110000.0,562.5
+2026-12-20,Mainland,Bragança,Mogadouro,House,B,2,340000.0,299.0,170000.0,1040.83
+2026-12-20,Mainland,Bragança,Torre de Moncorvo,Apartment,A,3,200000.0,340.0,65000.0,590.91
+2026-12-20,Mainland,Bragança,Torre de Moncorvo,Apartment,B,1,89000.0,115.0,89000.0,773.91
+2026-12-20,Mainland,Bragança,Torre de Moncorvo,House,A,42,5322300.0,6090.0,86500.0,784.62
+2026-12-20,Mainland,Bragança,Torre de Moncorvo,House,B,10,811500.0,1086.0,44250.0,761.58
+2026-12-20,Mainland,Bragança,Vila Flor,Apartment,A,1,129900.0,134.0,129900.0,969.4
+2026-12-20,Mainland,Bragança,Vila Flor,House,A,15,2423000.0,2629.0,75000.0,906.25
+2026-12-20,Mainland,Bragança,Vila Flor,House,B,2,283000.0,370.0,141500.0,806.76
+2026-12-20,Mainland,Bragança,Vimioso,House,A,20,2426500.0,3191.0,90000.0,675.0
+2026-12-20,Mainland,Bragança,Vimioso,House,B,1,118000.0,150.0,118000.0,786.67
+2026-12-20,Mainland,Bragança,Vinhais,Apartment,A,4,355500.0,358.0,77500.0,961.04
+2026-12-20,Mainland,Bragança,Vinhais,House,A,13,1196760.0,1585.0,57500.0,775.51
+2026-12-20,Mainland,Bragança,Vinhais,House,B,3,327000.0,395.0,129000.0,825.0
+2026-12-20,Mainland,Castelo Branco,Belmonte,Apartment,A,14,1752450.0,1553.0,122475.0,1136.19
+2026-12-20,Mainland,Castelo Branco,Belmonte,Apartment,B,4,481000.0,465.0,124500.0,968.5
+2026-12-20,Mainland,Castelo Branco,Belmonte,House,A,83,9332950.0,11381.0,87500.0,730.09
+2026-12-20,Mainland,Castelo Branco,Belmonte,House,B,20,2162450.0,3348.0,89250.0,659.09
+2026-12-20,Mainland,Castelo Branco,Castelo Branco,Apartment,A,39,5668700.0,3755.0,132500.0,1422.22
+2026-12-20,Mainland,Castelo Branco,Castelo Branco,Apartment,B,14,2010100.0,1587.0,128950.0,1316.32
+2026-12-20,Mainland,Castelo Branco,Castelo Branco,House,A,159,19916997.0,21093.0,59990.0,670.45
+2026-12-20,Mainland,Castelo Branco,Castelo Branco,House,B,35,3273588.0,4940.0,58500.0,465.28
+2026-12-20,Mainland,Castelo Branco,Covilhã,Apartment,A,259,47369360.0,23540.0,170000.0,2181.82
+2026-12-20,Mainland,Castelo Branco,Covilhã,Apartment,B,76,13976950.0,9262.0,184750.0,1631.66
+2026-12-20,Mainland,Castelo Branco,Covilhã,Duplex,A,2,370000.0,277.0,185000.0,2204.92
+2026-12-20,Mainland,Castelo Branco,Covilhã,House,A,268,49074250.0,51411.0,126000.0,853.18
+2026-12-20,Mainland,Castelo Branco,Covilhã,House,B,80,12581890.0,15151.0,99000.0,735.66
+2026-12-20,Mainland,Castelo Branco,Fundão,Apartment,A,44,6779000.0,4509.0,160000.0,1483.82
+2026-12-20,Mainland,Castelo Branco,Fundão,Apartment,B,19,2565900.0,2003.0,133500.0,1279.57
+2026-12-20,Mainland,Castelo Branco,Fundão,House,A,175,25560583.0,27411.0,74000.0,701.85
+2026-12-20,Mainland,Castelo Branco,Fundão,House,B,47,4529500.0,7081.0,55000.0,555.56
+2026-12-20,Mainland,Castelo Branco,Idanha-a-Nova,House,A,116,8239112.0,12604.0,57325.0,635.34
+2026-12-20,Mainland,Castelo Branco,Idanha-a-Nova,House,B,22,1570430.0,2415.0,67250.0,666.66
+2026-12-20,Mainland,Castelo Branco,Oleiros,House,A,17,1401250.0,1646.0,52000.0,744.9
+2026-12-20,Mainland,Castelo Branco,Oleiros,House,B,4,248499.0,662.0,33999.5,155.0
+2026-12-20,Mainland,Castelo Branco,Penamacor,Apartment,A,2,265000.0,340.0,132500.0,850.73
+2026-12-20,Mainland,Castelo Branco,Penamacor,House,A,125,8736253.0,16187.0,56000.0,535.71
+2026-12-20,Mainland,Castelo Branco,Penamacor,House,B,25,1600160.0,3772.0,52000.0,376.88
+2026-12-20,Mainland,Castelo Branco,Proença-a-Nova,Apartment,A,5,521500.0,449.0,80000.0,921.05
+2026-12-20,Mainland,Castelo Branco,Proença-a-Nova,Apartment,B,3,199000.0,321.0,66000.0,707.07
+2026-12-20,Mainland,Castelo Branco,Proença-a-Nova,House,A,43,3839700.0,6377.0,54000.0,600.0
+2026-12-20,Mainland,Castelo Branco,Proença-a-Nova,House,B,14,1439300.0,2914.0,88500.0,580.78
+2026-12-20,Mainland,Castelo Branco,Sertã,Apartment,A,9,1271900.0,888.0,143900.0,1530.0
+2026-12-20,Mainland,Castelo Branco,Sertã,Apartment,B,1,135000.0,330.0,135000.0,409.09
+2026-12-20,Mainland,Castelo Branco,Sertã,House,A,115,17032450.0,17877.0,80000.0,760.46
+2026-12-20,Mainland,Castelo Branco,Sertã,House,B,14,2178000.0,1858.0,117000.0,1001.68
+2026-12-20,Mainland,Castelo Branco,Vila Velha de Ródão,House,A,47,3545149.0,6209.0,69500.0,592.59
+2026-12-20,Mainland,Castelo Branco,Vila Velha de Ródão,House,B,16,578000.0,1898.0,23750.0,245.84
+2026-12-20,Mainland,Castelo Branco,Vila de Rei,Apartment,A,2,262000.0,172.0,131000.0,1523.26
+2026-12-20,Mainland,Castelo Branco,Vila de Rei,House,A,44,4757150.0,6488.0,56075.0,539.76
+2026-12-20,Mainland,Castelo Branco,Vila de Rei,House,B,7,1074000.0,1184.0,140000.0,798.97
+2026-12-20,Mainland,Coimbra,Arganil,Apartment,A,4,640500.0,434.0,157500.0,1582.69
+2026-12-20,Mainland,Coimbra,Arganil,House,A,80,14318600.0,14575.0,95000.0,876.88
+2026-12-20,Mainland,Coimbra,Arganil,House,B,19,2232920.0,3275.0,50000.0,458.82
+2026-12-20,Mainland,Coimbra,Cantanhede,Apartment,A,72,14900400.0,6650.0,187500.0,2535.51
+2026-12-20,Mainland,Coimbra,Cantanhede,Apartment,B,25,4325800.0,2442.0,185000.0,1843.97
+2026-12-20,Mainland,Coimbra,Cantanhede,House,A,155,32449050.0,25667.0,168000.0,1250.0
+2026-12-20,Mainland,Coimbra,Cantanhede,House,B,42,9080800.0,8215.0,160000.0,1077.13
+2026-12-20,Mainland,Coimbra,Coimbra,Apartment,A,764,250123844.0,75146.0,297250.0,3391.74
+2026-12-20,Mainland,Coimbra,Coimbra,Apartment,B,220,57630100.0,21467.0,239750.0,2674.56
+2026-12-20,Mainland,Coimbra,Coimbra,Duplex,A,1,280000.0,140.0,280000.0,2000.0
+2026-12-20,Mainland,Coimbra,Coimbra,Duplex,B,1,275000.0,140.0,275000.0,1964.29
+2026-12-20,Mainland,Coimbra,Coimbra,House,A,415,112678380.0,59431.0,177500.0,1782.61
+2026-12-20,Mainland,Coimbra,Coimbra,House,B,116,27572700.0,17692.0,169750.0,1270.46
+2026-12-20,Mainland,Coimbra,Coimbra,Studio,A,2,375000.0,62.0,187500.0,6055.56
+2026-12-20,Mainland,Coimbra,Condeixa-a-Nova,Apartment,A,97,27145900.0,11154.0,270000.0,2481.75
+2026-12-20,Mainland,Coimbra,Condeixa-a-Nova,Apartment,B,26,5680000.0,3353.0,220000.0,1621.32
+2026-12-20,Mainland,Coimbra,Condeixa-a-Nova,Duplex,B,1,279900.0,123.0,279900.0,2275.61
+2026-12-20,Mainland,Coimbra,Condeixa-a-Nova,House,A,99,21120250.0,14478.0,132500.0,1224.49
+2026-12-20,Mainland,Coimbra,Condeixa-a-Nova,House,B,19,4417500.0,3847.0,250000.0,1256.28
+2026-12-20,Mainland,Coimbra,Figueira da Foz,Apartment,A,363,99453900.0,35081.0,250000.0,2863.64
+2026-12-20,Mainland,Coimbra,Figueira da Foz,Apartment,B,116,24213440.0,11524.0,179450.0,2125.9
+2026-12-20,Mainland,Coimbra,Figueira da Foz,Duplex,A,6,2025000.0,814.0,355000.0,2415.32
+2026-12-20,Mainland,Coimbra,Figueira da Foz,House,A,368,95900390.0,59003.0,192000.0,1539.38
+2026-12-20,Mainland,Coimbra,Figueira da Foz,House,B,90,18513800.0,13729.0,149750.0,1203.88
+2026-12-20,Mainland,Coimbra,Góis,House,A,55,6825350.0,9300.0,80000.0,581.4
+2026-12-20,Mainland,Coimbra,Góis,House,B,14,1134800.0,1859.0,78700.0,660.57
+2026-12-20,Mainland,Coimbra,Lousã,Apartment,A,89,19135210.0,9986.0,199000.0,1975.61
+2026-12-20,Mainland,Coimbra,Lousã,Apartment,B,45,8124590.0,5568.0,144900.0,1409.09
+2026-12-20,Mainland,Coimbra,Lousã,Duplex,A,4,725840.0,677.0,177420.0,1093.92
+2026-12-20,Mainland,Coimbra,Lousã,Duplex,B,4,566900.0,581.0,118950.0,966.0
+2026-12-20,Mainland,Coimbra,Lousã,House,A,136,25698470.0,22400.0,149500.0,1093.9
+2026-12-20,Mainland,Coimbra,Lousã,House,B,27,4733100.0,4402.0,117000.0,1220.47
+2026-12-20,Mainland,Coimbra,Mira,Apartment,A,44,10693000.0,4606.0,232500.0,2364.77
+2026-12-20,Mainland,Coimbra,Mira,Apartment,B,27,6574250.0,3220.0,215000.0,2142.86
+2026-12-20,Mainland,Coimbra,Mira,House,A,36,11693700.0,6063.0,300000.0,2061.63
+2026-12-20,Mainland,Coimbra,Mira,House,B,7,1587000.0,925.0,228000.0,1808.51
+2026-12-20,Mainland,Coimbra,Miranda do Corvo,Apartment,A,22,4561000.0,2525.0,202500.0,1826.5
+2026-12-20,Mainland,Coimbra,Miranda do Corvo,Apartment,B,5,921500.0,642.0,167000.0,1600.0
+2026-12-20,Mainland,Coimbra,Miranda do Corvo,House,A,111,12463600.0,16017.0,68000.0,687.5
+2026-12-20,Mainland,Coimbra,Miranda do Corvo,House,B,28,2714350.0,4376.0,52475.0,631.36
+2026-12-20,Mainland,Coimbra,Montemor-o-Velho,Apartment,A,21,4231200.0,2314.0,215000.0,1782.95
+2026-12-20,Mainland,Coimbra,Montemor-o-Velho,Apartment,B,7,1046900.0,679.0,139500.0,1462.26
+2026-12-20,Mainland,Coimbra,Montemor-o-Velho,House,A,151,21804829.0,19992.0,105000.0,1133.72
+2026-12-20,Mainland,Coimbra,Montemor-o-Velho,House,B,40,4793200.0,5298.0,89000.0,955.36
+2026-12-20,Mainland,Coimbra,Oliveira do Hospital,Apartment,A,24,3580300.0,2806.0,148250.0,1346.61
+2026-12-20,Mainland,Coimbra,Oliveira do Hospital,Apartment,B,5,782900.0,680.0,163000.0,1171.17
+2026-12-20,Mainland,Coimbra,Oliveira do Hospital,House,A,163,25877728.0,27152.0,99900.0,833.33
+2026-12-20,Mainland,Coimbra,Oliveira do Hospital,House,B,25,2800800.0,3773.0,65000.0,644.44
+2026-12-20,Mainland,Coimbra,Pampilhosa da Serra,Apartment,A,1,135000.0,106.0,135000.0,1273.58
+2026-12-20,Mainland,Coimbra,Pampilhosa da Serra,Apartment,B,1,99000.0,106.0,99000.0,933.96
+2026-12-20,Mainland,Coimbra,Pampilhosa da Serra,House,A,37,3605299.0,5567.0,55000.0,638.89
+2026-12-20,Mainland,Coimbra,Pampilhosa da Serra,House,B,4,416000.0,505.0,104000.0,962.37
+2026-12-20,Mainland,Coimbra,Penacova,Apartment,A,5,622000.0,652.0,110000.0,1309.52
+2026-12-20,Mainland,Coimbra,Penacova,Apartment,B,3,409000.0,525.0,140000.0,734.38
+2026-12-20,Mainland,Coimbra,Penacova,House,A,91,8670660.0,11587.0,60000.0,735.85
+2026-12-20,Mainland,Coimbra,Penacova,House,B,18,1749900.0,2308.0,60000.0,741.34
+2026-12-20,Mainland,Coimbra,Penela,Apartment,A,6,828000.0,495.0,134500.0,1800.12
+2026-12-20,Mainland,Coimbra,Penela,Apartment,B,2,266000.0,259.0,133000.0,1050.97
+2026-12-20,Mainland,Coimbra,Penela,House,A,58,8351699.0,8492.0,76250.0,936.2
+2026-12-20,Mainland,Coimbra,Penela,House,B,11,1033400.0,1347.0,80000.0,708.33
+2026-12-20,Mainland,Coimbra,Soure,Apartment,A,30,5039395.0,3383.0,173500.0,1410.7
+2026-12-20,Mainland,Coimbra,Soure,Apartment,B,11,1500400.0,1151.0,130000.0,1194.44
+2026-12-20,Mainland,Coimbra,Soure,House,A,153,19784204.0,19612.0,85000.0,895.52
+2026-12-20,Mainland,Coimbra,Soure,House,B,33,4036500.0,4081.0,90000.0,918.37
+2026-12-20,Mainland,Coimbra,Tábua,Apartment,A,2,232000.0,201.0,116000.0,1152.53
+2026-12-20,Mainland,Coimbra,Tábua,House,A,52,6461600.0,7566.0,82450.0,713.52
+2026-12-20,Mainland,Coimbra,Tábua,House,B,16,2670200.0,2985.0,139500.0,800.06
+2026-12-20,Mainland,Coimbra,Vila Nova de Poiares,Apartment,A,24,4670900.0,2498.0,215500.0,2334.98
+2026-12-20,Mainland,Coimbra,Vila Nova de Poiares,Apartment,B,5,627000.0,621.0,128000.0,1006.49
+2026-12-20,Mainland,Coimbra,Vila Nova de Poiares,Duplex,A,3,650000.0,511.0,215000.0,1335.4
+2026-12-20,Mainland,Coimbra,Vila Nova de Poiares,Duplex,B,2,370000.0,384.0,185000.0,972.06
+2026-12-20,Mainland,Coimbra,Vila Nova de Poiares,House,A,63,10927644.0,12341.0,98000.0,809.25
+2026-12-20,Mainland,Coimbra,Vila Nova de Poiares,House,B,15,1816900.0,2797.0,99000.0,687.5
+2026-12-20,Mainland,Faro,Albufeira,Apartment,A,405,121825290.0,31376.0,260000.0,3709.68
+2026-12-20,Mainland,Faro,Albufeira,Apartment,B,91,22214640.0,6917.0,225000.0,3137.25
+2026-12-20,Mainland,Faro,Albufeira,House,A,180,207659550.0,37466.0,752500.0,4432.17
+2026-12-20,Mainland,Faro,Albufeira,House,B,41,44673400.0,9120.0,785000.0,3846.15
+2026-12-20,Mainland,Faro,Albufeira,Studio,A,1,12000.0,30.0,12000.0,400.0
+2026-12-20,Mainland,Faro,Alcoutim,House,A,47,7444600.0,5190.0,94500.0,1200.0
+2026-12-20,Mainland,Faro,Alcoutim,House,B,5,525900.0,665.0,114900.0,848.1
+2026-12-20,Mainland,Faro,Aljezur,Apartment,A,13,5370900.0,1163.0,420000.0,4615.38
+2026-12-20,Mainland,Faro,Aljezur,Apartment,B,2,787900.0,140.0,393950.0,6175.26
+2026-12-20,Mainland,Faro,Aljezur,House,A,31,20878000.0,4996.0,610000.0,4436.55
+2026-12-20,Mainland,Faro,Aljezur,House,B,4,2080525.0,536.0,440000.0,4004.3
+2026-12-20,Mainland,Faro,Castro Marim,Apartment,A,52,56402900.0,5277.0,1062500.0,11422.13
+2026-12-20,Mainland,Faro,Castro Marim,Apartment,B,6,1280000.0,454.0,197500.0,2770.07
+2026-12-20,Mainland,Faro,Castro Marim,House,A,77,36125900.0,11058.0,369000.0,3088.89
+2026-12-20,Mainland,Faro,Castro Marim,House,B,18,7756900.0,3017.0,417500.0,2177.14
+2026-12-20,Mainland,Faro,Faro,Apartment,A,282,131652420.07,33308.0,415000.0,3940.31
+2026-12-20,Mainland,Faro,Faro,Apartment,B,85,29383500.0,8348.0,305000.0,3600.0
+2026-12-20,Mainland,Faro,Faro,Duplex,A,10,6560750.0,1822.0,600000.0,3717.4
+2026-12-20,Mainland,Faro,Faro,House,A,126,102124430.0,22777.0,617500.0,4166.66
+2026-12-20,Mainland,Faro,Faro,House,B,31,29659350.0,7870.0,650000.0,3157.89
+2026-12-20,Mainland,Faro,Lagoa (Algarve),Apartment,A,94,42312150.0,8830.0,362500.0,4010.1
+2026-12-20,Mainland,Faro,Lagoa (Algarve),Apartment,B,46,15190990.0,4057.0,255000.0,3530.29
+2026-12-20,Mainland,Faro,Lagoa (Algarve),Duplex,A,3,1220000.0,339.0,420000.0,3818.18
+2026-12-20,Mainland,Faro,Lagoa (Algarve),Duplex,B,1,289000.0,223.0,289000.0,1295.96
+2026-12-20,Mainland,Faro,Lagoa (Algarve),House,A,106,119685400.0,21904.0,672500.0,4454.34
+2026-12-20,Mainland,Faro,Lagoa (Algarve),House,B,29,23691000.0,5237.0,575000.0,4069.77
+2026-12-20,Mainland,Faro,Lagos,Apartment,A,209,113046400.0,20759.0,540000.0,5652.17
+2026-12-20,Mainland,Faro,Lagos,Apartment,B,20,5531250.0,1667.0,245000.0,3222.4
+2026-12-20,Mainland,Faro,Lagos,House,A,70,77546500.0,14128.0,800000.0,5212.11
+2026-12-20,Mainland,Faro,Lagos,House,B,12,8198000.0,1643.0,407000.0,4500.0
+2026-12-20,Mainland,Faro,Loulé,Apartment,A,513,317675110.0,54591.0,398000.0,4805.77
+2026-12-20,Mainland,Faro,Loulé,Apartment,B,105,42417930.0,9746.0,359000.0,4285.71
+2026-12-20,Mainland,Faro,Loulé,Duplex,A,2,845000.0,385.0,422500.0,2195.58
+2026-12-20,Mainland,Faro,Loulé,House,A,308,464483950.0,76106.0,960000.0,5040.04
+2026-12-20,Mainland,Faro,Loulé,House,B,51,52217900.0,12012.0,775000.0,3794.64
+2026-12-20,Mainland,Faro,Monchique,Apartment,A,6,897500.0,375.0,149250.0,2389.43
+2026-12-20,Mainland,Faro,Monchique,Apartment,B,1,125000.0,50.0,125000.0,2500.0
+2026-12-20,Mainland,Faro,Monchique,House,A,23,6480500.0,2648.0,235000.0,2333.33
+2026-12-20,Mainland,Faro,Monchique,House,B,5,1340000.0,415.0,310000.0,3106.8
+2026-12-20,Mainland,Faro,Olhão,Apartment,A,140,59507881.92,14871.0,350000.0,3206.74
+2026-12-20,Mainland,Faro,Olhão,Apartment,B,39,11937400.0,3795.0,260000.0,2608.7
+2026-12-20,Mainland,Faro,Olhão,House,A,131,76253500.0,21401.0,490000.0,3389.83
+2026-12-20,Mainland,Faro,Olhão,House,B,23,10082000.0,3457.0,355000.0,2868.85
+2026-12-20,Mainland,Faro,Portimão,Apartment,A,956,369652644.0,85762.0,350000.0,4201.39
+2026-12-20,Mainland,Faro,Portimão,Apartment,B,196,58793390.0,17060.0,270000.0,3261.68
+2026-12-20,Mainland,Faro,Portimão,Duplex,A,3,1165000.0,468.0,370000.0,2243.59
+2026-12-20,Mainland,Faro,Portimão,Duplex,B,2,781000.0,298.0,390500.0,3065.04
+2026-12-20,Mainland,Faro,Portimão,House,A,165,139808300.0,29697.0,698000.0,4216.87
+2026-12-20,Mainland,Faro,Portimão,House,B,32,21063650.0,5753.0,490000.0,2945.08
+2026-12-20,Mainland,Faro,Silves,Apartment,A,161,59505547.01,13349.0,340000.0,4354.17
+2026-12-20,Mainland,Faro,Silves,Apartment,B,34,9263117.5,2556.0,245000.0,3395.39
+2026-12-20,Mainland,Faro,Silves,House,A,136,76977550.0,24430.0,482500.0,3163.75
+2026-12-20,Mainland,Faro,Silves,House,B,33,18392900.0,5503.0,330000.0,2371.13
+2026-12-20,Mainland,Faro,São Brás de Alportel,Apartment,A,11,3957000.0,1548.0,290000.0,2475.73
+2026-12-20,Mainland,Faro,São Brás de Alportel,Apartment,B,7,2050000.0,894.0,250000.0,2192.98
+2026-12-20,Mainland,Faro,São Brás de Alportel,House,A,22,16330000.0,5923.0,750000.0,3266.47
+2026-12-20,Mainland,Faro,São Brás de Alportel,House,B,4,1169000.0,540.0,282000.0,1820.62
+2026-12-20,Mainland,Faro,Tavira,Apartment,A,249,100135305.0,21718.0,365000.0,4465.65
+2026-12-20,Mainland,Faro,Tavira,Apartment,B,55,15937200.0,4958.0,275000.0,3269.23
+2026-12-20,Mainland,Faro,Tavira,Duplex,A,2,780000.0,279.0,390000.0,2808.31
+2026-12-20,Mainland,Faro,Tavira,Duplex,B,1,415000.0,131.0,415000.0,3167.94
+2026-12-20,Mainland,Faro,Tavira,House,A,114,63302600.0,16286.0,394250.0,3404.3
+2026-12-20,Mainland,Faro,Tavira,House,B,20,9813500.0,2897.0,540000.0,3321.89
+2026-12-20,Mainland,Faro,Vila Real de Santo António,Apartment,A,85,25773800.0,7234.0,270000.0,3247.86
+2026-12-20,Mainland,Faro,Vila Real de Santo António,Apartment,B,42,14529600.0,3633.0,225000.0,3518.3
+2026-12-20,Mainland,Faro,Vila Real de Santo António,House,A,32,20448400.0,4605.0,357500.0,3368.94
+2026-12-20,Mainland,Faro,Vila Real de Santo António,House,B,16,4927900.0,1702.0,310450.0,3190.81
+2026-12-20,Mainland,Faro,Vila do Bispo,Apartment,A,9,2823000.0,606.0,320000.0,4587.3
+2026-12-20,Mainland,Faro,Vila do Bispo,Apartment,B,3,1095000.0,227.0,299000.0,3646.34
+2026-12-20,Mainland,Faro,Vila do Bispo,House,A,42,23686025.0,5522.0,460000.0,4177.13
+2026-12-20,Mainland,Faro,Vila do Bispo,House,B,11,4805000.0,1167.0,350000.0,3636.36
+2026-12-20,Mainland,Guarda,Aguiar da Beira,House,A,19,2856400.0,2109.0,88000.0,938.51
+2026-12-20,Mainland,Guarda,Aguiar da Beira,House,B,1,159000.0,189.0,159000.0,841.27
+2026-12-20,Mainland,Guarda,Almeida,Apartment,A,4,233500.0,464.0,29500.0,487.64
+2026-12-20,Mainland,Guarda,Almeida,House,A,15,1901900.0,2733.0,80000.0,781.25
+2026-12-20,Mainland,Guarda,Almeida,House,B,5,690000.0,744.0,75000.0,789.47
+2026-12-20,Mainland,Guarda,Celorico da Beira,Apartment,A,2,218000.0,185.0,109000.0,1149.66
+2026-12-20,Mainland,Guarda,Celorico da Beira,House,A,47,5302850.0,5865.0,75000.0,692.31
+2026-12-20,Mainland,Guarda,Celorico da Beira,House,B,8,890500.0,1009.0,79250.0,752.78
+2026-12-20,Mainland,Guarda,Figueira de Castelo Rodrigo,Apartment,A,1,90000.0,97.0,90000.0,927.84
+2026-12-20,Mainland,Guarda,Figueira de Castelo Rodrigo,House,A,42,3290600.0,5030.0,45000.0,554.94
+2026-12-20,Mainland,Guarda,Figueira de Castelo Rodrigo,House,B,6,777200.0,618.0,72600.0,907.74
+2026-12-20,Mainland,Guarda,Fornos de Algodres,Apartment,A,1,79500.0,79.0,79500.0,1006.33
+2026-12-20,Mainland,Guarda,Fornos de Algodres,Apartment,B,2,160000.0,156.0,80000.0,1024.99
+2026-12-20,Mainland,Guarda,Fornos de Algodres,House,A,52,5235570.0,6822.0,60000.0,647.31
+2026-12-20,Mainland,Guarda,Fornos de Algodres,House,B,4,681450.0,705.0,134000.0,1023.23
+2026-12-20,Mainland,Guarda,Gouveia,Apartment,A,3,256000.0,236.0,79000.0,1392.41
+2026-12-20,Mainland,Guarda,Gouveia,House,A,72,9966850.0,11616.0,80000.0,675.0
+2026-12-20,Mainland,Guarda,Gouveia,House,B,13,1381899.0,2194.0,50000.0,516.67
+2026-12-20,Mainland,Guarda,Guarda,Apartment,A,22,2862900.0,1851.0,134500.0,1457.4
+2026-12-20,Mainland,Guarda,Guarda,Apartment,B,5,705000.0,568.0,142000.0,1378.64
+2026-12-20,Mainland,Guarda,Guarda,Duplex,A,1,246000.0,231.0,246000.0,1064.94
+2026-12-20,Mainland,Guarda,Guarda,House,A,73,9061300.0,9245.0,65000.0,714.29
+2026-12-20,Mainland,Guarda,Guarda,House,B,17,1868000.0,2534.0,45000.0,416.67
+2026-12-20,Mainland,Guarda,Manteigas,Apartment,A,6,625000.0,816.0,110000.0,786.26
+2026-12-20,Mainland,Guarda,Manteigas,Apartment,B,2,152000.0,169.0,76000.0,899.64
+2026-12-20,Mainland,Guarda,Manteigas,House,A,34,3849900.0,5252.0,68950.0,559.81
+2026-12-20,Mainland,Guarda,Manteigas,House,B,2,125000.0,428.0,62500.0,327.77
+2026-12-20,Mainland,Guarda,Mêda,House,A,17,1431500.0,2153.0,60000.0,625.0
+2026-12-20,Mainland,Guarda,Mêda,House,B,2,148000.0,233.0,74000.0,730.86
+2026-12-20,Mainland,Guarda,Pinhel,House,A,32,2248890.0,3376.0,46500.0,600.0
+2026-12-20,Mainland,Guarda,Pinhel,House,B,12,995900.0,1469.0,43750.0,567.71
+2026-12-20,Mainland,Guarda,Sabugal,House,A,50,5103507.0,6286.0,84000.0,581.16
+2026-12-20,Mainland,Guarda,Sabugal,House,B,7,524000.0,782.0,30000.0,461.54
+2026-12-20,Mainland,Guarda,Seia,Apartment,A,42,6127500.0,4372.0,153500.0,1449.86
+2026-12-20,Mainland,Guarda,Seia,Apartment,B,4,549000.0,517.0,147000.0,1007.12
+2026-12-20,Mainland,Guarda,Seia,House,A,129,19795100.0,21572.0,110000.0,919.35
+2026-12-20,Mainland,Guarda,Seia,House,B,39,4239500.0,5330.0,88000.0,775.86
+2026-12-20,Mainland,Guarda,Trancoso,Apartment,A,1,69000.0,83.0,69000.0,831.33
+2026-12-20,Mainland,Guarda,Trancoso,House,A,33,3556400.0,4236.0,55000.0,611.11
+2026-12-20,Mainland,Guarda,Trancoso,House,B,5,406000.0,673.0,40000.0,314.96
+2026-12-20,Mainland,Guarda,Vila Nova de Foz Côa,Apartment,A,4,327000.0,378.0,77500.0,856.27
+2026-12-20,Mainland,Guarda,Vila Nova de Foz Côa,Duplex,A,1,170000.0,140.0,170000.0,1214.29
+2026-12-20,Mainland,Guarda,Vila Nova de Foz Côa,House,A,23,2838050.0,3234.0,115000.0,862.07
+2026-12-20,Mainland,Guarda,Vila Nova de Foz Côa,House,B,6,819500.0,930.0,167500.0,802.62
+2026-12-20,Mainland,Leiria,Alcobaça,Apartment,A,173,55753108.0,17709.0,276500.0,2750.0
+2026-12-20,Mainland,Leiria,Alcobaça,Apartment,B,55,11090700.0,5323.0,184900.0,1900.0
+2026-12-20,Mainland,Leiria,Alcobaça,House,A,299,91888660.0,48488.0,284000.0,1925.0
+2026-12-20,Mainland,Leiria,Alcobaça,House,B,80,21194090.0,15113.0,193750.0,1608.52
+2026-12-20,Mainland,Leiria,Alvaiázere,Apartment,A,9,1367004.0,1010.0,155701.0,1526.48
+2026-12-20,Mainland,Leiria,Alvaiázere,Apartment,B,2,245000.0,209.0,122500.0,1183.8
+2026-12-20,Mainland,Leiria,Alvaiázere,House,A,126,14550300.0,18688.0,87500.0,717.36
+2026-12-20,Mainland,Leiria,Alvaiázere,House,B,30,2683100.0,4336.0,71250.0,568.78
+2026-12-20,Mainland,Leiria,Ansião,Apartment,A,14,1781500.0,1265.0,123500.0,1639.92
+2026-12-20,Mainland,Leiria,Ansião,Apartment,B,7,725000.0,486.0,98000.0,1704.55
+2026-12-20,Mainland,Leiria,Ansião,House,A,138,17763236.0,20932.0,70000.0,726.4
+2026-12-20,Mainland,Leiria,Ansião,House,B,28,2722400.0,3954.0,77500.0,755.04
+2026-12-20,Mainland,Leiria,Batalha,Apartment,A,22,5495000.0,2729.0,244750.0,2132.32
+2026-12-20,Mainland,Leiria,Batalha,Apartment,B,8,1791900.0,841.0,232500.0,2269.84
+2026-12-20,Mainland,Leiria,Batalha,House,A,66,19795450.0,10590.0,272250.0,1779.69
+2026-12-20,Mainland,Leiria,Batalha,House,B,14,2833400.0,2012.0,186450.0,1459.59
+2026-12-20,Mainland,Leiria,Bombarral,Apartment,A,16,4123500.0,2032.0,256000.0,1938.28
+2026-12-20,Mainland,Leiria,Bombarral,Apartment,B,2,361900.0,187.0,180950.0,2002.22
+2026-12-20,Mainland,Leiria,Bombarral,House,A,57,19837550.0,10423.0,319000.0,1797.3
+2026-12-20,Mainland,Leiria,Bombarral,House,B,15,5243500.0,3347.0,199000.0,1316.04
+2026-12-20,Mainland,Leiria,Caldas da Rainha,Apartment,A,102,25708138.0,10463.0,229500.0,2374.58
+2026-12-20,Mainland,Leiria,Caldas da Rainha,Apartment,B,42,8560479.0,4571.0,168500.0,1712.96
+2026-12-20,Mainland,Leiria,Caldas da Rainha,Duplex,A,4,1325000.0,663.0,307500.0,1805.7
+2026-12-20,Mainland,Leiria,Caldas da Rainha,Duplex,B,1,300000.0,183.0,300000.0,1639.34
+2026-12-20,Mainland,Leiria,Caldas da Rainha,House,A,163,60162479.0,28518.0,379500.0,2411.17
+2026-12-20,Mainland,Leiria,Caldas da Rainha,House,B,65,21793800.0,10804.0,350000.0,2100.0
+2026-12-20,Mainland,Leiria,Castanheira de Pêra,Apartment,B,1,77000.0,118.0,77000.0,652.54
+2026-12-20,Mainland,Leiria,Castanheira de Pêra,House,A,44,4566000.0,6342.0,73500.0,627.96
+2026-12-20,Mainland,Leiria,Castanheira de Pêra,House,B,4,356000.0,386.0,90500.0,842.23
+2026-12-20,Mainland,Leiria,Figueiró dos Vinhos,Apartment,A,1,100000.0,95.0,100000.0,1052.63
+2026-12-20,Mainland,Leiria,Figueiró dos Vinhos,House,A,65,8880100.0,10119.0,67500.0,738.01
+2026-12-20,Mainland,Leiria,Figueiró dos Vinhos,House,B,17,2394500.0,3553.0,75000.0,554.19
+2026-12-20,Mainland,Leiria,Leiria,Apartment,A,369,127029250.0,43470.0,275000.0,2800.0
+2026-12-20,Mainland,Leiria,Leiria,Apartment,B,128,30087100.0,14258.0,220000.0,2075.32
+2026-12-20,Mainland,Leiria,Leiria,Duplex,A,2,959000.0,273.0,479500.0,3625.26
+2026-12-20,Mainland,Leiria,Leiria,Duplex,B,1,264000.0,292.0,264000.0,904.11
+2026-12-20,Mainland,Leiria,Leiria,House,A,307,110449977.0,57634.0,335000.0,1904.76
+2026-12-20,Mainland,Leiria,Leiria,House,B,90,29637000.0,19124.0,287500.0,1559.03
+2026-12-20,Mainland,Leiria,Leiria,Studio,A,1,155000.0,38.0,155000.0,4078.95
+2026-12-20,Mainland,Leiria,Marinha Grande,Apartment,A,71,14176400.0,7652.0,193000.0,1885.96
+2026-12-20,Mainland,Leiria,Marinha Grande,Apartment,B,20,2923800.0,2248.0,142450.0,1245.44
+2026-12-20,Mainland,Leiria,Marinha Grande,House,A,104,27491390.0,17111.0,254950.0,1802.78
+2026-12-20,Mainland,Leiria,Marinha Grande,House,B,41,9583050.0,7356.0,215000.0,1312.5
+2026-12-20,Mainland,Leiria,Nazaré,Apartment,A,146,52115080.0,15489.0,337500.0,3619.45
+2026-12-20,Mainland,Leiria,Nazaré,Apartment,B,43,12614300.0,4047.0,289000.0,3230.77
+2026-12-20,Mainland,Leiria,Nazaré,Duplex,A,1,459900.0,108.0,459900.0,4258.33
+2026-12-20,Mainland,Leiria,Nazaré,House,A,86,35020498.0,13758.0,355000.0,2605.42
+2026-12-20,Mainland,Leiria,Nazaré,House,B,33,10774400.0,4954.0,279000.0,2513.51
+2026-12-20,Mainland,Leiria,Pedrógão Grande,Apartment,A,1,145000.0,152.0,145000.0,953.95
+2026-12-20,Mainland,Leiria,Pedrógão Grande,House,A,16,2355780.0,2845.0,144000.0,823.6
+2026-12-20,Mainland,Leiria,Pedrógão Grande,House,B,6,1212000.0,1235.0,199000.0,725.96
+2026-12-20,Mainland,Leiria,Peniche,Apartment,A,121,39633050.0,11026.0,295000.0,3602.94
+2026-12-20,Mainland,Leiria,Peniche,Apartment,B,39,7461900.0,3141.0,185000.0,2352.94
+2026-12-20,Mainland,Leiria,Peniche,House,A,116,47221700.0,18050.0,317500.0,2748.58
+2026-12-20,Mainland,Leiria,Peniche,House,B,31,9988450.0,4059.0,320000.0,2480.62
+2026-12-20,Mainland,Leiria,Pombal,Apartment,A,121,27688260.0,13984.0,225000.0,1923.08
+2026-12-20,Mainland,Leiria,Pombal,Apartment,B,51,10559500.0,7542.0,200000.0,1458.65
+2026-12-20,Mainland,Leiria,Pombal,House,A,246,57867224.0,50588.0,180000.0,1149.68
+2026-12-20,Mainland,Leiria,Pombal,House,B,66,11178100.0,12905.0,141950.0,1034.31
+2026-12-20,Mainland,Leiria,Porto de Mós,Apartment,A,28,5841750.0,3246.0,206950.0,1677.66
+2026-12-20,Mainland,Leiria,Porto de Mós,Apartment,B,13,2038850.0,1528.0,165000.0,1355.93
+2026-12-20,Mainland,Leiria,Porto de Mós,House,A,134,30476789.0,23358.0,159950.0,1309.5
+2026-12-20,Mainland,Leiria,Porto de Mós,House,B,48,8911750.0,8539.0,145000.0,1102.77
+2026-12-20,Mainland,Leiria,Óbidos,Apartment,A,12,5334000.0,1293.0,327500.0,3369.26
+2026-12-20,Mainland,Leiria,Óbidos,Apartment,B,1,270000.0,100.0,270000.0,2700.0
+2026-12-20,Mainland,Leiria,Óbidos,House,A,132,94804240.0,27506.0,617500.0,3245.58
+2026-12-20,Mainland,Leiria,Óbidos,House,B,49,23376667.0,9098.0,370000.0,2487.44
+2026-12-20,Mainland,Lisboa,Alenquer,Apartment,A,275,69106800.0,27597.0,250000.0,2543.86
+2026-12-20,Mainland,Lisboa,Alenquer,Apartment,B,92,16749911.0,9267.0,173500.0,1842.59
+2026-12-20,Mainland,Lisboa,Alenquer,Duplex,A,1,225000.0,132.0,225000.0,1704.55
+2026-12-20,Mainland,Lisboa,Alenquer,House,A,313,85236360.0,47677.0,250000.0,1979.17
+2026-12-20,Mainland,Lisboa,Alenquer,House,B,97,20908350.0,16748.0,174900.0,1409.6
+2026-12-20,Mainland,Lisboa,Amadora,Apartment,A,998,307935054.0,82257.0,286250.0,3800.82
+2026-12-20,Mainland,Lisboa,Amadora,Apartment,B,283,63370469.0,22021.0,200000.0,2926.83
+2026-12-20,Mainland,Lisboa,Amadora,Duplex,A,3,1398000.0,368.0,430000.0,3894.74
+2026-12-20,Mainland,Lisboa,Amadora,House,A,48,50941492.0,10284.0,792500.0,4007.56
+2026-12-20,Mainland,Lisboa,Amadora,House,B,9,2966000.0,1135.0,250000.0,2530.61
+2026-12-20,Mainland,Lisboa,Arruda dos Vinhos,Apartment,A,42,13094000.0,4423.0,298000.0,3044.68
+2026-12-20,Mainland,Lisboa,Arruda dos Vinhos,Apartment,B,22,5240899.0,2291.0,227000.0,2134.23
+2026-12-20,Mainland,Lisboa,Arruda dos Vinhos,Duplex,B,1,418000.0,195.0,418000.0,2143.59
+2026-12-20,Mainland,Lisboa,Arruda dos Vinhos,House,A,107,42169500.0,17277.0,330000.0,2397.66
+2026-12-20,Mainland,Lisboa,Arruda dos Vinhos,House,B,31,8156062.0,4635.0,151500.0,1532.26
+2026-12-20,Mainland,Lisboa,Azambuja,Apartment,A,75,17764810.0,7701.0,245000.0,2377.05
+2026-12-20,Mainland,Lisboa,Azambuja,Apartment,B,27,4368000.0,2734.0,157000.0,1733.33
+2026-12-20,Mainland,Lisboa,Azambuja,Duplex,A,1,295000.0,173.0,295000.0,1705.2
+2026-12-20,Mainland,Lisboa,Azambuja,House,A,178,56086900.0,26228.0,249500.0,2209.5
+2026-12-20,Mainland,Lisboa,Azambuja,House,B,48,8639000.0,5288.0,139000.0,1591.99
+2026-12-20,Mainland,Lisboa,Cadaval,Apartment,A,8,1731000.0,1006.0,237500.0,1692.1
+2026-12-20,Mainland,Lisboa,Cadaval,Apartment,B,4,493000.0,366.0,134000.0,1502.14
+2026-12-20,Mainland,Lisboa,Cadaval,House,A,104,28586700.0,16432.0,229500.0,1773.84
+2026-12-20,Mainland,Lisboa,Cadaval,House,B,36,7130400.0,5331.0,170000.0,1439.28
+2026-12-20,Mainland,Lisboa,Cascais,Apartment,A,1215,1068696286.2,141223.0,610000.0,6326.53
+2026-12-20,Mainland,Lisboa,Cascais,Apartment,B,383,281004162.0,41999.0,475000.0,5250.0
+2026-12-20,Mainland,Lisboa,Cascais,Duplex,A,22,35741500.0,3649.0,1405000.0,8950.0
+2026-12-20,Mainland,Lisboa,Cascais,Duplex,B,9,10455000.0,1523.0,1100000.0,5721.15
+2026-12-20,Mainland,Lisboa,Cascais,House,A,1072,1925487110.0,249253.0,1350000.0,6816.98
+2026-12-20,Mainland,Lisboa,Cascais,House,B,322,510956000.0,73373.0,1085000.0,6075.15
+2026-12-20,Mainland,Lisboa,Cascais,Studio,A,3,630000.0,69.0,210000.0,12058.82
+2026-12-20,Mainland,Lisboa,Lisboa,Apartment,A,6139,4308301538.5,597353.0,555000.0,6868.13
+2026-12-20,Mainland,Lisboa,Lisboa,Apartment,B,1572,891908278.5,146249.0,450000.0,5690.02
+2026-12-20,Mainland,Lisboa,Lisboa,Duplex,A,71,94379500.0,12343.0,1100000.0,7619.05
+2026-12-20,Mainland,Lisboa,Lisboa,Duplex,B,16,29527000.0,3039.0,1250000.0,7827.54
+2026-12-20,Mainland,Lisboa,Lisboa,House,A,273,482770350.0,59118.0,1200000.0,7300.0
+2026-12-20,Mainland,Lisboa,Lisboa,House,B,85,117968800.0,15988.0,850000.0,6785.71
+2026-12-20,Mainland,Lisboa,Lisboa,Studio,A,12,5001000.0,806.0,275000.0,6319.2
+2026-12-20,Mainland,Lisboa,Lisboa,Studio,B,1,99000.0,17.0,99000.0,5823.53
+2026-12-20,Mainland,Lisboa,Loures,Apartment,A,1262,510440462.0,116084.0,375000.0,4277.8
+2026-12-20,Mainland,Lisboa,Loures,Apartment,B,271,79358715.0,23750.0,249000.0,3208.33
+2026-12-20,Mainland,Lisboa,Loures,Duplex,A,12,8680000.0,2371.0,750000.0,4121.65
+2026-12-20,Mainland,Lisboa,Loures,Duplex,B,3,3795000.0,624.0,1375000.0,7051.28
+2026-12-20,Mainland,Lisboa,Loures,House,A,302,169414090.0,52383.0,540000.0,3434.47
+2026-12-20,Mainland,Lisboa,Loures,House,B,105,55323700.0,18207.0,500000.0,3094.17
+2026-12-20,Mainland,Lisboa,Loures,Studio,A,1,30000.0,25.0,30000.0,1200.0
+2026-12-20,Mainland,Lisboa,Lourinhã,Apartment,A,71,25334750.0,7909.0,300000.0,3023.26
+2026-12-20,Mainland,Lisboa,Lourinhã,Apartment,B,38,9115250.0,4119.0,240000.0,2359.81
+2026-12-20,Mainland,Lisboa,Lourinhã,House,A,224,96371437.0,42081.0,398000.0,2184.3
+2026-12-20,Mainland,Lisboa,Lourinhã,House,B,80,29285934.0,12741.0,289750.0,2177.86
+2026-12-20,Mainland,Lisboa,Mafra,Apartment,A,347,162329164.0,40520.0,430000.0,4104.48
+2026-12-20,Mainland,Lisboa,Mafra,Apartment,B,97,36481650.0,12129.0,350000.0,2990.65
+2026-12-20,Mainland,Lisboa,Mafra,Duplex,A,6,3062900.0,834.0,494950.0,4165.06
+2026-12-20,Mainland,Lisboa,Mafra,House,A,422,304631537.0,82438.0,650000.0,3584.12
+2026-12-20,Mainland,Lisboa,Mafra,House,B,108,62162900.0,20918.0,532500.0,2726.11
+2026-12-20,Mainland,Lisboa,Odivelas,Apartment,A,736,274719091.0,67157.0,330000.0,4085.11
+2026-12-20,Mainland,Lisboa,Odivelas,Apartment,B,272,79749629.0,23437.0,254400.0,3267.18
+2026-12-20,Mainland,Lisboa,Odivelas,Duplex,A,1,215000.0,77.0,215000.0,2792.21
+2026-12-20,Mainland,Lisboa,Odivelas,Duplex,B,1,235000.0,77.0,235000.0,3051.95
+2026-12-20,Mainland,Lisboa,Odivelas,House,A,222,160654180.0,45924.0,700000.0,3621.52
+2026-12-20,Mainland,Lisboa,Odivelas,House,B,74,47467087.0,15106.0,599000.0,3161.7
+2026-12-20,Mainland,Lisboa,Odivelas,Studio,A,1,120000.0,33.0,120000.0,3636.36
+2026-12-20,Mainland,Lisboa,Oeiras,Apartment,A,1314,868080302.0,150465.0,560000.0,5448.5
+2026-12-20,Mainland,Lisboa,Oeiras,Apartment,B,355,161802358.0,34986.0,385000.0,4390.24
+2026-12-20,Mainland,Lisboa,Oeiras,Duplex,A,21,18522500.0,2902.0,750000.0,7242.99
+2026-12-20,Mainland,Lisboa,Oeiras,Duplex,B,6,2056000.0,476.0,345000.0,4405.34
+2026-12-20,Mainland,Lisboa,Oeiras,House,A,282,387016211.0,62610.0,1047000.0,5887.6
+2026-12-20,Mainland,Lisboa,Oeiras,House,B,76,95013500.0,19104.0,930000.0,4622.52
+2026-12-20,Mainland,Lisboa,Oeiras,Studio,B,2,325000.0,80.0,162500.0,4160.36
+2026-12-20,Mainland,Lisboa,Sintra,Apartment,A,2409,752994427.72,213420.0,279500.0,3382.35
+2026-12-20,Mainland,Lisboa,Sintra,Apartment,B,769,172615265.96,66733.0,199800.0,2500.0
+2026-12-20,Mainland,Lisboa,Sintra,Duplex,A,15,6220490.0,2452.0,350000.0,2634.36
+2026-12-20,Mainland,Lisboa,Sintra,Duplex,B,7,4305000.0,1224.0,555000.0,2775.33
+2026-12-20,Mainland,Lisboa,Sintra,House,A,924,801391155.0,188934.0,673700.0,3732.34
+2026-12-20,Mainland,Lisboa,Sintra,House,B,279,193365749.0,56587.0,520000.0,3250.0
+2026-12-20,Mainland,Lisboa,Sintra,Studio,A,1,285000.0,111.0,285000.0,2567.57
+2026-12-20,Mainland,Lisboa,Sobral de Monte Agraço,Apartment,A,17,4752700.0,1783.0,280000.0,2621.85
+2026-12-20,Mainland,Lisboa,Sobral de Monte Agraço,Apartment,B,6,1323900.0,692.0,217500.0,1912.27
+2026-12-20,Mainland,Lisboa,Sobral de Monte Agraço,Duplex,A,1,395000.0,123.0,395000.0,3211.38
+2026-12-20,Mainland,Lisboa,Sobral de Monte Agraço,House,A,92,32711480.0,15454.0,303000.0,2500.54
+2026-12-20,Mainland,Lisboa,Sobral de Monte Agraço,House,B,21,4788050.0,3471.0,175000.0,1081.97
+2026-12-20,Mainland,Lisboa,Torres Vedras,Apartment,A,157,53848400.0,19397.0,334000.0,2964.91
+2026-12-20,Mainland,Lisboa,Torres Vedras,Apartment,B,41,10501300.0,5047.0,250000.0,2049.18
+2026-12-20,Mainland,Lisboa,Torres Vedras,House,A,521,231351740.0,103808.0,385000.0,2229.41
+2026-12-20,Mainland,Lisboa,Torres Vedras,House,B,146,48051100.0,25758.0,285000.0,2016.42
+2026-12-20,Mainland,Lisboa,Vila Franca de Xira,Apartment,A,894,311331426.0,89421.0,299700.0,3472.82
+2026-12-20,Mainland,Lisboa,Vila Franca de Xira,Apartment,B,287,67022272.0,27485.0,199000.0,2392.41
+2026-12-20,Mainland,Lisboa,Vila Franca de Xira,Duplex,A,1,275000.0,100.0,275000.0,2750.0
+2026-12-20,Mainland,Lisboa,Vila Franca de Xira,House,A,198,103349846.0,38673.0,495000.0,2809.4
+2026-12-20,Mainland,Lisboa,Vila Franca de Xira,House,B,53,25454400.0,9868.0,395000.0,2567.94
+2026-12-20,Mainland,Portalegre,Alter do Chão,Apartment,A,6,619000.0,650.0,94000.0,992.9
+2026-12-20,Mainland,Portalegre,Alter do Chão,Apartment,B,5,427500.0,454.0,85000.0,938.89
+2026-12-20,Mainland,Portalegre,Alter do Chão,House,A,39,3480250.0,4048.0,79000.0,818.18
+2026-12-20,Mainland,Portalegre,Alter do Chão,House,B,8,552500.0,696.0,52500.0,680.96
+2026-12-20,Mainland,Portalegre,Arronches,House,A,31,4423900.0,3366.0,120000.0,1054.69
+2026-12-20,Mainland,Portalegre,Arronches,House,B,4,382500.0,390.0,106250.0,959.8
+2026-12-20,Mainland,Portalegre,Avis,Apartment,A,1,68000.0,91.0,68000.0,747.25
+2026-12-20,Mainland,Portalegre,Avis,Apartment,B,1,70000.0,84.0,70000.0,833.33
+2026-12-20,Mainland,Portalegre,Avis,House,A,59,8005549.0,5967.0,76000.0,975.61
+2026-12-20,Mainland,Portalegre,Avis,House,B,19,1761500.0,1389.0,75000.0,1071.43
+2026-12-20,Mainland,Portalegre,Campo Maior,Apartment,A,27,2318580.0,2428.0,75000.0,907.41
+2026-12-20,Mainland,Portalegre,Campo Maior,Apartment,B,4,237000.0,378.0,53750.0,602.88
+2026-12-20,Mainland,Portalegre,Campo Maior,House,A,53,8878388.0,9272.0,107500.0,1044.44
+2026-12-20,Mainland,Portalegre,Campo Maior,House,B,7,1320650.0,914.0,133000.0,1437.5
+2026-12-20,Mainland,Portalegre,Castelo de Vide,House,A,13,1815500.0,1401.0,130000.0,1177.78
+2026-12-20,Mainland,Portalegre,Castelo de Vide,House,B,1,85000.0,245.0,85000.0,346.94
+2026-12-20,Mainland,Portalegre,Crato,House,A,46,5028100.0,7085.0,79500.0,732.76
+2026-12-20,Mainland,Portalegre,Crato,House,B,8,993500.0,1201.0,113250.0,841.24
+2026-12-20,Mainland,Portalegre,Elvas,Apartment,A,68,10277600.0,8172.0,140000.0,1413.22
+2026-12-20,Mainland,Portalegre,Elvas,Apartment,B,28,4153800.0,4111.0,153750.0,1290.6
+2026-12-20,Mainland,Portalegre,Elvas,Duplex,B,1,170000.0,190.0,170000.0,894.74
+2026-12-20,Mainland,Portalegre,Elvas,House,A,112,17111445.0,14859.0,89250.0,1049.05
+2026-12-20,Mainland,Portalegre,Elvas,House,B,19,2361100.0,2176.0,95000.0,1061.88
+2026-12-20,Mainland,Portalegre,Fronteira,Apartment,A,2,228000.0,211.0,114000.0,1297.24
+2026-12-20,Mainland,Portalegre,Fronteira,House,A,39,4760500.0,6039.0,95000.0,816.33
+2026-12-20,Mainland,Portalegre,Fronteira,House,B,14,1026000.0,1619.0,61500.0,786.6
+2026-12-20,Mainland,Portalegre,Gavião,Apartment,A,2,148700.0,162.0,74350.0,925.92
+2026-12-20,Mainland,Portalegre,Gavião,House,A,48,4746000.0,4369.0,92250.0,975.35
+2026-12-20,Mainland,Portalegre,Gavião,House,B,17,1372000.0,1536.0,62000.0,1006.49
+2026-12-20,Mainland,Portalegre,Marvão,House,A,26,3646000.0,3374.0,100000.0,931.71
+2026-12-20,Mainland,Portalegre,Marvão,House,B,4,445500.0,743.0,64750.0,537.64
+2026-12-20,Mainland,Portalegre,Monforte,House,A,55,9058040.0,7545.0,75000.0,798.61
+2026-12-20,Mainland,Portalegre,Monforte,House,B,19,1576500.0,2094.0,65000.0,685.71
+2026-12-20,Mainland,Portalegre,Nisa,Apartment,B,1,21750.0,135.0,21750.0,161.11
+2026-12-20,Mainland,Portalegre,Nisa,House,A,81,6854600.0,9354.0,72000.0,694.44
+2026-12-20,Mainland,Portalegre,Nisa,House,B,16,1392900.0,1917.0,66500.0,541.21
+2026-12-20,Mainland,Portalegre,Ponte de Sor,Apartment,A,32,7180900.0,3268.0,185000.0,2067.09
+2026-12-20,Mainland,Portalegre,Ponte de Sor,Apartment,B,2,248000.0,178.0,124000.0,1380.17
+2026-12-20,Mainland,Portalegre,Ponte de Sor,House,A,70,11767300.0,6965.0,137400.0,1510.09
+2026-12-20,Mainland,Portalegre,Ponte de Sor,House,B,16,2723998.0,1606.0,109999.5,1302.35
+2026-12-20,Mainland,Portalegre,Portalegre,Apartment,A,25,3395000.0,2061.0,140000.0,1764.71
+2026-12-20,Mainland,Portalegre,Portalegre,Apartment,B,13,1520500.0,1122.0,115000.0,1392.52
+2026-12-20,Mainland,Portalegre,Portalegre,House,A,90,14267950.0,16719.0,127500.0,868.66
+2026-12-20,Mainland,Portalegre,Portalegre,House,B,15,1201300.0,2397.0,64500.0,594.05
+2026-12-20,Mainland,Portalegre,Sousel,House,A,37,4954800.0,4276.0,89500.0,1020.55
+2026-12-20,Mainland,Portalegre,Sousel,House,B,17,1880400.0,1967.0,99900.0,972.22
+2026-12-20,Mainland,Porto,Amarante,Apartment,A,69,15267350.0,7676.0,220000.0,2000.0
+2026-12-20,Mainland,Porto,Amarante,Apartment,B,15,2238000.0,1673.0,145000.0,1382.02
+2026-12-20,Mainland,Porto,Amarante,Duplex,A,1,480000.0,223.0,480000.0,2152.47
+2026-12-20,Mainland,Porto,Amarante,House,A,197,54096300.0,36911.0,255000.0,1450.0
+2026-12-20,Mainland,Porto,Amarante,House,B,56,14386705.0,12612.0,175000.0,1061.98
+2026-12-20,Mainland,Porto,Baião,Apartment,A,15,2484000.0,1736.0,165000.0,1543.21
+2026-12-20,Mainland,Porto,Baião,Apartment,B,2,259500.0,193.0,129750.0,1383.86
+2026-12-20,Mainland,Porto,Baião,House,A,212,39940300.0,31571.0,99950.0,999.38
+2026-12-20,Mainland,Porto,Baião,House,B,32,4528150.0,4282.0,132500.0,859.24
+2026-12-20,Mainland,Porto,Felgueiras,Apartment,A,176,42825590.0,22182.0,240000.0,1959.0
+2026-12-20,Mainland,Porto,Felgueiras,Apartment,B,61,13535680.0,9470.0,215000.0,1467.46
+2026-12-20,Mainland,Porto,Felgueiras,Duplex,A,1,240000.0,180.0,240000.0,1333.33
+2026-12-20,Mainland,Porto,Felgueiras,House,A,224,69683080.0,63964.0,299250.0,1208.0
+2026-12-20,Mainland,Porto,Felgueiras,House,B,63,13824800.0,18072.0,212500.0,907.14
+2026-12-20,Mainland,Porto,Gondomar,Apartment,A,621,168281809.0,59423.0,259000.0,2873.56
+2026-12-20,Mainland,Porto,Gondomar,Apartment,B,185,37008770.0,17620.0,185000.0,2131.94
+2026-12-20,Mainland,Porto,Gondomar,Duplex,A,1,219000.0,116.0,219000.0,1887.93
+2026-12-20,Mainland,Porto,Gondomar,House,A,294,127104550.0,58818.0,365500.0,2357.86
+2026-12-20,Mainland,Porto,Gondomar,House,B,79,25975456.0,14487.0,320000.0,1896.55
+2026-12-20,Mainland,Porto,Lousada,Apartment,A,137,35626430.0,14657.0,260000.0,2602.74
+2026-12-20,Mainland,Porto,Lousada,Apartment,B,19,2977300.0,2242.0,149000.0,1259.26
+2026-12-20,Mainland,Porto,Lousada,House,A,102,37405201.0,23176.0,295000.0,1636.03
+2026-12-20,Mainland,Porto,Lousada,House,B,21,4266900.0,3344.0,195000.0,1100.0
+2026-12-20,Mainland,Porto,Maia,Apartment,A,591,191452609.0,64703.0,310000.0,2947.37
+2026-12-20,Mainland,Porto,Maia,Apartment,B,203,54861650.0,25085.0,255000.0,2293.1
+2026-12-20,Mainland,Porto,Maia,Duplex,A,2,746000.0,334.0,373000.0,2413.96
+2026-12-20,Mainland,Porto,Maia,House,A,302,146985628.0,68114.0,450000.0,2272.68
+2026-12-20,Mainland,Porto,Maia,House,B,84,31713700.0,16813.0,349450.0,2003.52
+2026-12-20,Mainland,Porto,Marco de Canaveses,Apartment,A,99,18229900.0,9589.0,185000.0,2021.51
+2026-12-20,Mainland,Porto,Marco de Canaveses,Apartment,B,35,5148800.0,3106.0,140000.0,1625.0
+2026-12-20,Mainland,Porto,Marco de Canaveses,House,A,209,47879650.0,35559.0,180000.0,1390.62
+2026-12-20,Mainland,Porto,Marco de Canaveses,House,B,49,9465300.0,9248.0,165000.0,1097.56
+2026-12-20,Mainland,Porto,Matosinhos,Apartment,A,960,415872523.0,91307.0,349000.0,4514.16
+2026-12-20,Mainland,Porto,Matosinhos,Apartment,B,218,75407280.0,21373.0,284000.0,3216.3
+2026-12-20,Mainland,Porto,Matosinhos,Duplex,A,18,28077000.0,3812.0,1500000.0,7758.59
+2026-12-20,Mainland,Porto,Matosinhos,Duplex,B,3,901500.0,360.0,289000.0,2574.26
+2026-12-20,Mainland,Porto,Matosinhos,House,A,281,160702790.0,56842.0,470000.0,2924.84
+2026-12-20,Mainland,Porto,Matosinhos,House,B,93,48344090.0,16292.0,403200.0,3019.05
+2026-12-20,Mainland,Porto,Matosinhos,Studio,A,1,173250.0,35.0,173250.0,4950.0
+2026-12-20,Mainland,Porto,Matosinhos,Studio,B,1,98000.0,31.0,98000.0,3161.29
+2026-12-20,Mainland,Porto,Paredes,Apartment,A,182,43031640.0,18649.0,229250.0,2393.62
+2026-12-20,Mainland,Porto,Paredes,Apartment,B,32,5251600.0,3391.0,156200.0,1644.17
+2026-12-20,Mainland,Porto,Paredes,House,A,130,48417450.0,26427.0,328500.0,1700.94
+2026-12-20,Mainland,Porto,Paredes,House,B,39,9331700.0,6806.0,245000.0,1348.84
+2026-12-20,Mainland,Porto,Paços de Ferreira,Apartment,A,318,91127350.0,34875.0,257000.0,2637.78
+2026-12-20,Mainland,Porto,Paços de Ferreira,Apartment,B,22,4238600.0,2976.0,185150.0,1447.26
+2026-12-20,Mainland,Porto,Paços de Ferreira,House,A,94,37932480.0,22233.0,385000.0,1688.41
+2026-12-20,Mainland,Porto,Paços de Ferreira,House,B,16,4602400.0,3598.0,272500.0,1194.7
+2026-12-20,Mainland,Porto,Penafiel,Apartment,A,94,21403670.0,10459.0,235000.0,2090.13
+2026-12-20,Mainland,Porto,Penafiel,Apartment,B,17,2469500.0,1605.0,140000.0,1609.2
+2026-12-20,Mainland,Porto,Penafiel,Duplex,A,1,450000.0,169.0,450000.0,2662.72
+2026-12-20,Mainland,Porto,Penafiel,House,A,214,62617760.0,37775.0,255000.0,1662.5
+2026-12-20,Mainland,Porto,Penafiel,House,B,61,15784400.0,12501.0,199000.0,1260.74
+2026-12-20,Mainland,Porto,Porto,Apartment,A,2555,1222078644.0,239356.0,359900.0,4844.83
+2026-12-20,Mainland,Porto,Porto,Apartment,B,546,204406287.0,49337.0,325000.0,4185.13
+2026-12-20,Mainland,Porto,Porto,Duplex,A,17,14848000.0,2447.0,450000.0,6014.49
+2026-12-20,Mainland,Porto,Porto,Duplex,B,8,4848000.0,930.0,445000.0,4881.74
+2026-12-20,Mainland,Porto,Porto,House,A,425,326942535.0,82147.0,499000.0,3948.41
+2026-12-20,Mainland,Porto,Porto,House,B,107,58419595.0,17707.0,425000.0,3164.56
+2026-12-20,Mainland,Porto,Porto,Studio,A,13,2315000.0,463.0,180000.0,5303.03
+2026-12-20,Mainland,Porto,Porto,Studio,B,1,350000.0,65.0,350000.0,5384.62
+2026-12-20,Mainland,Porto,Póvoa de Varzim,Apartment,A,172,61823820.0,19918.0,339950.0,3189.34
+2026-12-20,Mainland,Porto,Póvoa de Varzim,Apartment,B,47,14975320.0,5161.0,280000.0,2750.0
+2026-12-20,Mainland,Porto,Póvoa de Varzim,House,A,84,42883000.0,17572.0,439500.0,2333.25
+2026-12-20,Mainland,Porto,Póvoa de Varzim,House,B,27,9807800.0,5023.0,335000.0,2254.55
+2026-12-20,Mainland,Porto,Santo Tirso,Apartment,A,71,16443800.0,7653.0,235000.0,2105.26
+2026-12-20,Mainland,Porto,Santo Tirso,Apartment,B,17,2820200.0,1931.0,165000.0,1522.86
+2026-12-20,Mainland,Porto,Santo Tirso,House,A,190,66584750.0,37632.0,299000.0,1776.14
+2026-12-20,Mainland,Porto,Santo Tirso,House,B,41,11027300.0,5987.0,250000.0,1682.69
+2026-12-20,Mainland,Porto,Trofa,Apartment,A,132,35051350.0,13863.0,255000.0,2587.86
+2026-12-20,Mainland,Porto,Trofa,Apartment,B,26,4688400.0,2639.0,178750.0,1848.6
+2026-12-20,Mainland,Porto,Trofa,House,A,94,42461152.0,22401.0,397750.0,2060.12
+2026-12-20,Mainland,Porto,Trofa,House,B,26,7979700.0,5008.0,308000.0,1714.81
+2026-12-20,Mainland,Porto,Valongo,Apartment,A,318,82502226.0,31139.0,259000.0,2726.34
+2026-12-20,Mainland,Porto,Valongo,Apartment,B,77,14436690.0,7255.0,175000.0,1940.0
+2026-12-20,Mainland,Porto,Valongo,Duplex,B,2,334000.0,253.0,167000.0,1322.78
+2026-12-20,Mainland,Porto,Valongo,House,A,147,56854200.0,28360.0,354000.0,2111.8
+2026-12-20,Mainland,Porto,Valongo,House,B,39,10032200.0,5635.0,220000.0,1956.09
+2026-12-20,Mainland,Porto,Vila Nova de Gaia,Apartment,A,2079,816235890.0,211969.0,317000.0,3516.39
+2026-12-20,Mainland,Porto,Vila Nova de Gaia,Apartment,B,442,132687824.0,45918.0,245000.0,2527.73
+2026-12-20,Mainland,Porto,Vila Nova de Gaia,Duplex,A,4,1819900.0,732.0,405000.0,3109.92
+2026-12-20,Mainland,Porto,Vila Nova de Gaia,Duplex,B,7,2609900.0,994.0,290000.0,1989.8
+2026-12-20,Mainland,Porto,Vila Nova de Gaia,House,A,618,338390715.0,121104.0,430000.0,2651.56
+2026-12-20,Mainland,Porto,Vila Nova de Gaia,House,B,188,80880050.0,35657.0,369950.0,2156.47
+2026-12-20,Mainland,Porto,Vila Nova de Gaia,Studio,A,3,454500.0,87.0,143000.0,6217.39
+2026-12-20,Mainland,Porto,Vila do Conde,Apartment,A,187,78122779.0,20859.0,345000.0,3321.43
+2026-12-20,Mainland,Porto,Vila do Conde,Apartment,B,28,8001300.0,2914.0,253750.0,2614.7
+2026-12-20,Mainland,Porto,Vila do Conde,Duplex,A,1,375000.0,120.0,375000.0,3125.0
+2026-12-20,Mainland,Porto,Vila do Conde,House,A,141,73579430.0,31712.0,459500.0,2412.09
+2026-12-20,Mainland,Porto,Vila do Conde,House,B,35,13014900.0,7673.0,365000.0,2052.63
+2026-12-20,Mainland,Santarém,Abrantes,Apartment,A,81,14024900.0,8414.0,163000.0,1639.34
+2026-12-20,Mainland,Santarém,Abrantes,Apartment,B,26,2655400.0,2553.0,100000.0,1086.74
+2026-12-20,Mainland,Santarém,Abrantes,Duplex,A,2,782500.0,572.0,391250.0,1503.11
+2026-12-20,Mainland,Santarém,Abrantes,Duplex,B,1,475000.0,373.0,475000.0,1273.46
+2026-12-20,Mainland,Santarém,Abrantes,House,A,245,37870250.0,28943.0,90000.0,1096.15
+2026-12-20,Mainland,Santarém,Abrantes,House,B,48,5817890.0,5587.0,81250.0,889.86
+2026-12-20,Mainland,Santarém,Alcanena,Apartment,A,15,2788000.0,1730.0,179000.0,1568.63
+2026-12-20,Mainland,Santarém,Alcanena,Apartment,B,2,228000.0,190.0,114000.0,1196.08
+2026-12-20,Mainland,Santarém,Alcanena,House,A,41,9121500.0,7968.0,150000.0,1231.88
+2026-12-20,Mainland,Santarém,Alcanena,House,B,14,2460700.0,2709.0,157525.0,869.06
+2026-12-20,Mainland,Santarém,Almeirim,Apartment,A,56,12639000.0,6782.0,234500.0,1945.83
+2026-12-20,Mainland,Santarém,Almeirim,Apartment,B,7,1076500.0,720.0,140000.0,1568.18
+2026-12-20,Mainland,Santarém,Almeirim,House,A,59,16157400.0,11259.0,245000.0,1596.77
+2026-12-20,Mainland,Santarém,Almeirim,House,B,15,2402951.0,1914.0,145000.0,1192.66
+2026-12-20,Mainland,Santarém,Alpiarça,Apartment,A,5,756999.0,726.0,129999.0,932.89
+2026-12-20,Mainland,Santarém,Alpiarça,Apartment,B,4,527000.0,565.0,131000.0,1020.0
+2026-12-20,Mainland,Santarém,Alpiarça,House,A,37,10185250.0,6769.0,243000.0,1666.67
+2026-12-20,Mainland,Santarém,Alpiarça,House,B,10,2201500.0,1387.0,207000.0,1544.39
+2026-12-20,Mainland,Santarém,Benavente,Apartment,A,64,14899852.0,6218.0,242500.0,2282.73
+2026-12-20,Mainland,Santarém,Benavente,Apartment,B,19,3101900.0,1830.0,155000.0,1780.49
+2026-12-20,Mainland,Santarém,Benavente,House,A,107,76682800.0,22777.0,450000.0,3042.55
+2026-12-20,Mainland,Santarém,Benavente,House,B,28,12045500.0,4567.0,293500.0,2228.38
+2026-12-20,Mainland,Santarém,Cartaxo,Apartment,A,86,17637895.0,10071.0,196500.0,1631.7
+2026-12-20,Mainland,Santarém,Cartaxo,Apartment,B,20,3069750.0,2038.0,140000.0,1415.2
+2026-12-20,Mainland,Santarém,Cartaxo,House,A,177,51754590.0,31436.0,259000.0,1719.75
+2026-12-20,Mainland,Santarém,Cartaxo,House,B,54,13546340.0,8529.0,163750.0,1418.75
+2026-12-20,Mainland,Santarém,Chamusca,Apartment,A,4,710000.0,601.0,182500.0,1046.88
+2026-12-20,Mainland,Santarém,Chamusca,Apartment,B,3,292000.0,327.0,115000.0,1128.79
+2026-12-20,Mainland,Santarém,Chamusca,House,A,56,7524050.0,5991.0,100000.0,1315.99
+2026-12-20,Mainland,Santarém,Chamusca,House,B,10,2238000.0,1429.0,187500.0,1416.66
+2026-12-20,Mainland,Santarém,Constância,Apartment,A,17,4067000.0,1885.0,235000.0,2094.74
+2026-12-20,Mainland,Santarém,Constância,Apartment,B,2,195500.0,212.0,97750.0,916.16
+2026-12-20,Mainland,Santarém,Constância,House,A,35,10243150.0,5895.0,235000.0,1689.19
+2026-12-20,Mainland,Santarém,Constância,House,B,9,929000.0,930.0,85000.0,1165.64
+2026-12-20,Mainland,Santarém,Coruche,Apartment,A,11,1847650.0,1068.0,170000.0,1707.32
+2026-12-20,Mainland,Santarém,Coruche,Apartment,B,3,420000.0,310.0,140000.0,1428.57
+2026-12-20,Mainland,Santarém,Coruche,House,A,130,28487030.0,14815.0,180000.0,1908.69
+2026-12-20,Mainland,Santarém,Coruche,House,B,31,6451500.0,3876.0,160000.0,1508.2
+2026-12-20,Mainland,Santarém,Entroncamento,Apartment,A,222,53443399.0,22761.0,240000.0,2420.13
+2026-12-20,Mainland,Santarém,Entroncamento,Apartment,B,57,7773350.0,5131.0,135000.0,1522.12
+2026-12-20,Mainland,Santarém,Entroncamento,Duplex,B,1,249000.0,194.0,249000.0,1283.51
+2026-12-20,Mainland,Santarém,Entroncamento,House,A,63,19746000.0,9901.0,260000.0,1973.68
+2026-12-20,Mainland,Santarém,Entroncamento,House,B,15,4559000.0,2416.0,290000.0,1715.98
+2026-12-20,Mainland,Santarém,Ferreira do Zêzere,Apartment,A,12,1654500.0,1082.0,127000.0,1346.39
+2026-12-20,Mainland,Santarém,Ferreira do Zêzere,Apartment,B,7,1177000.0,756.0,175000.0,1708.33
+2026-12-20,Mainland,Santarém,Ferreira do Zêzere,House,A,132,27754850.0,17386.0,130000.0,1273.36
+2026-12-20,Mainland,Santarém,Ferreira do Zêzere,House,B,35,6848250.0,4655.0,131000.0,1181.82
+2026-12-20,Mainland,Santarém,Golegã,Apartment,A,8,1400000.0,990.0,175000.0,1615.18
+2026-12-20,Mainland,Santarém,Golegã,Apartment,B,1,119500.0,56.0,119500.0,2133.93
+2026-12-20,Mainland,Santarém,Golegã,House,A,38,13178400.0,7984.0,265000.0,1757.18
+2026-12-20,Mainland,Santarém,Golegã,House,B,13,2904000.0,3965.0,200000.0,1197.18
+2026-12-20,Mainland,Santarém,Mação,Apartment,A,1,75000.0,120.0,75000.0,625.0
+2026-12-20,Mainland,Santarém,Mação,House,A,73,8454350.0,9455.0,77000.0,911.67
+2026-12-20,Mainland,Santarém,Mação,House,B,20,2448000.0,3266.0,71250.0,495.74
+2026-12-20,Mainland,Santarém,Ourém,Apartment,A,39,9303080.0,4007.0,215000.0,2283.78
+2026-12-20,Mainland,Santarém,Ourém,Apartment,B,10,1526000.0,1130.0,155000.0,1275.88
+2026-12-20,Mainland,Santarém,Ourém,House,A,115,35223199.0,21437.0,250000.0,1641.41
+2026-12-20,Mainland,Santarém,Ourém,House,B,27,7874120.0,4490.0,230000.0,1602.41
+2026-12-20,Mainland,Santarém,Rio Maior,Apartment,A,16,3349000.0,2065.0,190000.0,1497.96
+2026-12-20,Mainland,Santarém,Rio Maior,Apartment,B,5,740000.0,567.0,145000.0,1306.31
+2026-12-20,Mainland,Santarém,Rio Maior,House,A,112,26536350.0,18268.0,197000.0,1601.05
+2026-12-20,Mainland,Santarém,Rio Maior,House,B,35,6908500.0,5839.0,182500.0,1218.75
+2026-12-20,Mainland,Santarém,Salvaterra de Magos,Apartment,A,10,1955000.0,920.0,175500.0,2054.16
+2026-12-20,Mainland,Santarém,Salvaterra de Magos,Apartment,B,4,665000.0,510.0,145000.0,1227.68
+2026-12-20,Mainland,Santarém,Salvaterra de Magos,House,A,116,39819155.0,16837.0,304802.5,2388.42
+2026-12-20,Mainland,Santarém,Salvaterra de Magos,House,B,37,11148400.0,6740.0,215000.0,1653.41
+2026-12-20,Mainland,Santarém,Santarém,Apartment,A,125,32275760.0,14722.0,246000.0,2184.47
+2026-12-20,Mainland,Santarém,Santarém,Apartment,B,36,6546000.0,3935.0,169000.0,1648.78
+2026-12-20,Mainland,Santarém,Santarém,Duplex,A,1,210000.0,130.0,210000.0,1615.38
+2026-12-20,Mainland,Santarém,Santarém,Duplex,B,1,235000.0,187.0,235000.0,1256.68
+2026-12-20,Mainland,Santarém,Santarém,House,A,226,52960603.0,32071.0,175000.0,1594.64
+2026-12-20,Mainland,Santarém,Santarém,House,B,52,11955450.0,9262.0,177825.0,1288.57
+2026-12-20,Mainland,Santarém,Sardoal,Apartment,A,1,199000.0,251.0,199000.0,792.83
+2026-12-20,Mainland,Santarém,Sardoal,Duplex,A,1,245000.0,160.0,245000.0,1531.25
+2026-12-20,Mainland,Santarém,Sardoal,House,A,34,3721696.0,3856.0,63672.5,720.79
+2026-12-20,Mainland,Santarém,Sardoal,House,B,9,1415000.0,1221.0,145000.0,1361.26
+2026-12-20,Mainland,Santarém,Tomar,Apartment,A,38,9147700.0,3669.0,208400.0,2435.31
+2026-12-20,Mainland,Santarém,Tomar,Apartment,B,13,2216400.0,1133.0,149000.0,1726.19
+2026-12-20,Mainland,Santarém,Tomar,Duplex,A,2,554000.0,207.0,277000.0,2613.79
+2026-12-20,Mainland,Santarém,Tomar,House,A,249,68782500.0,35970.0,184000.0,1592.59
+2026-12-20,Mainland,Santarém,Tomar,House,B,82,19517500.0,13337.0,180000.0,1183.55
+2026-12-20,Mainland,Santarém,Torres Novas,Apartment,A,69,15932297.0,7405.0,238000.0,2259.7
+2026-12-20,Mainland,Santarém,Torres Novas,Apartment,B,18,3327700.0,1864.0,216000.0,1984.64
+2026-12-20,Mainland,Santarém,Torres Novas,Duplex,B,1,250000.0,180.0,250000.0,1388.89
+2026-12-20,Mainland,Santarém,Torres Novas,House,A,199,37803025.0,24081.0,125000.0,1339.29
+2026-12-20,Mainland,Santarém,Torres Novas,House,B,36,5295799.0,4751.0,112500.0,1123.44
+2026-12-20,Mainland,Santarém,Vila Nova da Barquinha,Apartment,A,8,1510000.0,685.0,175000.0,2160.82
+2026-12-20,Mainland,Santarém,Vila Nova da Barquinha,Apartment,B,3,332500.0,263.0,120000.0,1510.53
+2026-12-20,Mainland,Santarém,Vila Nova da Barquinha,House,A,32,5408500.0,4015.0,177500.0,1397.28
+2026-12-20,Mainland,Santarém,Vila Nova da Barquinha,House,B,6,1005300.0,798.0,25000.0,266.14
+2026-12-20,Mainland,Setúbal,Alcochete,Apartment,A,134,73136500.0,17126.0,482500.0,3480.7
+2026-12-20,Mainland,Setúbal,Alcochete,Apartment,B,71,34814800.0,7701.0,358000.0,4328.95
+2026-12-20,Mainland,Setúbal,Alcochete,Duplex,A,8,3923000.0,1267.0,472250.0,2733.42
+2026-12-20,Mainland,Setúbal,Alcochete,Duplex,B,5,3124500.0,1201.0,399500.0,2681.39
+2026-12-20,Mainland,Setúbal,Alcochete,House,A,68,57973900.0,14797.0,687500.0,3864.5
+2026-12-20,Mainland,Setúbal,Alcochete,House,B,16,10403800.0,3029.0,498000.0,2938.19
+2026-12-20,Mainland,Setúbal,Alcácer do Sal,Apartment,A,37,15010875.0,3596.0,359000.0,4313.73
+2026-12-20,Mainland,Setúbal,Alcácer do Sal,Apartment,B,4,805000.0,323.0,197500.0,2631.08
+2026-12-20,Mainland,Setúbal,Alcácer do Sal,House,A,109,34509700.0,13717.0,199500.0,2391.3
+2026-12-20,Mainland,Setúbal,Alcácer do Sal,House,B,33,11321900.0,4165.0,179000.0,2266.19
+2026-12-20,Mainland,Setúbal,Almada,Apartment,A,1054,356019620.0,86662.0,315000.0,4243.4
+2026-12-20,Mainland,Setúbal,Almada,Apartment,B,283,73692465.0,22433.0,240000.0,3133.93
+2026-12-20,Mainland,Setúbal,Almada,Duplex,A,19,11649100.0,2637.0,599000.0,4484.62
+2026-12-20,Mainland,Setúbal,Almada,Duplex,B,1,600000.0,171.0,600000.0,3508.77
+2026-12-20,Mainland,Setúbal,Almada,House,A,412,365522555.0,76142.0,645000.0,4218.61
+2026-12-20,Mainland,Setúbal,Almada,House,B,115,81001299.0,22250.0,529000.0,3192.0
+2026-12-20,Mainland,Setúbal,Barreiro,Apartment,A,535,155314347.0,47304.0,250000.0,3333.33
+2026-12-20,Mainland,Setúbal,Barreiro,Apartment,B,109,21705990.0,9510.0,169900.0,2128.83
+2026-12-20,Mainland,Setúbal,Barreiro,Duplex,A,9,4345800.0,1410.0,369900.0,2311.88
+2026-12-20,Mainland,Setúbal,Barreiro,Duplex,B,2,504900.0,231.0,252450.0,2047.49
+2026-12-20,Mainland,Setúbal,Barreiro,House,A,79,37539100.0,10871.0,400000.0,3435.9
+2026-12-20,Mainland,Setúbal,Barreiro,House,B,19,6511800.0,2804.0,310000.0,2570.55
+2026-12-20,Mainland,Setúbal,Grândola,Apartment,A,62,26771800.0,5638.0,340000.0,5000.0
+2026-12-20,Mainland,Setúbal,Grândola,Apartment,B,25,9206800.0,2178.0,350000.0,4692.31
+2026-12-20,Mainland,Setúbal,Grândola,Duplex,A,1,650000.0,126.0,650000.0,5158.73
+2026-12-20,Mainland,Setúbal,Grândola,House,A,119,185374900.0,25403.0,950000.0,6208.33
+2026-12-20,Mainland,Setúbal,Grândola,House,B,17,25704400.0,3007.0,635000.0,7997.78
+2026-12-20,Mainland,Setúbal,Moita,Apartment,A,359,80834600.0,29634.0,230000.0,2830.51
+2026-12-20,Mainland,Setúbal,Moita,Apartment,B,96,15126600.0,7963.0,149000.0,1981.87
+2026-12-20,Mainland,Setúbal,Moita,Duplex,A,2,454000.0,156.0,227000.0,2910.26
+2026-12-20,Mainland,Setúbal,Moita,Duplex,B,2,524900.0,353.0,262450.0,1553.84
+2026-12-20,Mainland,Setúbal,Moita,House,A,82,30867400.0,13745.0,360000.0,2301.92
+2026-12-20,Mainland,Setúbal,Moita,House,B,28,10442300.0,4160.0,332350.0,2555.04
+2026-12-20,Mainland,Setúbal,Montijo,Apartment,A,465,185548250.0,55379.0,375000.0,3405.8
+2026-12-20,Mainland,Setúbal,Montijo,Apartment,B,131,38932150.0,15085.0,275000.0,2570.09
+2026-12-20,Mainland,Setúbal,Montijo,Duplex,A,19,10882000.0,3401.0,580000.0,3448.28
+2026-12-20,Mainland,Setúbal,Montijo,Duplex,B,2,1300000.0,504.0,650000.0,2463.59
+2026-12-20,Mainland,Setúbal,Montijo,House,A,132,60091640.0,22937.0,437500.0,2790.81
+2026-12-20,Mainland,Setúbal,Montijo,House,B,26,9421000.0,4424.0,353500.0,2343.73
+2026-12-20,Mainland,Setúbal,Palmela,Apartment,A,241,65424000.0,23855.0,265000.0,2791.67
+2026-12-20,Mainland,Setúbal,Palmela,Apartment,B,70,15012800.0,6784.0,207450.0,2282.77
+2026-12-20,Mainland,Setúbal,Palmela,Duplex,A,2,945000.0,295.0,472500.0,3189.84
+2026-12-20,Mainland,Setúbal,Palmela,House,A,280,171331624.0,49407.0,512500.0,3393.96
+2026-12-20,Mainland,Setúbal,Palmela,House,B,85,40481715.0,14236.0,390000.0,2912.65
+2026-12-20,Mainland,Setúbal,Santiago do Cacém,Apartment,A,20,4606500.0,1633.0,217500.0,2730.4
+2026-12-20,Mainland,Setúbal,Santiago do Cacém,Apartment,B,7,1357500.0,570.0,163000.0,2579.37
+2026-12-20,Mainland,Setúbal,Santiago do Cacém,Duplex,A,1,199000.0,145.0,199000.0,1372.41
+2026-12-20,Mainland,Setúbal,Santiago do Cacém,Duplex,B,2,368000.0,230.0,184000.0,1634.08
+2026-12-20,Mainland,Setúbal,Santiago do Cacém,House,A,59,26648150.0,7328.0,375000.0,2910.45
+2026-12-20,Mainland,Setúbal,Santiago do Cacém,House,B,12,3693000.0,1482.0,277500.0,2000.43
+2026-12-20,Mainland,Setúbal,Seixal,Apartment,A,741,235431447.0,62884.0,287500.0,3558.82
+2026-12-20,Mainland,Setúbal,Seixal,Apartment,B,240,55904400.0,21236.0,189500.0,2392.36
+2026-12-20,Mainland,Setúbal,Seixal,Duplex,A,5,2580000.0,809.0,540000.0,3269.23
+2026-12-20,Mainland,Setúbal,Seixal,Duplex,B,1,340000.0,122.0,340000.0,2786.89
+2026-12-20,Mainland,Setúbal,Seixal,House,A,433,285181299.0,75162.0,499000.0,3425.0
+2026-12-20,Mainland,Setúbal,Seixal,House,B,133,70186380.0,22754.0,420000.0,2905.41
+2026-12-20,Mainland,Setúbal,Sesimbra,Apartment,A,282,147696189.0,25553.0,449415.0,6068.62
+2026-12-20,Mainland,Setúbal,Sesimbra,Apartment,B,117,52909870.0,8157.0,422300.0,8057.82
+2026-12-20,Mainland,Setúbal,Sesimbra,Duplex,A,14,10252412.0,1359.0,814707.0,8276.48
+2026-12-20,Mainland,Setúbal,Sesimbra,House,A,245,165508940.0,40866.0,460000.0,3694.44
+2026-12-20,Mainland,Setúbal,Sesimbra,House,B,73,36798200.0,11682.0,350000.0,2926.47
+2026-12-20,Mainland,Setúbal,Setúbal,Apartment,A,770,240188258.0,70313.0,273750.0,3299.02
+2026-12-20,Mainland,Setúbal,Setúbal,Apartment,B,208,43304300.0,18155.0,186000.0,2284.44
+2026-12-20,Mainland,Setúbal,Setúbal,Duplex,A,3,1394900.0,426.0,395000.0,2282.68
+2026-12-20,Mainland,Setúbal,Setúbal,House,A,370,215523400.0,62448.0,504950.0,3514.12
+2026-12-20,Mainland,Setúbal,Setúbal,House,B,131,61519200.0,19838.0,407000.0,3153.15
+2026-12-20,Mainland,Setúbal,Sines,Apartment,A,65,35312900.0,6690.0,665000.0,6160.71
+2026-12-20,Mainland,Setúbal,Sines,Apartment,B,6,1786500.0,572.0,220000.0,2701.1
+2026-12-20,Mainland,Setúbal,Sines,Duplex,A,1,525000.0,150.0,525000.0,3500.0
+2026-12-20,Mainland,Setúbal,Sines,House,A,15,11703000.0,2636.0,790000.0,4000.0
+2026-12-20,Mainland,Setúbal,Sines,House,B,8,4194000.0,950.0,414000.0,3709.82
+2026-12-20,Mainland,Viana do Castelo,Arcos de Valdevez,Apartment,A,24,5058000.0,2519.0,200000.0,2101.47
+2026-12-20,Mainland,Viana do Castelo,Arcos de Valdevez,Apartment,B,9,1514500.0,911.0,170000.0,1818.18
+2026-12-20,Mainland,Viana do Castelo,Arcos de Valdevez,House,A,172,31454900.0,22967.0,110000.0,1134.9
+2026-12-20,Mainland,Viana do Castelo,Arcos de Valdevez,House,B,62,8957900.0,7331.0,97950.0,1162.01
+2026-12-20,Mainland,Viana do Castelo,Caminha,Apartment,A,41,9308350.0,3008.0,232000.0,3618.18
+2026-12-20,Mainland,Viana do Castelo,Caminha,Apartment,B,15,2830300.0,1440.0,175000.0,1970.42
+2026-12-20,Mainland,Viana do Castelo,Caminha,Duplex,A,1,220000.0,120.0,220000.0,1833.33
+2026-12-20,Mainland,Viana do Castelo,Caminha,House,A,52,24841490.0,11977.0,407500.0,2262.54
+2026-12-20,Mainland,Viana do Castelo,Caminha,House,B,14,5139700.0,3454.0,286500.0,1443.32
+2026-12-20,Mainland,Viana do Castelo,Melgaço,House,A,36,4499600.0,6416.0,60000.0,601.9
+2026-12-20,Mainland,Viana do Castelo,Melgaço,House,B,11,1399200.0,1604.0,90000.0,782.61
+2026-12-20,Mainland,Viana do Castelo,Monção,Apartment,A,6,924400.0,588.0,158750.0,1772.85
+2026-12-20,Mainland,Viana do Castelo,Monção,Apartment,B,5,742000.0,569.0,149000.0,1205.67
+2026-12-20,Mainland,Viana do Castelo,Monção,House,A,32,4663300.0,4396.0,101000.0,890.62
+2026-12-20,Mainland,Viana do Castelo,Monção,House,B,14,1932000.0,1723.0,90500.0,953.23
+2026-12-20,Mainland,Viana do Castelo,Paredes de Coura,Apartment,A,3,461000.0,288.0,160000.0,1797.75
+2026-12-20,Mainland,Viana do Castelo,Paredes de Coura,House,A,35,5883600.0,4546.0,122000.0,921.05
+2026-12-20,Mainland,Viana do Castelo,Paredes de Coura,House,B,14,2093700.0,2038.0,104750.0,965.08
+2026-12-20,Mainland,Viana do Castelo,Ponte da Barca,Apartment,A,42,8462500.0,4695.0,197000.0,1972.22
+2026-12-20,Mainland,Viana do Castelo,Ponte da Barca,Apartment,B,14,2843500.0,2155.0,182500.0,1269.52
+2026-12-20,Mainland,Viana do Castelo,Ponte da Barca,House,A,121,16247900.0,14658.0,99900.0,918.75
+2026-12-20,Mainland,Viana do Castelo,Ponte da Barca,House,B,37,5015500.0,4800.0,90000.0,943.13
+2026-12-20,Mainland,Viana do Castelo,Ponte de Lima,Apartment,A,14,3825000.0,1751.0,255000.0,2311.61
+2026-12-20,Mainland,Viana do Castelo,Ponte de Lima,Apartment,B,1,260000.0,220.0,260000.0,1181.82
+2026-12-20,Mainland,Viana do Castelo,Ponte de Lima,House,A,97,30791600.0,18747.0,259000.0,1513.16
+2026-12-20,Mainland,Viana do Castelo,Ponte de Lima,House,B,24,7340800.0,4957.0,245000.0,1261.28
+2026-12-20,Mainland,Viana do Castelo,Valença,Apartment,A,66,12906720.0,6433.0,185765.0,2251.46
+2026-12-20,Mainland,Viana do Castelo,Valença,Apartment,B,4,603400.0,411.0,148750.0,1491.76
+2026-12-20,Mainland,Viana do Castelo,Valença,House,A,104,26917700.0,20363.0,172500.0,1254.41
+2026-12-20,Mainland,Viana do Castelo,Valença,House,B,25,6105900.0,4308.0,160000.0,1333.33
+2026-12-20,Mainland,Viana do Castelo,Viana do Castelo,Apartment,A,168,52745900.0,15915.0,265600.0,3291.56
+2026-12-20,Mainland,Viana do Castelo,Viana do Castelo,Apartment,B,137,40486350.0,12481.0,230000.0,2925.53
+2026-12-20,Mainland,Viana do Castelo,Viana do Castelo,Duplex,A,1,425000.0,220.0,425000.0,1931.82
+2026-12-20,Mainland,Viana do Castelo,Viana do Castelo,Duplex,B,1,475000.0,114.0,475000.0,4166.67
+2026-12-20,Mainland,Viana do Castelo,Viana do Castelo,House,A,131,59499300.0,27267.0,375000.0,2238.1
+2026-12-20,Mainland,Viana do Castelo,Viana do Castelo,House,B,42,16348300.0,8583.0,339750.0,2060.39
+2026-12-20,Mainland,Viana do Castelo,Vila Nova de Cerveira,Apartment,A,72,16812500.0,8193.0,215000.0,2363.53
+2026-12-20,Mainland,Viana do Castelo,Vila Nova de Cerveira,Apartment,B,2,330000.0,384.0,165000.0,1321.43
+2026-12-20,Mainland,Viana do Castelo,Vila Nova de Cerveira,House,A,47,15682300.0,8342.0,260000.0,1830.28
+2026-12-20,Mainland,Viana do Castelo,Vila Nova de Cerveira,House,B,17,4272000.0,2679.0,165000.0,1445.1
+2026-12-20,Mainland,Vila Real,Alijó,Apartment,A,3,539000.0,313.0,150000.0,1630.43
+2026-12-20,Mainland,Vila Real,Alijó,House,A,61,8051650.0,9030.0,75000.0,771.43
+2026-12-20,Mainland,Vila Real,Alijó,House,B,14,1583900.0,2289.0,103250.0,511.78
+2026-12-20,Mainland,Vila Real,Boticas,Apartment,A,3,454800.0,216.0,149900.0,2306.15
+2026-12-20,Mainland,Vila Real,Boticas,Apartment,B,1,85000.0,81.0,85000.0,1049.38
+2026-12-20,Mainland,Vila Real,Boticas,House,A,12,1634700.0,1753.0,110000.0,916.66
+2026-12-20,Mainland,Vila Real,Boticas,House,B,1,29000.0,145.0,29000.0,200.0
+2026-12-20,Mainland,Vila Real,Chaves,Apartment,A,47,8524900.0,4870.0,180000.0,1831.68
+2026-12-20,Mainland,Vila Real,Chaves,Apartment,B,9,1494400.0,1079.0,169000.0,1521.74
+2026-12-20,Mainland,Vila Real,Chaves,House,A,120,29534900.0,25031.0,217000.0,1074.46
+2026-12-20,Mainland,Vila Real,Chaves,House,B,19,4190000.0,4614.0,239000.0,1053.57
+2026-12-20,Mainland,Vila Real,Mesão Frio,Apartment,A,2,320000.0,209.0,160000.0,1528.55
+2026-12-20,Mainland,Vila Real,Mesão Frio,House,A,34,2918000.0,3387.0,65000.0,1047.37
+2026-12-20,Mainland,Vila Real,Mesão Frio,House,B,16,1330500.0,1709.0,62000.0,746.71
+2026-12-20,Mainland,Vila Real,Mondim de Basto,Apartment,A,1,215000.0,145.0,215000.0,1482.76
+2026-12-20,Mainland,Vila Real,Mondim de Basto,Apartment,B,1,145000.0,152.0,145000.0,953.95
+2026-12-20,Mainland,Vila Real,Mondim de Basto,House,A,32,5678000.0,5977.0,186000.0,857.14
+2026-12-20,Mainland,Vila Real,Mondim de Basto,House,B,4,848000.0,1256.0,207500.0,463.42
+2026-12-20,Mainland,Vila Real,Montalegre,Apartment,A,6,863900.0,516.0,152450.0,1965.81
+2026-12-20,Mainland,Vila Real,Montalegre,Apartment,B,5,396500.0,441.0,62000.0,942.62
+2026-12-20,Mainland,Vila Real,Montalegre,House,A,95,14001655.0,16318.0,109000.0,780.0
+2026-12-20,Mainland,Vila Real,Montalegre,House,B,17,2068900.0,2961.0,100000.0,656.81
+2026-12-20,Mainland,Vila Real,Murça,Apartment,A,1,120000.0,79.0,120000.0,1518.99
+2026-12-20,Mainland,Vila Real,Murça,House,A,20,2975900.0,3394.0,109500.0,853.18
+2026-12-20,Mainland,Vila Real,Murça,House,B,3,360000.0,314.0,60000.0,550.46
+2026-12-20,Mainland,Vila Real,Peso da Régua,Apartment,A,43,10280000.0,5293.0,210000.0,1762.3
+2026-12-20,Mainland,Vila Real,Peso da Régua,Apartment,B,15,2937500.0,2046.0,200000.0,1443.66
+2026-12-20,Mainland,Vila Real,Peso da Régua,House,A,84,17604400.0,14817.0,111250.0,728.98
+2026-12-20,Mainland,Vila Real,Peso da Régua,House,B,21,2692749.0,3626.0,95000.0,757.58
+2026-12-20,Mainland,Vila Real,Ribeira de Pena,Apartment,A,1,173000.0,150.0,173000.0,1153.33
+2026-12-20,Mainland,Vila Real,Ribeira de Pena,Apartment,B,1,160000.0,131.0,160000.0,1221.37
+2026-12-20,Mainland,Vila Real,Ribeira de Pena,House,A,26,3209540.0,3589.0,112500.0,1070.54
+2026-12-20,Mainland,Vila Real,Ribeira de Pena,House,B,4,708500.0,663.0,154500.0,772.86
+2026-12-20,Mainland,Vila Real,Sabrosa,House,A,29,11912000.0,4663.0,129000.0,1045.11
+2026-12-20,Mainland,Vila Real,Sabrosa,House,B,5,869750.0,732.0,230000.0,1165.02
+2026-12-20,Mainland,Vila Real,Santa Marta de Penaguião,Apartment,A,2,348000.0,261.0,174000.0,1333.47
+2026-12-20,Mainland,Vila Real,Santa Marta de Penaguião,House,A,42,5843300.0,6432.0,49000.0,680.38
+2026-12-20,Mainland,Vila Real,Santa Marta de Penaguião,House,B,9,1404500.0,1128.0,49500.0,646.15
+2026-12-20,Mainland,Vila Real,Valpaços,Apartment,A,3,352900.0,316.0,133000.0,1207.5
+2026-12-20,Mainland,Vila Real,Valpaços,House,A,52,10520550.0,10492.0,145000.0,943.78
+2026-12-20,Mainland,Vila Real,Valpaços,House,B,6,649900.0,1352.0,74700.0,507.52
+2026-12-20,Mainland,Vila Real,Vila Pouca de Aguiar,Apartment,A,1,207000.0,141.0,207000.0,1468.09
+2026-12-20,Mainland,Vila Real,Vila Pouca de Aguiar,House,A,45,9062390.0,7621.0,190000.0,1243.28
+2026-12-20,Mainland,Vila Real,Vila Pouca de Aguiar,House,B,14,2977800.0,2621.0,199400.0,878.44
+2026-12-20,Mainland,Vila Real,Vila Real,Apartment,A,41,10829800.0,5770.0,250000.0,2235.29
+2026-12-20,Mainland,Vila Real,Vila Real,Apartment,B,7,2155000.0,2074.0,240000.0,1806.12
+2026-12-20,Mainland,Vila Real,Vila Real,House,A,89,24013949.0,16325.0,150000.0,1269.66
+2026-12-20,Mainland,Vila Real,Vila Real,House,B,24,6078400.0,4291.0,180000.0,1090.0
+2026-12-20,Mainland,Viseu,Cinfães,House,A,2,450000.0,250.0,225000.0,2201.5
+2026-12-20,Mainland,Viseu,Tondela,House,A,15,3161450.0,5488.0,165000.0,527.43
+2026-12-20,Mainland,Viseu,Tondela,House,B,3,362500.0,491.0,129500.0,503.89
+2026-12-20,Mainland,Viseu,Viseu,Apartment,A,1,365000.0,68.0,365000.0,5367.65
+2026-12-20,Mainland,Évora,Alandroal,House,A,45,7893400.0,6302.0,155900.0,1419.58
+2026-12-20,Mainland,Évora,Alandroal,House,B,15,1901500.0,1588.0,119000.0,1097.22
+2026-12-20,Mainland,Évora,Arraiolos,Apartment,A,3,677500.0,260.0,255000.0,3148.15
+2026-12-20,Mainland,Évora,Arraiolos,House,A,64,14917799.0,9359.0,177000.0,1456.49
+2026-12-20,Mainland,Évora,Arraiolos,House,B,22,2945400.0,2800.0,103000.0,1134.01
+2026-12-20,Mainland,Évora,Borba,Apartment,A,3,215000.0,241.0,90000.0,937.5
+2026-12-20,Mainland,Évora,Borba,Apartment,B,7,3289900.0,673.0,480000.0,4765.62
+2026-12-20,Mainland,Évora,Borba,House,A,40,4545550.0,4682.0,102500.0,1006.02
+2026-12-20,Mainland,Évora,Borba,House,B,5,495900.0,527.0,87000.0,1093.75
+2026-12-20,Mainland,Évora,Estremoz,Apartment,A,17,2314000.0,1462.0,129000.0,1644.74
+2026-12-20,Mainland,Évora,Estremoz,Apartment,B,9,793000.0,728.0,85000.0,1184.21
+2026-12-20,Mainland,Évora,Estremoz,House,A,67,8722449.0,6720.0,96500.0,1269.17
+2026-12-20,Mainland,Évora,Estremoz,House,B,26,2851940.0,3014.0,78250.0,961.65
+2026-12-20,Mainland,Évora,Montemor-o-Novo,Apartment,A,25,6224000.0,4073.0,250000.0,1785.71
+2026-12-20,Mainland,Évora,Montemor-o-Novo,Apartment,B,2,290000.0,323.0,145000.0,1063.9
+2026-12-20,Mainland,Évora,Montemor-o-Novo,House,A,87,36050400.0,13328.0,240000.0,2043.01
+2026-12-20,Mainland,Évora,Montemor-o-Novo,House,B,16,3614500.0,2693.0,227500.0,1390.39
+2026-12-20,Mainland,Évora,Mora,House,A,31,4553650.0,3404.0,110000.0,1300.81
+2026-12-20,Mainland,Évora,Mora,House,B,9,1441500.0,1400.0,125000.0,1073.99
+2026-12-20,Mainland,Évora,Mourão,House,A,18,1998930.0,2187.0,93750.0,981.72
+2026-12-20,Mainland,Évora,Mourão,House,B,8,977000.0,1172.0,101500.0,722.68
+2026-12-20,Mainland,Évora,Portel,House,A,31,6619825.0,4843.0,135000.0,992.31
+2026-12-20,Mainland,Évora,Portel,House,B,12,907500.0,1332.0,50000.0,575.78
+2026-12-20,Mainland,Évora,Redondo,Apartment,A,1,149000.0,154.0,149000.0,967.53
+2026-12-20,Mainland,Évora,Redondo,House,A,30,4746000.0,3205.0,141250.0,1491.72
+2026-12-20,Mainland,Évora,Redondo,House,B,4,504000.0,559.0,150000.0,1082.34
+2026-12-20,Mainland,Évora,Reguengos de Monsaraz,Apartment,A,10,1539500.0,1137.0,142450.0,1237.66
+2026-12-20,Mainland,Évora,Reguengos de Monsaraz,Apartment,B,6,961000.0,812.0,139500.0,1088.97
+2026-12-20,Mainland,Évora,Reguengos de Monsaraz,House,A,95,19345800.0,15024.0,189000.0,1422.22
+2026-12-20,Mainland,Évora,Reguengos de Monsaraz,House,B,25,5487400.0,4698.0,215000.0,1310.98
+2026-12-20,Mainland,Évora,Vendas Novas,Apartment,A,21,4253000.0,2366.0,195000.0,1761.9
+2026-12-20,Mainland,Évora,Vendas Novas,Apartment,B,12,1871500.0,1243.0,160000.0,1572.3
+2026-12-20,Mainland,Évora,Vendas Novas,House,A,49,16016000.0,8173.0,295000.0,2090.91
+2026-12-20,Mainland,Évora,Vendas Novas,House,B,22,5916500.0,3653.0,229500.0,1719.62
+2026-12-20,Mainland,Évora,Viana do Alentejo,Apartment,A,2,470000.0,344.0,235000.0,1362.62
+2026-12-20,Mainland,Évora,Viana do Alentejo,House,A,64,13451000.0,11258.0,169500.0,1341.34
+2026-12-20,Mainland,Évora,Viana do Alentejo,House,B,24,3484400.0,3667.0,141250.0,1024.49
+2026-12-20,Mainland,Évora,Vila Viçosa,Apartment,A,4,329500.0,299.0,82000.0,1642.43
+2026-12-20,Mainland,Évora,Vila Viçosa,Apartment,B,2,288000.0,240.0,144000.0,1470.56
+2026-12-20,Mainland,Évora,Vila Viçosa,House,A,20,4695900.0,3529.0,160000.0,1144.68
+2026-12-20,Mainland,Évora,Vila Viçosa,House,B,11,1144900.0,1194.0,87000.0,998.33
+2026-12-20,Mainland,Évora,Évora,Apartment,A,68,18334700.0,6684.0,237500.0,2804.21
+2026-12-20,Mainland,Évora,Évora,Apartment,B,26,5639050.0,2546.0,198000.0,2099.81
+2026-12-20,Mainland,Évora,Évora,House,A,195,67087749.0,27902.0,279500.0,2515.79
+2026-12-20,Mainland,Évora,Évora,House,B,64,18213775.0,7790.0,232500.0,2304.96
