@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Credentials never go into the repository
+kaggle.json
+access_token
+.env
+
+# Power BI temporary files
+*.pbix.bak
+~$*

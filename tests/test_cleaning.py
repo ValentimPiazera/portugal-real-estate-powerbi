@@ -1,0 +1,138 @@
+import math
+
+import pandas as pd
+import pytest
+
+from realestate.cleaning import clean, normalize_name, region_of, text_to_number
+from realestate.config import ConfigError
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("450 000 €", 450_000),
+        ("1.250.000", 1_250_000),
+        ("1,250,000", 1_250_000),
+        ("85,5", 85.5),
+        ("85.5", 85.5),
+        ("1.234,56", 1234.56),
+        ("1,234.56", 1234.56),
+        ("1.500", 1500),
+        ("0.125", 0.125),
+        (120, 120.0),
+    ],
+)
+def test_text_to_number(text, expected):
+    assert text_to_number(text) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("text", [None, "", "on request", "-"])
+def test_text_to_number_invalid_becomes_nan(text):
+    assert math.isnan(text_to_number(text))
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("  VILA NOVA DE GAIA ", "Vila Nova de Gaia"),
+        ("montemor-o-novo", "Montemor-o-Novo"),
+        ("lagoa (algarve)", "Lagoa (Algarve)"),
+        ("ÉVORA", "Évora"),
+        # mixed case is kept: names that are already right are not touched
+        ("Lagoa (São Miguel)", "Lagoa (São Miguel)"),
+        ("Calheta de S. Jorge", "Calheta de S. Jorge"),
+    ],
+)
+def test_normalize_name(text, expected):
+    assert normalize_name(text) == expected
+
+
+def test_normalize_name_empty():
+    assert normalize_name("   ") is pd.NA
+    assert normalize_name(None) is pd.NA
+
+
+@pytest.mark.parametrize(
+    ("district", "region"),
+    [
+        ("Lisboa", "Mainland"),
+        ("Ilha da Madeira", "Madeira"),
+        ("Ilha de Porto Santo", "Madeira"),
+        ("Ilha de São Miguel", "Azores"),
+        ("Ilha do Faial", "Azores"),
+    ],
+)
+def test_region_of(district, region):
+    assert region_of(district) == region
+
+
+@pytest.fixture
+def result(cfg, raw):
+    return clean(raw, cfg)
+
+
+def test_quality_report(result):
+    df, report = result
+    assert report["raw_rows"] == 10
+    assert report["removed_exact_duplicates"] == 1
+    assert report["removed_keep_type"] == 1
+    assert report["removed_exclude_district"] == 1
+    assert report["removed_incomplete"] == 1
+    assert report["removed_out_of_bounds"] == 1
+    assert report["area_m2_from_totalarea"] == 1
+    assert report["invalidated_bedrooms"] == 1
+    assert report["invalidated_bathrooms"] == 1
+    assert report["final_rows"] == len(df) == 5
+
+
+def test_inferred_source_and_bedrooms_by_source(result):
+    df, _ = result
+    porto = df[df["district"] == "Porto"].iloc[0]
+    assert porto["inferred_source"] == "B"
+    assert porto["bedrooms"] == 3  # TotalRooms (T typology) in source B
+    assert porto["area_m2"] == 150  # taken from TotalArea
+
+    lisbon_a = df[(df["district"] == "Lisboa") & (df["inferred_source"] == "A")].iloc[0]
+    assert lisbon_a["bedrooms"] == 2  # NumberOfBedrooms in source A, not TotalRooms
+
+
+def test_types_and_regions(result):
+    df, _ = result
+    assert set(df["property_type"]) == {"Apartment", "House"}
+    assert dict(zip(df["district"], df["region"], strict=True)) == {
+        "Lisboa": "Mainland",
+        "Porto": "Mainland",
+        "Ilha da Madeira": "Madeira",
+        "Ilha de São Miguel": "Azores",
+    }
+
+
+def test_invalid_values_become_empty_but_row_stays(result):
+    df, _ = result
+    madeira = df[df["region"] == "Madeira"].iloc[0]
+    assert madeira["energy_certificate"] == "NC"
+    assert pd.isna(madeira["bathrooms"])  # 0 bathrooms = not reported
+    assert pd.isna(madeira["bedrooms"])  # 25 bedrooms: out of range
+
+
+def test_copy_across_sources_is_flagged(result):
+    df, report = result
+    lisbon = df[df["district"] == "Lisboa"]
+    assert len(lisbon) == 2
+    assert lisbon["possible_duplicate"].all()
+    copy = lisbon[lisbon["likely_copy"]]
+    assert len(copy) == 1
+    assert copy["inferred_source"].item() == "B"  # the source A version is kept
+    assert report["flagged_likely_copy"] == 1
+
+
+def test_dates_and_price_m2(result):
+    df, _ = result
+    lisbon_a = df[(df["district"] == "Lisboa") & (df["inferred_source"] == "A")].iloc[0]
+    assert lisbon_a["publish_date"] == pd.Timestamp("2026-12-16")
+    assert lisbon_a["price_m2"] == 2500
+
+
+def test_reports_missing_column(cfg, raw):
+    with pytest.raises(ConfigError, match="Available columns"):
+        clean(raw.drop(columns=["LivingArea"]), cfg)

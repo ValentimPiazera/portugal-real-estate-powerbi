@@ -1,0 +1,73 @@
+# Pipeline configuration: Real Estate Listings in Portugal (Thomas Gaehtgens, Kaggle)
+# https://www.kaggle.com/datasets/luvathoms/portugal-real-estate-2024
+# The rules below come from profiling the dataset in Dec 2026. See docs/dataset_limitations.md.
+
+kaggle:
+  dataset: "luvathoms/portugal-real-estate-2024"
+  file: "portugal_listinigs.csv"   # the typo is in the original file name
+
+reading:
+  separator: ","
+  encoding: "utf-8"
+
+# Mapping  standard_name: dataset column
+#   string          -> one column
+#   list            -> first non-empty column, in order
+#   {source: col}   -> a different column depending on the inferred source (A/B)
+columns:
+  listing_id: null                      # the dataset has no identifier
+  price: "Price"
+  area_m2: ["LivingArea", "TotalArea"]  # living area; TotalArea sometimes includes the plot
+  property_type: "Type"
+  district: "District"
+  municipality: "City"
+  parish: "Town"
+  bedrooms:                             # in source B, TotalRooms is the T typology (T2 = 2 bedrooms)
+    A: "NumberOfBedrooms"
+    B: "TotalRooms"
+  bathrooms: "NumberOfBathrooms"
+  construction_year: "ConstructionYear"
+  energy_certificate: "EnergyCertificate"
+  publish_date: "PublishDate"
+
+# The dataset mixes two sources with different structures. When this column is
+# filled the row comes from source "A"; when it is empty, from source "B".
+inferred_source:
+  column: "EnergyEfficiencyLevel"
+
+# Filters applied to the ORIGINAL dataset values.
+keep_rows:
+  - column: "Type"
+    values: ["Apartment", "House", "Duplex", "Studio"]
+exclude_rows:
+  - column: "District"
+    values: ["Z - Fora de Portugal"]
+
+# Value replacements after mapping (null = becomes empty).
+replace_values:
+  energy_certificate:
+    "No Certificate": "NC"
+    "Not available": null
+
+# Values outside these ranges become empty, but the row is kept.
+valid_ranges:
+  bedrooms: [0, 20]
+  bathrooms: [1, 20]          # 0 bathrooms = not reported (6k+ houses would have 0)
+  construction_year: [1800, 2030]
+
+# Rows outside these bounds are dropped and counted in the quality log.
+# price_min is high on purpose: below 10k euros there are rentals mixed in.
+bounds:
+  price_min: 10000
+  price_max: 20000000
+  area_min: 10
+  area_max: 2000
+  price_m2_min: 100
+  price_m2_max: 30000
+
+# Listings identical in these columns are flagged as possible duplicates
+# (the same property on two portals). They are flagged, not removed.
+likely_duplicate_key: ["price", "district", "municipality", "parish", "property_type", "area_m2"]
+
+storage:
+  snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

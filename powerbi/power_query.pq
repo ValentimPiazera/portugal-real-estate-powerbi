@@ -1,0 +1,141 @@
+// =====================================================================
+// Power Query (M language) queries for the dashboard
+// For each block: Home > New Source > Blank Query > Advanced Editor,
+// paste the code and rename the query to the name given.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 1) Parameter  ->  name: GitHubRepo
+// Home > Manage Parameters > New Parameter
+//   Type: Text | Current value: ValentimPiazera/portugal-real-estate-powerbi
+// (or paste the line below into a blank query named GitHubRepo)
+// ---------------------------------------------------------------------
+"ValentimPiazera/portugal-real-estate-powerbi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+
+// ---------------------------------------------------------------------
+// 2) Function  ->  name: fnReadGold
+// Reads a CSV from the repository's data/gold folder and applies the types.
+//
+// Why RelativePath? The Power BI service can only schedule a refresh when the
+// base URL of Web.Contents is fixed. The part that varies (repository and
+// file) goes in RelativePath.
+//
+// Why "en-US"? The CSVs use a dot as the decimal mark. On a Windows set to a
+// locale with comma decimals, 2223.53 would otherwise become 222353.
+// ---------------------------------------------------------------------
+(file as text, types as list) as table =>
+let
+    Binary = Web.Contents(
+        "https://raw.githubusercontent.com",
+        [RelativePath = GitHubRepo & "/main/data/gold/" & file]
+    ),
+    Csv = Csv.Document(Binary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+    WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+    // Only types the columns that exist: the dataset may not have all of them
+    PresentTypes = List.Select(types, each Table.HasColumns(WithHeaders, _{0})),
+    Typed = Table.TransformColumnTypes(WithHeaders, PresentTypes, "en-US")
+in
+    Typed
+
+
+// ---------------------------------------------------------------------
+// 3) Query  ->  name: fListings   (listings from the latest collection)
+// To count properties, filter likely_copy = FALSE (copies across portals).
+// ---------------------------------------------------------------------
+let
+    Source = fnReadGold("listings_current.csv", {
+        {"collection_date", type date},
+        {"listing_id", type text},
+        {"price", type number},
+        {"area_m2", type number},
+        {"price_m2", type number},
+        {"property_type", type text},
+        {"region", type text},
+        {"district", type text},
+        {"municipality", type text},
+        {"parish", type text},
+        {"bedrooms", Int64.Type},
+        {"bathrooms", Int64.Type},
+        {"construction_year", Int64.Type},
+        {"energy_certificate", type text},
+        {"publish_date", type date},
+        {"latitude", type number},
+        {"longitude", type number},
+        {"inferred_source", type text},
+        {"possible_duplicate", type logical},
+        {"likely_copy", type logical}
+    })
+in
+    Source
+
+
+// ---------------------------------------------------------------------
+// 4) Query  ->  name: fHistory
+// One row per collection x region x district x municipality x type x source, without copies.
+// It is the only long-term history: do not delete the CSV from the repository.
+// ---------------------------------------------------------------------
+let
+    Source = fnReadGold("weekly_history.csv", {
+        {"collection_date", type date},
+        {"region", type text},
+        {"district", type text},
+        {"municipality", type text},
+        {"property_type", type text},
+        {"inferred_source", type text},
+        {"n_listings", Int64.Type},
+        {"sum_price", type number},
+        {"sum_area", type number},
+        {"median_price", type number},
+        {"median_price_m2", type number}
+    })
+in
+    Source
+
+
+// ---------------------------------------------------------------------
+// 5) Query  ->  name: fPublications
+// Listings per publication week. Only source A has dates: do not present this
+// as the market total. The latest week is usually incomplete.
+// ---------------------------------------------------------------------
+let
+    Source = fnReadGold("weekly_publications.csv", {
+        {"publication_week", type date},
+        {"region", type text},
+        {"district", type text},
+        {"property_type", type text},
+        {"n_listings", Int64.Type},
+        {"median_price_m2", type number}
+    })
+in
+    Source
+
+
+// ---------------------------------------------------------------------
+// 6) Query  ->  name: fQuality   (how many rows each cleaning step removed)
+// The columns depend on the rules in config.yaml, so they are not typed one
+// by one: every column except collection_date becomes a whole number.
+// ---------------------------------------------------------------------
+let
+    Source = fnReadGold("quality_log.csv", {{"collection_date", type date}}),
+    Counts = List.RemoveItems(Table.ColumnNames(Source), {"collection_date"}),
+    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US")
+in
+    Typed
+
+
+// ---------------------------------------------------------------------
+// 7) Query  ->  name: Metadata   (for the "Last update" card)
+// ---------------------------------------------------------------------
+let
+    Source = fnReadGold("metadata.csv", {
+        {"dataset", type text},
+        {"last_collection", type date},
+        {"last_check_utc", type datetime},
+        {"n_current_listings", Int64.Type},
+        {"n_collections_in_history", Int64.Type},
+        {"share_source_a", type number}
+    })
+in
+    Source

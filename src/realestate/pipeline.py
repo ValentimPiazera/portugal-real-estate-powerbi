@@ -1,0 +1,166 @@
+"""Entry point: python -m realestate.pipeline
+
+Flow: download from Kaggle -> check whether it changed -> clean -> save snapshot
+-> update gold tables -> update state and metadata.
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import pandas as pd
+
+from realestate.aggregations import collection_summary, update_history, weekly_publications
+from realestate.cleaning import clean
+from realestate.config import Config, load_config
+from realestate.ingest import download_dataset, find_files, hash_files, read_raw
+from realestate.snapshots import (
+    apply_retention,
+    list_snapshots,
+    read_state,
+    save_snapshot,
+    write_state,
+)
+
+log = logging.getLogger("realestate")
+
+
+def _paths(root: Path) -> dict[str, Path]:
+    data = root / "data"
+    return {
+        "snapshots": data / "snapshots",
+        "gold": data / "gold",
+        "state": data / "state.json",
+    }
+
+
+def _now_utc() -> str:
+    return datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _write_csv(df: pd.DataFrame, path: Path) -> None:
+    """UTF-8 CSV with dot decimals and ISO dates: the most predictable format in Power Query."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(path, index=False, encoding="utf-8", date_format="%Y-%m-%d")
+
+
+def _read_csv(path: Path) -> pd.DataFrame | None:
+    if not path.exists():
+        return None
+    return pd.read_csv(path, dtype={"collection_date": str})
+
+
+def _log_quality(path: Path, collection_date: date, report: dict[str, int]) -> None:
+    row = pd.DataFrame([{"collection_date": collection_date.isoformat(), **report}])
+    history = _read_csv(path)
+    if history is not None:
+        history = history[history["collection_date"] != collection_date.isoformat()]
+        row = pd.concat([history, row], ignore_index=True)
+    row = row.fillna(0)
+    counts = [c for c in row.columns if c != "collection_date"]
+    row[counts] = row[counts].astype(int)
+    _write_csv(row, path)
+
+
+def _write_metadata(path: Path, state: dict) -> None:
+    fields = [
+        "dataset",
+        "last_collection",
+        "last_check_utc",
+        "n_current_listings",
+        "n_collections_in_history",
+        "share_source_a",
+    ]
+    _write_csv(pd.DataFrame([{f: state.get(f) for f in fields}]), path)
+
+
+def run(
+    cfg: Config,
+    root: Path,
+    collection_date: date,
+    local_source: Path | None = None,
+    force: bool = False,
+) -> str:
+    """Runs the pipeline. Returns 'updated' or 'unchanged'."""
+    p = _paths(root)
+    state = read_state(p["state"])
+    state["dataset"] = cfg.dataset
+    state["last_check_utc"] = _now_utc()
+
+    folder = local_source if local_source else download_dataset(cfg.dataset)
+    files = find_files(folder, cfg.file)
+    fingerprint = hash_files(files)
+    log.info("Files: %s | hash %s", [f.name for f in files], fingerprint[:12])
+
+    if fingerprint == state.get("last_hash") and not force:
+        log.info(
+            "Dataset unchanged since the %s collection. Nothing to do.",
+            state.get("last_collection"),
+        )
+        write_state(p["state"], state)
+        _write_metadata(p["gold"] / "metadata.csv", state)
+        return "unchanged"
+
+    listings, report = clean(read_raw(files, cfg), cfg)
+    log.info("Quality: %s", report)
+    if listings.empty:
+        raise RuntimeError("No rows left after cleaning. Check config.yaml.")
+
+    current = listings.copy()
+    current.insert(0, "collection_date", pd.Timestamp(collection_date))
+
+    path = save_snapshot(current, p["snapshots"], collection_date)
+    removed = apply_retention(p["snapshots"], cfg.snapshots_to_keep)
+    log.info("Snapshot saved: %s | removed by retention: %s", path.name, [r.name for r in removed])
+
+    gold = p["gold"]
+    _write_csv(current, gold / "listings_current.csv")
+    history = update_history(_read_csv(gold / "weekly_history.csv"), collection_summary(current))
+    _write_csv(history, gold / "weekly_history.csv")
+    _write_csv(weekly_publications(current), gold / "weekly_publications.csv")
+    _log_quality(gold / "quality_log.csv", collection_date, report)
+
+    share_a = (current["inferred_source"] == "A").mean() if "inferred_source" in current else None
+    state.update(
+        last_hash=fingerprint,
+        last_collection=collection_date.isoformat(),
+        snapshots=[s.name for s in list_snapshots(p["snapshots"])],
+        n_current_listings=len(current),
+        n_collections_in_history=int(history["collection_date"].nunique()),
+        share_source_a=None if share_a is None else round(float(share_a), 4),
+    )
+    write_state(p["state"], state)
+    _write_metadata(gold / "metadata.csv", state)
+    log.info("Gold tables updated: %d current listings", len(current))
+    return "updated"
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Updates the real estate data for Power BI.")
+    parser.add_argument("--config", default="config.yaml", type=Path)
+    parser.add_argument("--root", default=".", type=Path, help="Repository root folder.")
+    parser.add_argument(
+        "--local-source",
+        type=Path,
+        help="Use a local folder with the CSVs instead of downloading from Kaggle (for testing).",
+    )
+    parser.add_argument(
+        "--date",
+        type=date.fromisoformat,
+        help="Collection date (YYYY-MM-DD). Default: today (UTC).",
+    )
+    parser.add_argument("--force", action="store_true", help="Process even if nothing changed.")
+    args = parser.parse_args(argv)
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    cfg = load_config(args.config)
+    collection_date = args.date or datetime.now(UTC).date()
+    status = run(cfg, args.root, collection_date, args.local_source, args.force)
+    log.info("Final status: %s", status)
+
+
+if __name__ == "__main__":
+    main()
