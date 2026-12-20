@@ -13,3 +13,8 @@ access_token
 # Power BI temporary files
 *.pbix.bak
 ~$*
+
+# Personal files (kept locally, never published)
+personal/
+docs/limitacoes_dataset.md
+*.local.md
