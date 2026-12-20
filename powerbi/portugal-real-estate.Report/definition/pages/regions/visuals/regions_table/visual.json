@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "regions_table",
   "position": {
     "x": 24,
     "y": 174,
     "z": 10000,
-    "width": 620,
     "height": 488,
+    "width": 620,
     "tabOrder": 10000
   },
   "visual": {
@@ -210,7 +210,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
