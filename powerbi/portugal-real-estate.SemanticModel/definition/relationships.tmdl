@@ -1,0 +1,41 @@
+relationship 8bd13a3f-e626-4097-aaac-a4c1d7a05349
+	fromColumn: fHistory.collection_date
+	toColumn: dCalendar.date
+
+relationship 61682836-4fe2-4116-8736-3b1230b2f7d8
+	fromColumn: fPublications.publication_week
+	toColumn: dCalendar.date
+
+relationship 7b696816-17a0-4777-80fc-108d65af1f81
+	fromColumn: fQuality.collection_date
+	toColumn: dCalendar.date
+
+relationship 52be5ffe-6504-41a2-98a8-083768ed5497
+	isActive: false
+	fromColumn: fListings.publish_date
+	toColumn: dCalendar.date
+
+relationship 4d8530c3-9c0e-41f3-ac22-7fd9ae06b4cd
+	fromColumn: fListings.district
+	toColumn: dDistrict.district
+
+relationship 6446616d-40b3-48f9-8ef1-85103ecedaeb
+	fromColumn: fHistory.district
+	toColumn: dDistrict.district
+
+relationship e27d3355-8314-4767-a6e5-9613ec89f68c
+	fromColumn: fPublications.district
+	toColumn: dDistrict.district
+
+relationship 75d42325-bb29-4f95-ba29-07ead38264a1
+	fromColumn: fListings.property_type
+	toColumn: dPropertyType.property_type
+
+relationship 22ae3eed-b546-4773-8a89-f7a4f924c6b4
+	fromColumn: fHistory.property_type
+	toColumn: dPropertyType.property_type
+
+relationship 98e5c189-42fa-4a4a-8e50-4eaa3b713805
+	fromColumn: fPublications.property_type
+	toColumn: dPropertyType.property_type
+

@@ -1,0 +1,23 @@
+expression GitHubRepo = "ValentimPiazera/portugal-real-estate-powerbi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: a5ee2c55-1069-4d52-b4fa-ff02ae736ad3
+
+	annotation PBI_ResultType = Text
+
+expression fnReadGold =
+		(file as text, types as list) as table =>
+		let
+		    Binary = Web.Contents(
+		        "https://raw.githubusercontent.com",
+		        [RelativePath = GitHubRepo & "/main/data/gold/" & file]
+		    ),
+		    Csv = Csv.Document(Binary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		    // Only types the columns that exist: the dataset may not have all of them
+		    PresentTypes = List.Select(types, each Table.HasColumns(WithHeaders, _{0})),
+		    Typed = Table.TransformColumnTypes(WithHeaders, PresentTypes, "en-US")
+		in
+		    Typed
+	lineageTag: 25a06d5a-b24a-4a7f-ac0a-00f5a5f63a0b
+
+	annotation PBI_ResultType = Function
+

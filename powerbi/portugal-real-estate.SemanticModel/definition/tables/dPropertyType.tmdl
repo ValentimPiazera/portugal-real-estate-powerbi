@@ -1,0 +1,25 @@
+/// One row per property type.
+table dPropertyType
+	lineageTag: 28f0215a-4aed-4cb3-957d-02c57e489c4d
+
+	column property_type
+		dataType: string
+		isKey
+		lineageTag: 03fcae72-eac5-4db2-9f12-413ae6d7264a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [property_type]
+
+		annotation SummarizationSetBy = User
+
+	partition dPropertyType = calculated
+		mode: import
+		source =
+				DISTINCT(
+				    UNION(
+				        SELECTCOLUMNS(fHistory, "property_type", fHistory[property_type]),
+				        SELECTCOLUMNS(fListings, "property_type", fListings[property_type]),
+				        SELECTCOLUMNS(fPublications, "property_type", fPublications[property_type])
+				    )
+				)
+

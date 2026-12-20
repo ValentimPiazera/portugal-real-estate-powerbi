@@ -1,0 +1,109 @@
+/// One row per day, in full years, from the first publication to the latest collection.
+table dCalendar
+	lineageTag: 721dca9e-b82f-4497-974f-63a1ab592ebc
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 31407dfc-bbb9-48ee-8f88-05589103d633
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [date]
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: a3308167-99cf-4f3e-b723-207829092ec0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year]
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: string
+		lineageTag: 167a300c-66ec-4585-acb7-bbcf46c12765
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [quarter]
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e94af58-6bc7-4775-bee2-dd29470b5e8d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [month]
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: 9c0f9bec-a343-4bf8-abca-3f8a04796b61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [month_name]
+		sortByColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: 979d6e26-3ae6-40ee-8b5f-324dbead1d76
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year_month]
+
+		annotation SummarizationSetBy = User
+
+	column week_start
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a26b56e5-cc1d-4db1-94b3-9e0d62bd4251
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [week_start]
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dCalendar = calculated
+		mode: import
+		source =
+				VAR MinDate =
+				    MINX(
+				        { MIN(fHistory[collection_date]), MIN(fPublications[publication_week]), MIN(fListings[publish_date]) },
+				        [Value]
+				    )
+				VAR MaxDate =
+				    MAXX(
+				        { MAX(fHistory[collection_date]), MAX(fPublications[publication_week]), MAX(fListings[publish_date]) },
+				        [Value]
+				    )
+				VAR Days =
+				    SELECTCOLUMNS(
+				        // Time intelligence functions need complete years
+				        CALENDAR(DATE(YEAR(MinDate), 1, 1), DATE(YEAR(MaxDate), 12, 31)),
+				        "date", [Date]
+				    )
+				RETURN
+				    ADDCOLUMNS(
+				        Days,
+				        "year", YEAR([date]),
+				        "quarter", "Q" & QUARTER([date]),
+				        "month", MONTH([date]),
+				        "month_name", FORMAT([date], "mmm", "en-US"),
+				        "year_month", FORMAT([date], "yyyy-mm", "en-US"),
+				        // Monday of the week, the same rule as publication_week
+				        "week_start", [date] - WEEKDAY([date], 2) + 1
+				    )
+

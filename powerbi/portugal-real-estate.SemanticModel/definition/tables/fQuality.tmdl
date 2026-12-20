@@ -1,0 +1,143 @@
+table fQuality
+	lineageTag: 1f0c6df2-e526-4b43-9075-6e80cc97e6b9
+
+	column collection_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9383680c-d0a4-4b2b-9855-d48c9587051c
+		summarizeBy: none
+		sourceColumn: collection_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column raw_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: c2294e5f-63e8-4b14-a644-7545c67be5d9
+		summarizeBy: none
+		sourceColumn: raw_rows
+
+		annotation SummarizationSetBy = User
+
+	column removed_exact_duplicates
+		dataType: int64
+		formatString: 0
+		lineageTag: b393666b-7071-4acb-81f8-f6cf2c5ea3c3
+		summarizeBy: none
+		sourceColumn: removed_exact_duplicates
+
+		annotation SummarizationSetBy = User
+
+	column removed_keep_type
+		dataType: int64
+		formatString: 0
+		lineageTag: c182ee62-f8bf-44cb-8c81-5147a5b0484b
+		summarizeBy: none
+		sourceColumn: removed_keep_type
+
+		annotation SummarizationSetBy = User
+
+	column removed_exclude_district
+		dataType: int64
+		formatString: 0
+		lineageTag: 039cf243-3015-4f78-9413-cc7035f08b4d
+		summarizeBy: none
+		sourceColumn: removed_exclude_district
+
+		annotation SummarizationSetBy = User
+
+	column area_m2_from_totalarea
+		dataType: int64
+		formatString: 0
+		lineageTag: 36ab4553-820f-465c-a945-4f8ccb511512
+		summarizeBy: none
+		sourceColumn: area_m2_from_totalarea
+
+		annotation SummarizationSetBy = User
+
+	column invalidated_bedrooms
+		dataType: int64
+		formatString: 0
+		lineageTag: 0062c77b-2949-41cf-9579-efc463eae4ca
+		summarizeBy: none
+		sourceColumn: invalidated_bedrooms
+
+		annotation SummarizationSetBy = User
+
+	column invalidated_bathrooms
+		dataType: int64
+		formatString: 0
+		lineageTag: e87df146-fb30-4d22-a766-1cb3c7b2276d
+		summarizeBy: none
+		sourceColumn: invalidated_bathrooms
+
+		annotation SummarizationSetBy = User
+
+	column invalidated_construction_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 769d1b48-693e-4734-af01-eb20df2820e5
+		summarizeBy: none
+		sourceColumn: invalidated_construction_year
+
+		annotation SummarizationSetBy = User
+
+	column removed_incomplete
+		dataType: int64
+		formatString: 0
+		lineageTag: 09d5cccb-5123-4354-9472-19241a6b1650
+		summarizeBy: none
+		sourceColumn: removed_incomplete
+
+		annotation SummarizationSetBy = User
+
+	column removed_out_of_bounds
+		dataType: int64
+		formatString: 0
+		lineageTag: ac7c3bbf-208c-459a-84d4-ff9b356f9a26
+		summarizeBy: none
+		sourceColumn: removed_out_of_bounds
+
+		annotation SummarizationSetBy = User
+
+	column flagged_possible_duplicate
+		dataType: int64
+		formatString: 0
+		lineageTag: 76f6cf6b-0bde-4995-ad9e-82fdfb8a479a
+		summarizeBy: none
+		sourceColumn: flagged_possible_duplicate
+
+		annotation SummarizationSetBy = User
+
+	column flagged_likely_copy
+		dataType: int64
+		formatString: 0
+		lineageTag: f288f113-59e2-4645-9786-d1fd5efb8335
+		summarizeBy: none
+		sourceColumn: flagged_likely_copy
+
+		annotation SummarizationSetBy = User
+
+	column final_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: c1556d39-c4a3-4316-8efd-8c20177139e9
+		summarizeBy: none
+		sourceColumn: final_rows
+
+		annotation SummarizationSetBy = User
+
+	partition fQuality = m
+		mode: import
+		source =
+				let
+				    Source = fnReadGold("quality_log.csv", {{"collection_date", type date}}),
+				    Counts = List.RemoveItems(Table.ColumnNames(Source), {"collection_date"}),
+				    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

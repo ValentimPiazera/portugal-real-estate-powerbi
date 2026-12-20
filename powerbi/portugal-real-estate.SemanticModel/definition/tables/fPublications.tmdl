@@ -1,0 +1,72 @@
+table fPublications
+	lineageTag: e86315b3-c7dd-49c8-be89-a19e76e9e794
+
+	column publication_week
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 02d80a53-bc07-47f8-8c96-742fdef8efbf
+		summarizeBy: none
+		sourceColumn: publication_week
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column region
+		dataType: string
+		lineageTag: 0fa8be7f-45f2-4191-92f3-5e6d4279dd56
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column district
+		dataType: string
+		lineageTag: 9e2b85bc-1a44-4d6b-a60b-f192c1036e2b
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = User
+
+	column property_type
+		dataType: string
+		lineageTag: e0ecc22a-2c49-41be-b431-da2aa591a48a
+		summarizeBy: none
+		sourceColumn: property_type
+
+		annotation SummarizationSetBy = User
+
+	column n_listings
+		dataType: int64
+		formatString: 0
+		lineageTag: 918ac096-2087-4fd0-b581-65d3fd392648
+		summarizeBy: sum
+		sourceColumn: n_listings
+
+		annotation SummarizationSetBy = User
+
+	column median_price_m2
+		dataType: double
+		lineageTag: 45a0dc9a-d4d1-495e-9831-3c4e0713a1a6
+		summarizeBy: none
+		sourceColumn: median_price_m2
+
+		annotation SummarizationSetBy = User
+
+	partition fPublications = m
+		mode: import
+		source =
+				let
+				    Source = fnReadGold("weekly_publications.csv", {
+				        {"publication_week", type date},
+				        {"region", type text},
+				        {"district", type text},
+				        {"property_type", type text},
+				        {"n_listings", Int64.Type},
+				        {"median_price_m2", type number}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

@@ -34,7 +34,9 @@ Power BI Service ──(Web, https)──────┘  scheduled refresh
 │   ├── snapshots/               # last 4 full collections (Parquet)
 │   ├── gold/                    # CSVs read by Power BI
 │   └── state.json               # last hash, last collection, etc.
-├── powerbi/power_query.pq
+├── powerbi/
+│   ├── portugal-real-estate.pbip  # dashboard: open this file in Power BI Desktop
+│   └── power_query.pq             # the same queries, commented
 └── .github/workflows/
     ├── update-data.yml          # schedule
     └── ci.yml                   # ruff + pytest on every push
@@ -76,7 +78,7 @@ python -m realestate.pipeline --local-source path/to/folder --date 2027-01-05
 If the push fails with a 403 error, go to **Settings > Actions > General > Workflow permissions** and select *Read and write permissions*.
 
 ### Power BI
-1. Create the queries in `powerbi/power_query.pq` (the file explains each step).
+1. Open `powerbi/portugal-real-estate.pbip` in Power BI Desktop and refresh. The queries are explained in `powerbi/power_query.pq`.
 2. Publish to the Power BI Service. Under **Settings > Data source credentials**, use *Anonymous* authentication and *Public* privacy level.
 3. Schedule the refresh a few hours after the GitHub Actions run (Mondays and Thursdays).
 

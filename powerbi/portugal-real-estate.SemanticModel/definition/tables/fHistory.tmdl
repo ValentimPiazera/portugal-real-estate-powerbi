@@ -1,0 +1,143 @@
+table fHistory
+	lineageTag: 39b79113-ec5c-49ae-ab89-806b4156ccfe
+
+	/// Listings in the latest collection of the selected dates, without copies. Collections are never added up.
+	measure 'Listings in Collection' =
+			VAR LatestCollection =
+			    // Latest collection in the selected dates, the same one for every district and type
+			    CALCULATE(MAX(fHistory[collection_date]), ALL(fHistory), VALUES(dCalendar[date]))
+			RETURN
+			    CALCULATE(
+			        SUM(fHistory[n_listings]),
+			        KEEPFILTERS(fHistory[collection_date] = LatestCollection)
+			    )
+		formatString: #,0
+		lineageTag: f87eb10d-8723-4255-9cf2-4dd1dab77034
+
+	/// Asking price per m2 weighted by area, in the latest collection of the selected dates.
+	measure 'Weighted Price m2' =
+			VAR LatestCollection =
+			    // Latest collection in the selected dates, the same one for every district and type
+			    CALCULATE(MAX(fHistory[collection_date]), ALL(fHistory), VALUES(dCalendar[date]))
+			RETURN
+			    CALCULATE(
+			        DIVIDE(SUM(fHistory[sum_price]), SUM(fHistory[sum_area])),
+			        KEEPFILTERS(fHistory[collection_date] = LatestCollection)
+			    )
+		formatString: #,0 €
+		lineageTag: 620b811f-4534-4684-846f-efde9afeae37
+
+	column collection_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2dffe647-e471-44cf-8ca0-5ca640114bfb
+		summarizeBy: none
+		sourceColumn: collection_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column region
+		dataType: string
+		lineageTag: 68d8a4dc-dc29-47b1-83a0-6b1ad19e5fe7
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column district
+		dataType: string
+		lineageTag: fee4535d-015c-4cea-83db-5b0d4763fc6f
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = User
+
+	column municipality
+		dataType: string
+		lineageTag: b5c219cc-b171-4343-8d96-3ed820f46dc7
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	column property_type
+		dataType: string
+		lineageTag: e50563e8-93f5-4233-bfcc-8e94a35d3fe9
+		summarizeBy: none
+		sourceColumn: property_type
+
+		annotation SummarizationSetBy = User
+
+	column inferred_source
+		dataType: string
+		lineageTag: 8ab73dc7-b830-4ca4-a124-e00b3cc5bff4
+		summarizeBy: none
+		sourceColumn: inferred_source
+
+		annotation SummarizationSetBy = User
+
+	column n_listings
+		dataType: int64
+		formatString: 0
+		lineageTag: 48d732f3-535e-47e5-b11d-3d76924c30c6
+		summarizeBy: sum
+		sourceColumn: n_listings
+
+		annotation SummarizationSetBy = User
+
+	column sum_price
+		dataType: double
+		lineageTag: 8ff17fcf-82de-4deb-8551-4523340c6dd3
+		summarizeBy: sum
+		sourceColumn: sum_price
+
+		annotation SummarizationSetBy = User
+
+	column sum_area
+		dataType: double
+		lineageTag: c7bc7491-ffe9-4876-847c-e666e14f3e28
+		summarizeBy: sum
+		sourceColumn: sum_area
+
+		annotation SummarizationSetBy = User
+
+	column median_price
+		dataType: double
+		lineageTag: 12bb756f-42a6-43cd-ad5e-746bd6a17ad2
+		summarizeBy: none
+		sourceColumn: median_price
+
+		annotation SummarizationSetBy = User
+
+	column median_price_m2
+		dataType: double
+		lineageTag: 935f6052-0179-473f-8434-c31ce1f14dd3
+		summarizeBy: none
+		sourceColumn: median_price_m2
+
+		annotation SummarizationSetBy = User
+
+	partition fHistory = m
+		mode: import
+		source =
+				let
+				    Source = fnReadGold("weekly_history.csv", {
+				        {"collection_date", type date},
+				        {"region", type text},
+				        {"district", type text},
+				        {"municipality", type text},
+				        {"property_type", type text},
+				        {"inferred_source", type text},
+				        {"n_listings", Int64.Type},
+				        {"sum_price", type number},
+				        {"sum_area", type number},
+				        {"median_price", type number},
+				        {"median_price_m2", type number}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

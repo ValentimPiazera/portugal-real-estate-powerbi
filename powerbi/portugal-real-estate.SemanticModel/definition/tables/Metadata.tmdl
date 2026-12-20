@@ -1,0 +1,74 @@
+table Metadata
+	lineageTag: efb2d3a0-69b3-4414-a977-9078bdf3535e
+
+	column dataset
+		dataType: string
+		lineageTag: f3a228bc-a560-4d1f-bb7f-e1398f80aeda
+		summarizeBy: none
+		sourceColumn: dataset
+
+		annotation SummarizationSetBy = User
+
+	column last_collection
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 791a2943-cb08-4eb5-9004-608bebdad497
+		summarizeBy: none
+		sourceColumn: last_collection
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_check_utc
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 782efe6f-e1e2-4641-88e5-16d71039f1fb
+		summarizeBy: none
+		sourceColumn: last_check_utc
+
+		annotation SummarizationSetBy = User
+
+	column n_current_listings
+		dataType: int64
+		formatString: 0
+		lineageTag: f38f2817-daa7-49ee-b304-3dd35321c4dd
+		summarizeBy: none
+		sourceColumn: n_current_listings
+
+		annotation SummarizationSetBy = User
+
+	column n_collections_in_history
+		dataType: int64
+		formatString: 0
+		lineageTag: 48205f7d-f7b3-4531-a877-711c2ec3694d
+		summarizeBy: none
+		sourceColumn: n_collections_in_history
+
+		annotation SummarizationSetBy = User
+
+	column share_source_a
+		dataType: double
+		lineageTag: e93e8546-64f7-4774-863f-f2efd8e87658
+		summarizeBy: none
+		sourceColumn: share_source_a
+
+		annotation SummarizationSetBy = User
+
+	partition Metadata = m
+		mode: import
+		source =
+				let
+				    Source = fnReadGold("metadata.csv", {
+				        {"dataset", type text},
+				        {"last_collection", type date},
+				        {"last_check_utc", type datetime},
+				        {"n_current_listings", Int64.Type},
+				        {"n_collections_in_history", Int64.Type},
+				        {"share_source_a", type number}
+				    })
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

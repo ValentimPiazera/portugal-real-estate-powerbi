@@ -12,6 +12,8 @@ access_token
 
 # Power BI temporary files
 *.pbix.bak
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
 ~$*
 
 # Personal files (kept locally, never published)

@@ -1,0 +1,35 @@
+/// One row per district (or island), with its region.
+/// Built from the history too, so a district that leaves the current file keeps its past.
+table dDistrict
+	lineageTag: 2f01020e-74aa-447c-8d68-fc03acd95c15
+
+	column district
+		dataType: string
+		isKey
+		lineageTag: f9e77466-5383-4444-974d-3a514787e563
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [district]
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: 92dd9b39-b40c-4673-903c-fc3427b18e95
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [region]
+
+		annotation SummarizationSetBy = User
+
+	partition dDistrict = calculated
+		mode: import
+		source =
+				DISTINCT(
+				    UNION(
+				        SELECTCOLUMNS(fHistory, "district", fHistory[district], "region", fHistory[region]),
+				        SELECTCOLUMNS(fListings, "district", fListings[district], "region", fListings[region]),
+				        SELECTCOLUMNS(fPublications, "district", fPublications[district], "region", fPublications[region])
+				    )
+				)
+

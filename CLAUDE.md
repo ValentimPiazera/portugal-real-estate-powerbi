@@ -24,6 +24,7 @@ Run the pipeline locally with `--root` pointing outside the repo, so local runs 
 - `src/realestate/snapshots.py`: Parquet snapshots, retention, `data/state.json`.
 - `src/realestate/pipeline.py`: orchestration and CLI.
 - `powerbi/power_query.pq`: Power Query (M) code. **Renaming or removing an output column breaks these queries and the dashboard: update this file in the same change.**
+- `powerbi/portugal-real-estate.pbip`: Power BI project (model in TMDL, report). It holds its own copy of the M code in `*.SemanticModel/definition/`: change both places together.
 - `docs/dataset_limitations.md`: dataset issues and interpretation rules. Read it before any analysis or cleaning change.
 
 ## Data flow and what not to touch
