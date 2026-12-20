@@ -5,6 +5,9 @@ __pycache__/
 .venv/
 venv/
 
+# Local pipeline runs
+output/
+
 # Credentials never go into the repository
 kaggle.json
 access_token

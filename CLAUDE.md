@@ -11,6 +11,7 @@ pip install -e ".[dev]"          # install (Python 3.11+)
 pytest                           # 40 tests, must stay green
 ruff check . && ruff format .    # lint/format, line length 100
 python -m realestate.pipeline --root /tmp/run --local-source path/to/csv_folder --date 2027-01-05
+powershell -ExecutionPolicy Bypass -File scripts/capture_pages.ps1   # README screenshots (Windows, Power BI Desktop)
 ```
 
 Run the pipeline locally with `--root` pointing outside the repo, so local runs never touch `data/`.
@@ -58,7 +59,7 @@ Run the pipeline locally with `--root` pointing outside the repo, so local runs 
 1. Pipeline live: done (first collection on 2026-12-20).
 2. DAX study (PL-300 path on Microsoft Learn).
 3. Dashboard: model, measures and the four pages are done. A trend page waits for a few weeks of collections.
-4. Publish to the Power BI Service with scheduled refresh; README screenshots.
+4. Publish to the Power BI Service with scheduled refresh. README screenshots: done, refresh them with the script when the pages change.
 5. PL-300 exam.
 
 Personal notes live in `personal/` and `docs/limitacoes_dataset.md`, which are git-ignored. Never commit them.
