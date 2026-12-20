@@ -69,7 +69,7 @@ The dataset combines two data formats. The pipeline labels each row in the `infe
 | Likely the same listing in both sources (same price, location, type and area) | 19,057 copies (16% of the 120,029 clean residential listings) | Kept, `likely_copy` is true and `copy_type` is `between_sources` |
 | Same values repeated within one source | 7,583 repeats (6%) | Kept, `likely_copy` is true and `copy_type` is `within_source` |
 
-Of the 21,672 groups of repeated listings, 18,242 involve both sources: probably the same property advertised on two portals. When there is a copy, the pipeline keeps the source A version, which is more complete.
+Of the 21,672 groups of repeated listings, 18,242 involve both sources: probably the same property advertised on two portals. When there is a copy, the pipeline keeps the source A version, which is more complete, and the most recent one when there are several.
 
 **Limitation:** with no ID, the rule is approximate. Two identical flats in the same building, at the same price, become a "copy". The largest group has 129 apartments in Paranhos (Porto) with the same price and area, all from source A: they can be reposts or units of one development. If every repeat within a source were a separate property, there would be 100,972 unique listings instead of 93,389. The same property listed at slightly different prices on two portals is not detected.
 
@@ -130,7 +130,7 @@ Of the 21,672 groups of repeated listings, 18,242 involve both sources: probably
 
 - The project's time series starts at the first collection. There is no reliable history before that.
 - **The row count does not measure the market.** Since it is unknown whether old listings leave the file, a growing row count does not mean a growing market.
-- **If a source stops being collected, the pipeline stops too.** A fall of more than 10% since the last collection, in the total or in either source, or of more than 30% in a district or property type with at least 200 listings, fails the run before anything is written. Smaller or gradual changes still pass: watch `share_source_a` in `metadata.csv`, where a jump signals a change in the collection, not in the market.
+- **If the file changes too much, the pipeline stops.** Since the last collection, a fall of more than 10% or a rise of more than 20%, in the total or in either source, fails the run before anything is written. So does a fall of more than 30% or a rise of more than 50% in a district or property type with at least 200 listings. Smaller or gradual changes still pass: watch `share_source_a` in `metadata.csv`, where a jump signals a change in the collection, not in the market.
 - **If the author stops updating,** the pipeline keeps running, just without new data. The "last collection" card in the dashboard shows this.
 - **The Kaggle metadata is out of date.** It declares coverage from 2018-08-04 to 2026-06-08, but the data has listings from 2014 to December 2026. Trust the data, not the card.
 

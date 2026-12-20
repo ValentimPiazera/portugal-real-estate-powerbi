@@ -70,14 +70,17 @@ bounds:
 # within_source (a repost, or another unit of the same development).
 likely_duplicate_key: ["price", "district", "municipality", "parish", "property_type", "area_m2"]
 
-# Incomplete downloads: the pipeline stops, without writing anything, when the listings
-# of a source (or the total) fall by more than this share since the last collection.
+# Suspicious files: the pipeline stops, without writing anything, when the listings of a
+# source (or the total) fall by more than max_drop since the last collection.
 # The file tends to accumulate listings, so a large fall is suspicious.
 safety:
   max_drop: 0.10
-  # The same check for each district and property type. Smaller groups vary more, so the
-  # limit is wider, and groups below min_group_size are ignored.
+  # A large rise is suspicious too: repeated blocks, or a new source added to the file.
+  max_rise: 0.20
+  # The same checks for each district and property type. Smaller groups vary more, so the
+  # limits are wider, and groups that stay below min_group_size are ignored.
   max_drop_group: 0.30
+  max_rise_group: 0.50
   min_group_size: 200
 
 storage:

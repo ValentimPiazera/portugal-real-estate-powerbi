@@ -12,8 +12,8 @@ on:
         description: "Reprocess even if the dataset has not changed (replaces the last collection)"
         type: boolean
         default: false
-      accept_drop:
-        description: "Accept a collection much smaller than the last one"
+      accept_change:
+        description: "Accept a collection much smaller or larger than the last one"
         type: boolean
         default: false
 
@@ -51,11 +51,11 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           FORCE: ${{ inputs.force }}
-          ACCEPT_DROP: ${{ inputs.accept_drop }}
+          ACCEPT_CHANGE: ${{ inputs.accept_change }}
         run: |
           args=()
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
-          if [ "$ACCEPT_DROP" = "true" ]; then args+=(--accept-drop); fi
+          if [ "$ACCEPT_CHANGE" = "true" ]; then args+=(--accept-change); fi
           python -m realestate.pipeline "${args[@]}"
 
       - name: Commit data

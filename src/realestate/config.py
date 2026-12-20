@@ -73,7 +73,9 @@ class Config:
     duplicate_key: tuple[str, ...] = ()
     snapshots_to_keep: int = 4
     max_drop: float = 0.10
+    max_rise: float = 0.20
     max_drop_group: float = 0.30
+    max_rise_group: float = 0.50
     min_group_size: int = 200
 
     def source_columns_used(self) -> list[str]:
@@ -153,6 +155,10 @@ def load_config(path: str | Path = "config.yaml") -> Config:
     for name, limit in limits.items():
         if not 0 <= limit < 1:
             raise ConfigError(f"'safety.{name}' must be from 0 to below 1 (0.10 = 10%): {limit}")
+    for name, default in (("max_rise", 0.20), ("max_rise_group", 0.50)):
+        limits[name] = float(safety.get(name, default))
+        if limits[name] <= 0:
+            raise ConfigError(f"'safety.{name}' must be above 0 (0.20 = 20%): {limits[name]}")
 
     return Config(
         dataset=str(kaggle.get("dataset", "")),

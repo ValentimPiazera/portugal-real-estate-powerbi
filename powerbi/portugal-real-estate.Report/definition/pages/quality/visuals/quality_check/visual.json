@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "quality_check",
   "position": {
-    "x": 231.33,
+    "x": 201.71,
     "y": 80,
     "z": 5000,
-    "width": 195.33,
+    "width": 165.71,
     "height": 82,
     "tabOrder": 5000
   },
@@ -46,7 +46,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "12D"
                 }
               }
             },

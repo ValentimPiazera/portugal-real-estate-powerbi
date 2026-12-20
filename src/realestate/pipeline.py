@@ -1,7 +1,7 @@
 """Entry point: python -m realestate.pipeline
 
 Flow: download from Kaggle -> check whether it changed -> clean
--> check for a suspicious drop -> save snapshot -> update gold tables
+-> check for a suspicious change -> save snapshot -> update gold tables
 -> update state and metadata.
 """
 
@@ -31,8 +31,8 @@ from realestate.snapshots import (
 log = logging.getLogger("realestate")
 
 
-class SuspiciousDropError(RuntimeError):
-    """The new collection is much smaller than the last one: probably an incomplete file."""
+class SuspiciousChangeError(RuntimeError):
+    """The new collection is much smaller or larger than the last one: check the file."""
 
 
 def _paths(root: Path) -> dict[str, Path]:
@@ -117,15 +117,21 @@ def _count_by_source(total: int, share_a: float | None) -> dict[str, int]:
     return counts
 
 
-def _drops(before: dict, now: dict, limit: float) -> list[str]:
-    return [
-        f"{name}: {old} -> {now.get(name, 0)} ({now.get(name, 0) / old - 1:.1%})"
-        for name, old in before.items()
-        if now.get(name, 0) < old * (1 - limit)
-    ]
+def _changes(
+    before: dict, now: dict, max_drop: float, max_rise: float, min_size: int = 0
+) -> list[str]:
+    """Groups whose size changed too much. Groups small before and now are ignored."""
+    found = []
+    for name in {**before, **now}:
+        old, new = before.get(name, 0), now.get(name, 0)
+        if max(old, new) < min_size:
+            continue
+        if new < old * (1 - max_drop) or new > old * (1 + max_rise):
+            found.append(f"{name}: {old} -> {new}" + (f" ({new / old - 1:+.1%})" if old else ""))
+    return found
 
 
-def _check_drop(
+def _check_change(
     current: pd.DataFrame,
     share_a: float | None,
     state: dict,
@@ -141,20 +147,23 @@ def _check_drop(
         return  # first collection: nothing to compare with
     before = _count_by_source(state["n_current_listings"], state.get("share_source_a"))
     now = _count_by_source(len(current), share_a)
-    drops = _drops(before, now, cfg.max_drop)
+    changes = _changes(before, now, cfg.max_drop, cfg.max_rise)
     for column in ("district", "property_type"):
         if previous is not None and column in previous and column in current:
-            sizes = previous[column].value_counts()
-            sizes = sizes[sizes >= cfg.min_group_size]
-            drops += _drops(
-                sizes.to_dict(), current[column].value_counts().to_dict(), cfg.max_drop_group
+            changes += _changes(
+                previous[column].value_counts().to_dict(),
+                current[column].value_counts().to_dict(),
+                cfg.max_drop_group,
+                cfg.max_rise_group,
+                cfg.min_group_size,
             )
-    if drops:
-        raise SuspiciousDropError(
-            f"Listings fell too much since the {state.get('last_collection')} collection "
-            f"(limits: {cfg.max_drop:.0%} in total and per source, {cfg.max_drop_group:.0%} per "
-            f"district and type): {'; '.join(drops)}. Nothing was written. If the drop is real, "
-            "run again with --accept-drop (or the workflow's accept_drop input)."
+    if changes:
+        raise SuspiciousChangeError(
+            f"Listings changed too much since the {state.get('last_collection')} collection "
+            f"(limits: -{cfg.max_drop:.0%} to +{cfg.max_rise:.0%} in total and per source, "
+            f"-{cfg.max_drop_group:.0%} to +{cfg.max_rise_group:.0%} per district and type): "
+            f"{'; '.join(changes)}. Nothing was written. If the change is real, run again "
+            "with --accept-change (or the workflow's accept_change input)."
         )
 
 
@@ -164,7 +173,7 @@ def run(
     collection_date: date,
     local_source: Path | None = None,
     force: bool = False,
-    accept_drop: bool = False,
+    accept_change: bool = False,
 ) -> str:
     """Runs the pipeline. Returns 'updated' or 'unchanged'."""
     p = _paths(root)
@@ -197,10 +206,10 @@ def run(
         raise RuntimeError("No rows left after cleaning. Check config.yaml.")
 
     share_a = (listings["inferred_source"] == "A").mean() if "inferred_source" in listings else None
-    if not accept_drop:
+    if not accept_change:
         stored = list_snapshots(p["snapshots"])
         previous = pd.read_parquet(stored[-1]) if stored else None
-        _check_drop(listings, share_a, state, cfg, previous)
+        _check_change(listings, share_a, state, cfg, previous)
 
     current = listings.copy()
     current.insert(0, "collection_date", pd.Timestamp(collection_date))
@@ -251,16 +260,16 @@ def main(argv: list[str] | None = None) -> None:
         help="Process even if nothing changed. The same file replaces its own collection.",
     )
     parser.add_argument(
-        "--accept-drop",
+        "--accept-change",
         action="store_true",
-        help="Accept a collection much smaller than the last one (see safety.max_drop).",
+        help="Accept a collection much smaller or larger than the last one (see safety).",
     )
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = load_config(args.config)
     collection_date = args.date or datetime.now(UTC).date()
-    status = run(cfg, args.root, collection_date, args.local_source, args.force, args.accept_drop)
+    status = run(cfg, args.root, collection_date, args.local_source, args.force, args.accept_change)
     log.info("Final status: %s", status)
 
 

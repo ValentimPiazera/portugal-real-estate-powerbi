@@ -4,7 +4,7 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from realestate.pipeline import SuspiciousDropError, run
+from realestate.pipeline import SuspiciousChangeError, run
 
 
 def _write_source(folder, raw):
@@ -13,7 +13,7 @@ def _write_source(folder, raw):
 
 
 def test_pipeline_end_to_end(tmp_path, cfg, raw):
-    cfg = replace(cfg, snapshots_to_keep=2)
+    cfg = replace(cfg, snapshots_to_keep=2, max_rise=1)  # with so few rows, +1 is a lot
     source = tmp_path / "kaggle"
     _write_source(source, raw)
 
@@ -67,23 +67,24 @@ def _files(root):
     [
         (10, 10, "total: 40 -> 20"),  # half of the file
         (50, 0, "source B: 20 -> 0"),  # source B disappears, hidden by the growth of A
+        (30, 30, r"total: 40 -> 60 \(\+50.0%\)"),  # repeated blocks, or a new source
     ],
 )
-def test_suspicious_drop_stops_before_writing(tmp_path, cfg, raw, n_a, n_b, message):
+def test_suspicious_change_stops_before_writing(tmp_path, cfg, raw, n_a, n_b, message):
     source = tmp_path / "kaggle"
     _write_source(source, _many_rows(raw, 20, 20))
     run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
     before = _files(tmp_path)
 
     _write_source(source, _many_rows(raw, n_a, n_b))
-    with pytest.raises(SuspiciousDropError, match=message):
+    with pytest.raises(SuspiciousChangeError, match=message):
         run(cfg, tmp_path, date(2027, 1, 12), local_source=source)
     # --force alone does not skip the check
-    with pytest.raises(SuspiciousDropError):
+    with pytest.raises(SuspiciousChangeError):
         run(cfg, tmp_path, date(2027, 1, 12), local_source=source, force=True)
     assert _files(tmp_path) == before
 
-    accepted = run(cfg, tmp_path, date(2027, 1, 12), local_source=source, accept_drop=True)
+    accepted = run(cfg, tmp_path, date(2027, 1, 12), local_source=source, accept_change=True)
     assert accepted == "updated"
 
 
@@ -95,7 +96,20 @@ def test_missing_district_stops_even_when_the_total_barely_changes(tmp_path, cfg
     _write_source(source, rows)
     run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
     _write_source(source, rows.iloc[8:])  # 4% of the total, but all of Faro
-    with pytest.raises(SuspiciousDropError, match="Faro: 8 -> 0"):
+    with pytest.raises(SuspiciousChangeError, match="Faro: 8 -> 0"):
+        run(cfg, tmp_path, date(2027, 1, 12), local_source=source)
+
+
+def test_district_that_grows_too_much_stops(tmp_path, cfg, raw):
+    cfg = replace(cfg, min_group_size=5)
+    source = tmp_path / "kaggle"
+    rows = _many_rows(raw, 100, 100)
+    rows.loc[:1, ["District", "City", "Town"]] = ["Viseu", "Viseu", "Sé"]
+    _write_source(source, rows)
+    run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
+    rows.loc[2:9, ["District", "City", "Town"]] = ["Viseu", "Viseu", "Sé"]
+    _write_source(source, rows)  # the total is the same, Viseu goes from 2 to 10
+    with pytest.raises(SuspiciousChangeError, match="Viseu: 2 -> 10"):
         run(cfg, tmp_path, date(2027, 1, 12), local_source=source)
 
 
@@ -104,7 +118,7 @@ def test_force_with_the_same_file_replaces_the_collection(tmp_path, cfg, raw):
     _write_source(source, raw)
     run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
     new_rules = replace(cfg, bounds=replace(cfg.bounds, price_min=190_000))
-    run(new_rules, tmp_path, date(2027, 1, 8), local_source=source, force=True, accept_drop=True)
+    run(new_rules, tmp_path, date(2027, 1, 8), local_source=source, force=True, accept_change=True)
 
     gold = tmp_path / "data" / "gold"
     history = pd.read_csv(gold / "weekly_history.csv")
@@ -113,7 +127,7 @@ def test_force_with_the_same_file_replaces_the_collection(tmp_path, cfg, raw):
     assert pd.read_csv(gold / "collections.csv")["collection_date"].tolist() == ["2027-01-05"]
 
 
-def test_small_drop_is_accepted(tmp_path, cfg, raw):
+def test_small_change_is_accepted(tmp_path, cfg, raw):
     source = tmp_path / "kaggle"
     _write_source(source, _many_rows(raw, 20, 20))
     run(cfg, tmp_path, date(2027, 1, 5), local_source=source)

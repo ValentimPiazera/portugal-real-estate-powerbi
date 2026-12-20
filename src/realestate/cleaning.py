@@ -42,6 +42,15 @@ OUTPUT_ORDER = (
     "likely_copy",
     "copy_type",
 )
+# Which row of a group of copies is kept: the first one in this order (newest date first)
+KEEP_ORDER = (
+    "inferred_source",
+    "publish_date",
+    "energy_certificate",
+    "construction_year",
+    "bedrooms",
+    "bathrooms",
+)
 
 
 # ----------------------------------------------------------------------- numbers
@@ -278,10 +287,13 @@ def clean(raw: pd.DataFrame, cfg: Config) -> tuple[pd.DataFrame, dict[str, int]]
     key = [c for c in cfg.duplicate_key if c in df]
     if key:
         # possible_duplicate: every row of a repeated group
-        # likely_copy: all but one of them (the source A row, more complete, is kept)
+        # likely_copy: all but one of them. The source A row, more complete, is kept, and then
+        # the most recent one. The other columns only break ties, so that the choice does not
+        # depend on the order of the rows in the file.
         df["possible_duplicate"] = df.duplicated(subset=key, keep=False)
-        ordered = (
-            df.sort_values("inferred_source", kind="stable") if "inferred_source" in df else df
+        order = [c for c in KEEP_ORDER if c in df]
+        ordered = df.sort_values(
+            order, ascending=[c != "publish_date" for c in order], kind="stable"
         )
         df["likely_copy"] = ordered.duplicated(subset=key, keep="first").reindex(df.index)
         report["flagged_possible_duplicate"] = int(df["possible_duplicate"].sum())

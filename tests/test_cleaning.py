@@ -135,11 +135,23 @@ def test_copy_within_the_same_source_has_its_own_type(cfg, raw):
     repost = raw.iloc[[1]].assign(ConstructionYear="2001")
     df, report = clean(pd.concat([raw, repost], ignore_index=True), cfg)
     porto = df[df["district"] == "Porto"]
-    assert porto["likely_copy"].tolist() == [False, True]
-    assert porto["copy_type"].isna().tolist() == [True, False]
-    assert porto["copy_type"].iloc[1] == "within_source"
+    assert len(porto) == 2
+    kept, copy = porto[~porto["likely_copy"]], porto[porto["likely_copy"]]
+    assert kept["construction_year"].item() == 2001  # the more complete row is kept
+    assert copy["copy_type"].item() == "within_source" and kept["copy_type"].isna().all()
     assert report["flagged_copy_within_source"] == 1
     assert report["flagged_likely_copy"] == 2
+
+
+def test_kept_copy_is_the_newest_whatever_the_file_order(cfg, raw):
+    old = raw.iloc[[0]].assign(PublishDate="2024-03-01 10:00:00", EnergyCertificate="D")
+    undated = raw.iloc[[0]].assign(PublishDate=None, EnergyCertificate="E")
+    rows = pd.concat([old, undated, raw], ignore_index=True)
+    for order in (rows, rows.iloc[::-1]):
+        df, _ = clean(order.reset_index(drop=True), cfg)
+        kept = df[(df["district"] == "Lisboa") & ~df["likely_copy"]]
+        assert kept["publish_date"].tolist() == [pd.Timestamp("2026-12-16")]
+        assert kept["energy_certificate"].tolist() == ["C"]
 
 
 def test_zero_living_area_uses_total_area(result):

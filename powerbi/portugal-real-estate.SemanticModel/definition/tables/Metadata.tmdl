@@ -1,6 +1,49 @@
 table Metadata
 	lineageTag: efb2d3a0-69b3-4414-a977-9078bdf3535e
 
+	/// True when all the tables come from the same version of the data.
+	measure 'Same Data Version' =
+			// GitHub caches each file for up to 5 minutes, so a refresh right after a collection
+			// can load files from two versions. They only match when dates and totals agree.
+			VAR LatestCollection = MAX(Metadata[last_collection])
+			VAR Listings = CALCULATE(COUNTROWS(fListings), ALL(fListings))
+			VAR Dated =
+			    CALCULATE(
+			        COUNT(fListings[publish_date]),
+			        ALL(fListings),
+			        fListings[likely_copy] = FALSE()
+			    )
+			VAR SameDates =
+			    CALCULATE(MAX(fListings[collection_date]), ALL(fListings)) = LatestCollection
+			        && CALCULATE(MAX(fHistory[collection_date]), ALL(fHistory)) = LatestCollection
+			        && CALCULATE(MAX(fQuality[collection_date]), ALL(fQuality)) = LatestCollection
+			VAR SameTotals =
+			    MAX(Metadata[n_current_listings]) = Listings
+			        && CALCULATE(
+			            SUM(fHistory[n_with_copies]),
+			            ALL(fHistory),
+			            fHistory[collection_date] = LatestCollection
+			        ) = Listings
+			        && CALCULATE(
+			            SUM(fQuality[final_rows]),
+			            ALL(fQuality),
+			            fQuality[collection_date] = LatestCollection
+			        ) = Listings
+			        && CALCULATE(SUM(fPublications[n_listings]), ALL(fPublications)) = Dated
+			RETURN
+			    SameDates && SameTotals
+		isHidden
+		lineageTag: 657973ea-ccd5-4ce9-987e-31bbe23231e9
+
+	/// Warns when a refresh loaded files from two versions of the data.
+	measure 'Data Files' = IF([Same Data Version], "✓ Same version", "✕ Refresh again")
+		lineageTag: 2f52a0ac-84f0-4b92-b8ee-79ff29587679
+
+	/// Text color for Data Files.
+	measure 'Data Files Color' = IF([Same Data Version], "#007A14", "#B42324")
+		isHidden
+		lineageTag: 2bf8b40c-5ae4-488d-b359-203f8c9b4982
+
 	column dataset
 		dataType: string
 		lineageTag: f3a228bc-a560-4d1f-bb7f-e1398f80aeda
