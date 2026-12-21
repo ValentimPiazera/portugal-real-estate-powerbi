@@ -1,2 +1,3 @@
 collection_date,raw_rows,removed_exact_duplicates,removed_keep_type,removed_exclude_district,area_m2_from_totalarea,invalidated_bedrooms,invalidated_bathrooms,invalidated_construction_year,removed_incomplete,removed_out_of_bounds,flagged_possible_duplicate,flagged_likely_copy,final_rows,area_m2_nonpositive,flagged_copy_between_sources,flagged_copy_within_source
 2026-12-20,198224,11979,64506,26,259,10,6345,0,367,1317,48312,26640,120029,254,19057,7583
+2026-12-21,198249,11995,64507,26,259,10,6346,0,367,1317,48319,26644,120037,254,19057,7587
