@@ -1,0 +1,272 @@
+municipality,district,region,ine_code,ine_sold_price_m2,ine_period,map_x,map_y
+Angra do Heroísmo,Ilha Terceira,Azores,2004301,1366.0,2026-Q2,-272.1,200.6
+Praia da Vitória,Ilha Terceira,Azores,2004302,1370.0,2026-Q2,-267.2,201.5
+Santa Cruz das Flores,Ilha das Flores,Azores,2004802,,2026-Q2,-426.0,238.1
+Vila do Porto,Ilha de Santa Maria,Azores,2004101,1440.0,2026-Q2,-186.6,113.7
+Lagoa (São Miguel),Ilha de São Miguel,Azores,2004201,1975.0,2026-Q2,-203.2,151.9
+Ponta Delgada,Ilha de São Miguel,Azores,2004203,2083.0,2026-Q2,-211.1,155.9
+Ribeira Grande,Ilha de São Miguel,Azores,2004205,1676.0,2026-Q2,-199.3,155.5
+Vila Franca do Campo,Ilha de São Miguel,Azores,2004206,1613.0,2026-Q2,-198.9,152.2
+Horta,Ilha do Faial,Azores,2004701,1370.0,2026-Q2,-328.1,193.5
+São Roque do Pico,Ilha do Pico,Azores,2004603,1610.0,2026-Q2,-313.7,189.4
+Funchal,Ilha da Madeira,Madeira,3003103,3538.0,2026-Q2,-331.5,-247.5
+Machico,Ilha da Madeira,Madeira,3003104,2070.0,2026-Q2,-321.2,-242.2
+Porto Moniz,Ilha da Madeira,Madeira,3003106,1431.0,2026-Q2,-348.9,-235.6
+Porto Santo,Ilha de Porto Santo,Madeira,3003201,2410.0,2026-Q2,-287.9,-213.8
+Albergaria-a-Velha,Aveiro,Mainland,1910102,1488.0,2026-Q2,-28.9,114.0
+Anadia,Aveiro,Mainland,1910103,1048.0,2026-Q2,-26.4,87.3
+Arouca,Aveiro,Mainland,11A0104,1051.0,2026-Q2,-11.8,140.2
+Aveiro,Aveiro,Mainland,1910105,2391.0,2026-Q2,-40.1,106.6
+Castelo de Paiva,Aveiro,Mainland,11C0106,909.0,2026-Q2,-14.8,150.3
+Espinho,Aveiro,Mainland,11A0107,2797.0,2026-Q2,-41.3,147.5
+Estarreja,Aveiro,Mainland,1910108,1327.0,2026-Q2,-37.6,121.4
+Mealhada,Aveiro,Mainland,1920111,1134.0,2026-Q2,-26.8,75.5
+Murtosa,Aveiro,Mainland,1910112,1427.0,2026-Q2,-45.4,121.5
+Oliveira de Azeméis,Aveiro,Mainland,11A0113,1507.0,2026-Q2,-29.8,131.1
+Oliveira do Bairro,Aveiro,Mainland,1910114,1389.0,2026-Q2,-34.8,94.1
+Ovar,Aveiro,Mainland,1910115,1937.0,2026-Q2,-41.6,135.4
+Santa Maria da Feira,Aveiro,Mainland,11A0109,1766.0,2026-Q2,-32.2,143.8
+Sever do Vouga,Aveiro,Mainland,1910117,825.0,2026-Q2,-20.0,116.5
+São João da Madeira,Aveiro,Mainland,11A0116,1916.0,2026-Q2,-30.1,136.6
+Vagos,Aveiro,Mainland,1910118,1731.0,2026-Q2,-47.5,92.9
+Vale de Cambra,Aveiro,Mainland,11A0119,1200.0,2026-Q2,-16.2,129.4
+Águeda,Aveiro,Mainland,1910101,1410.0,2026-Q2,-24.0,103.0
+Ílhavo,Aveiro,Mainland,1910110,2260.0,2026-Q2,-48.4,104.8
+Aljustrel,Beja,Mainland,1C20201,919.0,2026-Q2,-5.6,-197.4
+Almodôvar,Beja,Mainland,1C20202,1077.0,2026-Q2,5.5,-243.5
+Alvito,Beja,Mainland,1C20203,925.0,2026-Q2,8.0,-158.5
+Barrancos,Beja,Mainland,1C20204,,2026-Q2,94.8,-167.4
+Beja,Beja,Mainland,1C20205,1277.0,2026-Q2,24.2,-188.6
+Castro Verde,Beja,Mainland,1C20206,1171.0,2026-Q2,9.5,-219.1
+Cuba,Beja,Mainland,1C20207,689.0,2026-Q2,20.7,-162.4
+Ferreira do Alentejo,Beja,Mainland,1C20208,785.0,2026-Q2,-5.9,-174.7
+Moura,Beja,Mainland,1C20210,814.0,2026-Q2,67.2,-168.7
+Mértola,Beja,Mainland,1C20209,703.0,2026-Q2,40.8,-225.0
+Odemira,Beja,Mainland,1C10211,1800.0,2026-Q2,-38.9,-227.1
+Ourique,Beja,Mainland,1C20212,993.0,2026-Q2,-10.0,-225.6
+Serpa,Beja,Mainland,1C20213,703.0,2026-Q2,59.2,-189.6
+Vidigueira,Beja,Mainland,1C20214,800.0,2026-Q2,36.3,-167.3
+Amares,Braga,Mainland,1120301,1636.0,2026-Q2,-17.6,220.3
+Barcelos,Braga,Mainland,1120302,1780.0,2026-Q2,-40.2,207.4
+Braga,Braga,Mainland,1120303,2199.0,2026-Q2,-23.5,207.9
+Cabeceiras de Basto,Braga,Mainland,1190304,889.0,2026-Q2,15.0,206.9
+Celorico de Basto,Braga,Mainland,11C0305,979.0,2026-Q2,8.1,192.7
+Esposende,Braga,Mainland,1120306,2229.0,2026-Q2,-52.2,208.7
+Fafe,Braga,Mainland,1190307,1370.0,2026-Q2,-1.2,200.1
+Guimarães,Braga,Mainland,1190308,1859.0,2026-Q2,-16.6,199.5
+Póvoa de Lanhoso,Braga,Mainland,1190309,1416.0,2026-Q2,-9.5,213.1
+Terras de Bouro,Braga,Mainland,1120310,1144.0,2026-Q2,-5.4,229.5
+Vieira do Minho,Braga,Mainland,1190311,1135.0,2026-Q2,2.7,217.1
+Vila Nova de Famalicão,Braga,Mainland,1190312,1859.0,2026-Q2,-30.1,193.3
+Vila Verde,Braga,Mainland,1120313,1538.0,2026-Q2,-27.7,222.3
+Vizela,Braga,Mainland,1190314,1585.0,2026-Q2,-13.3,189.4
+Alfândega da Fé,Bragança,Mainland,11E0401,538.0,2026-Q2,98.2,188.0
+Bragança,Bragança,Mainland,11E0402,1199.0,2026-Q2,115.0,233.6
+Carrazeda de Ansiães,Bragança,Mainland,11D0403,310.0,2026-Q2,67.5,174.5
+Freixo de Espada à Cinta,Bragança,Mainland,11D0404,287.0,2026-Q2,111.7,163.9
+Macedo de Cavaleiros,Bragança,Mainland,11E0405,854.0,2026-Q2,103.2,210.4
+Miranda do Douro,Bragança,Mainland,11E0406,455.0,2026-Q2,152.1,206.0
+Mirandela,Bragança,Mainland,11E0407,1000.0,2026-Q2,82.6,207.6
+Mogadouro,Bragança,Mainland,11E0408,358.0,2026-Q2,126.4,185.6
+Torre de Moncorvo,Bragança,Mainland,11D0409,448.0,2026-Q2,98.5,167.5
+Vila Flor,Bragança,Mainland,11E0410,519.0,2026-Q2,80.9,183.9
+Vimioso,Bragança,Mainland,11E0411,490.0,2026-Q2,133.0,212.4
+Vinhais,Bragança,Mainland,11E0412,325.0,2026-Q2,87.5,240.7
+Belmonte,Castelo Branco,Mainland,1960501,489.0,2026-Q2,68.1,73.8
+Castelo Branco,Castelo Branco,Mainland,1950502,1065.0,2026-Q2,49.6,21.8
+Covilhã,Castelo Branco,Mainland,1960503,1124.0,2026-Q2,50.8,66.5
+Fundão,Castelo Branco,Mainland,1960504,848.0,2026-Q2,52.8,51.0
+Idanha-a-Nova,Castelo Branco,Mainland,1950505,368.0,2026-Q2,87.3,23.7
+Oleiros,Castelo Branco,Mainland,1950506,493.0,2026-Q2,21.0,29.6
+Penamacor,Castelo Branco,Mainland,1950507,402.0,2026-Q2,83.7,58.0
+Proença-a-Nova,Castelo Branco,Mainland,1950508,617.0,2026-Q2,23.3,5.6
+Sertã,Castelo Branco,Mainland,1950509,968.0,2026-Q2,3.1,18.8
+Vila Velha de Ródão,Castelo Branco,Mainland,1950511,462.0,2026-Q2,40.4,-0.1
+Vila de Rei,Castelo Branco,Mainland,1950510,1022.0,2026-Q2,-1.0,1.9
+Arganil,Coimbra,Mainland,1920601,708.0,2026-Q2,13.0,61.3
+Cantanhede,Coimbra,Mainland,1920602,1100.0,2026-Q2,-44.6,77.5
+Coimbra,Coimbra,Mainland,1920603,2295.0,2026-Q2,-28.0,61.9
+Condeixa-a-Nova,Coimbra,Mainland,1920604,1669.0,2026-Q2,-31.1,48.5
+Figueira da Foz,Coimbra,Mainland,1920605,1897.0,2026-Q2,-56.5,55.9
+Góis,Coimbra,Mainland,1920606,681.0,2026-Q2,1.6,46.4
+Lousã,Coimbra,Mainland,1920607,1476.0,2026-Q2,-8.4,51.1
+Mira,Coimbra,Mainland,1920608,1563.0,2026-Q2,-52.2,86.5
+Miranda do Corvo,Coimbra,Mainland,1920609,760.0,2026-Q2,-17.9,49.1
+Montemor-o-Velho,Coimbra,Mainland,1920610,1283.0,2026-Q2,-42.6,60.5
+Oliveira do Hospital,Coimbra,Mainland,1920611,775.0,2026-Q2,23.4,79.0
+Pampilhosa da Serra,Coimbra,Mainland,1920612,467.0,2026-Q2,17.9,44.8
+Penacova,Coimbra,Mainland,1920613,600.0,2026-Q2,-10.9,69.6
+Penela,Coimbra,Mainland,1920614,781.0,2026-Q2,-18.4,37.4
+Soure,Coimbra,Mainland,1920615,881.0,2026-Q2,-43.5,43.9
+Tábua,Coimbra,Mainland,1920616,788.0,2026-Q2,9.6,73.7
+Vila Nova de Poiares,Coimbra,Mainland,1920617,1059.0,2026-Q2,-10.6,60.8
+Albufeira,Faro,Mainland,1500801,3490.0,2026-Q2,-7.2,-280.1
+Alcoutim,Faro,Mainland,1500802,1016.0,2026-Q2,41.2,-251.4
+Aljezur,Faro,Mainland,1500803,3234.0,2026-Q2,-59.8,-263.1
+Castro Marim,Faro,Mainland,1500804,2710.0,2026-Q2,54.4,-264.8
+Faro,Faro,Mainland,1500805,3150.0,2026-Q2,17.9,-290.2
+Lagoa (Algarve),Faro,Mainland,1500806,3371.0,2026-Q2,-28.7,-281.4
+Lagos,Faro,Mainland,1500807,3949.0,2026-Q2,-54.0,-279.0
+Loulé,Faro,Mainland,1500808,4137.0,2026-Q2,4.1,-272.4
+Monchique,Faro,Mainland,1500809,1628.0,2026-Q2,-40.8,-261.6
+Olhão,Faro,Mainland,1500810,2771.0,2026-Q2,28.7,-289.0
+Portimão,Faro,Mainland,1500811,3259.0,2026-Q2,-40.1,-274.6
+Silves,Faro,Mainland,1500813,2860.0,2026-Q2,-19.1,-266.9
+São Brás de Alportel,Faro,Mainland,1500812,2452.0,2026-Q2,21.5,-274.4
+Tavira,Faro,Mainland,1500814,3282.0,2026-Q2,39.3,-271.6
+Vila Real de Santo António,Faro,Mainland,1500816,3116.0,2026-Q2,61.6,-275.1
+Vila do Bispo,Faro,Mainland,1500815,3189.0,2026-Q2,-65.4,-287.1
+Aguiar da Beira,Guarda,Mainland,1940901,484.0,2026-Q2,50.6,123.8
+Almeida,Guarda,Mainland,1960902,414.0,2026-Q2,102.9,107.5
+Celorico da Beira,Guarda,Mainland,1960903,507.0,2026-Q2,62.5,105.1
+Figueira de Castelo Rodrigo,Guarda,Mainland,1960904,315.0,2026-Q2,97.9,136.6
+Fornos de Algodres,Guarda,Mainland,1960905,502.0,2026-Q2,54.5,110.0
+Gouveia,Guarda,Mainland,1960906,578.0,2026-Q2,45.6,92.3
+Guarda,Guarda,Mainland,1960907,917.0,2026-Q2,77.0,97.2
+Manteigas,Guarda,Mainland,1960908,438.0,2026-Q2,50.4,79.9
+Mêda,Guarda,Mainland,1960909,365.0,2026-Q2,74.4,140.6
+Pinhel,Guarda,Mainland,1960910,425.0,2026-Q2,86.9,123.9
+Sabugal,Guarda,Mainland,1960911,417.0,2026-Q2,92.0,82.3
+Seia,Guarda,Mainland,1960912,741.0,2026-Q2,37.5,79.4
+Trancoso,Guarda,Mainland,1960913,550.0,2026-Q2,66.8,125.7
+Vila Nova de Foz Côa,Guarda,Mainland,11D0914,448.0,2026-Q2,78.7,154.0
+Alcobaça,Leiria,Mainland,1D11001,1876.0,2026-Q2,-71.4,-11.3
+Alvaiázere,Leiria,Mainland,1931002,680.0,2026-Q2,-23.0,16.4
+Ansião,Leiria,Mainland,1931003,750.0,2026-Q2,-28.0,30.3
+Batalha,Leiria,Mainland,1931004,1442.0,2026-Q2,-51.4,-4.8
+Bombarral,Leiria,Mainland,1D11005,1700.0,2026-Q2,-87.8,-43.1
+Caldas da Rainha,Leiria,Mainland,1D11006,2188.0,2026-Q2,-81.5,-29.3
+Castanheira de Pêra,Leiria,Mainland,1931007,714.0,2026-Q2,-6.1,38.8
+Figueiró dos Vinhos,Leiria,Mainland,1931008,656.0,2026-Q2,-14.1,29.1
+Leiria,Leiria,Mainland,1931009,1990.0,2026-Q2,-54.7,15.0
+Marinha Grande,Leiria,Mainland,1931010,1531.0,2026-Q2,-71.0,13.8
+Nazaré,Leiria,Mainland,1D11011,2656.0,2026-Q2,-77.8,-9.4
+Pedrógão Grande,Leiria,Mainland,1931013,576.0,2026-Q2,-4.9,30.5
+Peniche,Leiria,Mainland,1D11014,2332.0,2026-Q2,-101.7,-36.1
+Pombal,Leiria,Mainland,1931015,1360.0,2026-Q2,-44.0,27.2
+Porto de Mós,Leiria,Mainland,1931016,1313.0,2026-Q2,-56.3,-11.9
+Óbidos,Leiria,Mainland,1D11012,2249.0,2026-Q2,-90.8,-32.7
+Alenquer,Lisboa,Mainland,1D11101,2035.0,2026-Q2,-79.2,-63.3
+Amadora,Lisboa,Mainland,1A01115,3315.0,2026-Q2,-94.8,-100.3
+Arruda dos Vinhos,Lisboa,Mainland,1D11102,2256.0,2026-Q2,-82.7,-76.5
+Azambuja,Lisboa,Mainland,1D31103,2045.0,2026-Q2,-66.6,-59.4
+Cadaval,Lisboa,Mainland,1D11104,1534.0,2026-Q2,-80.2,-47.1
+Cascais,Lisboa,Mainland,1A01105,4889.0,2026-Q2,-109.9,-104.3
+Lisboa,Lisboa,Mainland,1A01106,5192.0,2026-Q2,-88.4,-102.7
+Loures,Lisboa,Mainland,1A01107,3421.0,2026-Q2,-90.5,-89.5
+Lourinhã,Lisboa,Mainland,1D11108,2083.0,2026-Q2,-98.3,-46.2
+Mafra,Lisboa,Mainland,1A01109,3006.0,2026-Q2,-103.1,-77.6
+Odivelas,Lisboa,Mainland,1A01116,3595.0,2026-Q2,-91.6,-96.4
+Oeiras,Lisboa,Mainland,1A01110,4438.0,2026-Q2,-99.0,-105.4
+Sintra,Lisboa,Mainland,1A01111,3068.0,2026-Q2,-105.9,-91.7
+Sobral de Monte Agraço,Lisboa,Mainland,1D11112,1893.0,2026-Q2,-89.3,-74.6
+Torres Vedras,Lisboa,Mainland,1D11113,2411.0,2026-Q2,-99.0,-61.4
+Vila Franca de Xira,Lisboa,Mainland,1A01114,2983.0,2026-Q2,-74.2,-83.6
+Alter do Chão,Portalegre,Mainland,1C31201,488.0,2026-Q2,34.5,-49.3
+Arronches,Portalegre,Mainland,1C31202,848.0,2026-Q2,76.1,-61.9
+Avis,Portalegre,Mainland,1C31203,840.0,2026-Q2,19.4,-65.3
+Campo Maior,Portalegre,Mainland,1C31204,680.0,2026-Q2,94.3,-72.3
+Castelo de Vide,Portalegre,Mainland,1C31205,664.0,2026-Q2,55.6,-21.2
+Crato,Portalegre,Mainland,1C31206,531.0,2026-Q2,43.3,-39.8
+Elvas,Portalegre,Mainland,1C31207,970.0,2026-Q2,80.1,-84.4
+Fronteira,Portalegre,Mainland,1C31208,690.0,2026-Q2,43.7,-65.3
+Gavião,Portalegre,Mainland,1C31209,451.0,2026-Q2,18.9,-24.3
+Marvão,Portalegre,Mainland,1C31210,649.0,2026-Q2,66.7,-29.0
+Monforte,Portalegre,Mainland,1C31211,554.0,2026-Q2,61.7,-70.9
+Nisa,Portalegre,Mainland,1C31212,463.0,2026-Q2,37.7,-16.3
+Ponte de Sor,Portalegre,Mainland,1C31213,990.0,2026-Q2,3.2,-54.0
+Portalegre,Portalegre,Mainland,1C31214,1107.0,2026-Q2,65.1,-43.7
+Sousel,Portalegre,Mainland,1C31215,644.0,2026-Q2,34.2,-78.7
+Amarante,Porto,Mainland,11C1301,1211.0,2026-Q2,6.1,179.2
+Baião,Porto,Mainland,11C1302,881.0,2026-Q2,13.1,166.7
+Felgueiras,Porto,Mainland,11C1303,1222.0,2026-Q2,-6.0,187.1
+Gondomar,Porto,Mainland,11A1304,2348.0,2026-Q2,-30.0,159.3
+Lousada,Porto,Mainland,11C1305,1453.0,2026-Q2,-10.5,180.2
+Maia,Porto,Mainland,11A1306,2557.0,2026-Q2,-41.7,174.4
+Marco de Canaveses,Porto,Mainland,11C1307,1370.0,2026-Q2,0.4,165.8
+Matosinhos,Porto,Mainland,11A1308,3183.0,2026-Q2,-45.1,172.7
+Paredes,Porto,Mainland,11A1310,1705.0,2026-Q2,-23.1,166.1
+Paços de Ferreira,Porto,Mainland,11C1309,1525.0,2026-Q2,-20.5,180.1
+Penafiel,Porto,Mainland,11C1311,1520.0,2026-Q2,-14.2,163.9
+Porto,Porto,Mainland,11A1312,3631.0,2026-Q2,-41.4,166.0
+Póvoa de Varzim,Porto,Mainland,11A1313,2472.0,2026-Q2,-51.5,194.5
+Santo Tirso,Porto,Mainland,11A1314,1729.0,2026-Q2,-26.8,182.5
+Trofa,Porto,Mainland,11A1318,1959.0,2026-Q2,-36.4,181.6
+Valongo,Porto,Mainland,11A1315,2320.0,2026-Q2,-31.1,170.7
+Vila Nova de Gaia,Porto,Mainland,11A1317,2652.0,2026-Q2,-38.3,156.7
+Vila do Conde,Porto,Mainland,11A1316,2333.0,2026-Q2,-46.3,185.9
+Abrantes,Santarém,Mainland,1D21401,1053.0,2026-Q2,0.4,-25.4
+Alcanena,Santarém,Mainland,1D21402,862.0,2026-Q2,-47.2,-20.7
+Almeirim,Santarém,Mainland,1D31403,1589.0,2026-Q2,-38.1,-55.4
+Alpiarça,Santarém,Mainland,1D31404,1374.0,2026-Q2,-37.0,-47.6
+Benavente,Santarém,Mainland,1D31405,2171.0,2026-Q2,-57.0,-87.0
+Cartaxo,Santarém,Mainland,1D31406,1621.0,2026-Q2,-57.1,-59.0
+Chamusca,Santarém,Mainland,1D31407,911.0,2026-Q2,-22.3,-44.5
+Constância,Santarém,Mainland,1D21408,862.0,2026-Q2,-13.8,-27.3
+Coruche,Santarém,Mainland,1D31409,1377.0,2026-Q2,-30.2,-81.2
+Entroncamento,Santarém,Mainland,1D21410,1749.0,2026-Q2,-29.9,-22.4
+Ferreira do Zêzere,Santarém,Mainland,1D21411,887.0,2026-Q2,-17.1,6.2
+Golegã,Santarém,Mainland,1D31412,1307.0,2026-Q2,-32.4,-31.0
+Mação,Santarém,Mainland,1D21413,355.0,2026-Q2,13.6,-6.6
+Ourém,Santarém,Mainland,1D21421,1411.0,2026-Q2,-37.3,2.2
+Rio Maior,Santarém,Mainland,1D31414,1357.0,2026-Q2,-67.1,-35.0
+Salvaterra de Magos,Santarém,Mainland,1D31415,1853.0,2026-Q2,-48.5,-68.8
+Santarém,Santarém,Mainland,1D31416,1593.0,2026-Q2,-48.2,-37.8
+Sardoal,Santarém,Mainland,1D21417,706.0,2026-Q2,-0.5,-11.8
+Tomar,Santarém,Mainland,1D21418,1361.0,2026-Q2,-19.8,-8.4
+Torres Novas,Santarém,Mainland,1D21419,1201.0,2026-Q2,-36.9,-17.0
+Vila Nova da Barquinha,Santarém,Mainland,1D21420,1564.0,2026-Q2,-25.5,-20.4
+Alcochete,Setúbal,Mainland,1B01502,2963.0,2026-Q2,-73.1,-101.8
+Alcácer do Sal,Setúbal,Mainland,1C11501,1956.0,2026-Q2,-34.8,-144.5
+Almada,Setúbal,Mainland,1B01503,3387.0,2026-Q2,-92.6,-115.9
+Barreiro,Setúbal,Mainland,1B01504,2882.0,2026-Q2,-79.6,-114.4
+Grândola,Setúbal,Mainland,1C11505,2543.0,2026-Q2,-48.8,-155.7
+Moita,Setúbal,Mainland,1B01506,2538.0,2026-Q2,-75.4,-112.8
+Montijo,Setúbal,Mainland,1B01507,2740.0,2026-Q2,-43.1,-102.4
+Palmela,Setúbal,Mainland,1B01508,2522.0,2026-Q2,-57.4,-115.4
+Santiago do Cacém,Setúbal,Mainland,1C11509,2184.0,2026-Q2,-32.5,-191.9
+Seixal,Setúbal,Mainland,1B01510,2957.0,2026-Q2,-85.2,-118.3
+Sesimbra,Setúbal,Mainland,1B01511,3065.0,2026-Q2,-86.0,-129.6
+Setúbal,Setúbal,Mainland,1B01512,2760.0,2026-Q2,-66.6,-127.4
+Sines,Setúbal,Mainland,1C11513,2591.0,2026-Q2,-54.2,-193.1
+Arcos de Valdevez,Viana do Castelo,Mainland,1111601,930.0,2026-Q2,-18.2,248.4
+Caminha,Viana do Castelo,Mainland,1111602,1742.0,2026-Q2,-53.3,242.4
+Melgaço,Viana do Castelo,Mainland,1111603,698.0,2026-Q2,-5.3,263.3
+Monção,Viana do Castelo,Mainland,1111604,1200.0,2026-Q2,-23.5,262.1
+Paredes de Coura,Viana do Castelo,Mainland,1111605,797.0,2026-Q2,-35.8,249.4
+Ponte da Barca,Viana do Castelo,Mainland,1111606,1180.0,2026-Q2,-15.8,237.4
+Ponte de Lima,Viana do Castelo,Mainland,1111607,1612.0,2026-Q2,-36.6,230.9
+Valença,Viana do Castelo,Mainland,1111608,1295.0,2026-Q2,-39.2,258.2
+Viana do Castelo,Viana do Castelo,Mainland,1111609,1938.0,2026-Q2,-52.5,227.8
+Vila Nova de Cerveira,Viana do Castelo,Mainland,1111610,1196.0,2026-Q2,-48.0,250.0
+Alijó,Vila Real,Mainland,11D1701,492.0,2026-Q2,55.5,180.4
+Boticas,Vila Real,Mainland,11B1702,396.0,2026-Q2,32.0,224.3
+Chaves,Vila Real,Mainland,11B1703,1205.0,2026-Q2,57.0,229.3
+Mesão Frio,Vila Real,Mainland,11D1704,729.0,2026-Q2,22.7,165.7
+Mondim de Basto,Vila Real,Mainland,1191705,895.0,2026-Q2,20.5,192.0
+Montalegre,Vila Real,Mainland,11B1706,682.0,2026-Q2,23.0,232.0
+Murça,Vila Real,Mainland,11D1707,559.0,2026-Q2,55.8,195.4
+Peso da Régua,Vila Real,Mainland,11D1708,1078.0,2026-Q2,24.9,169.2
+Ribeira de Pena,Vila Real,Mainland,11B1709,313.0,2026-Q2,29.1,206.6
+Sabrosa,Vila Real,Mainland,11D1710,757.0,2026-Q2,45.0,179.6
+Santa Marta de Penaguião,Vila Real,Mainland,11D1711,533.0,2026-Q2,28.1,172.7
+Valpaços,Vila Real,Mainland,11B1712,699.0,2026-Q2,65.2,216.2
+Vila Pouca de Aguiar,Vila Real,Mainland,11B1713,744.0,2026-Q2,44.4,205.2
+Vila Real,Vila Real,Mainland,11D1714,1761.0,2026-Q2,30.9,181.4
+Cinfães,Viseu,Mainland,11C1804,772.0,2026-Q2,2.1,151.5
+Tondela,Viseu,Mainland,1941821,840.0,2026-Q2,-0.9,97.3
+Viseu,Viseu,Mainland,1941823,1627.0,2026-Q2,19.7,113.4
+Alandroal,Évora,Mainland,1C40701,846.0,2026-Q2,65.2,-118.0
+Arraiolos,Évora,Mainland,1C40702,1236.0,2026-Q2,14.2,-98.8
+Borba,Évora,Mainland,1C40703,915.0,2026-Q2,60.5,-94.0
+Estremoz,Évora,Mainland,1C40704,841.0,2026-Q2,47.6,-91.1
+Montemor-o-Novo,Évora,Mainland,1C40706,1493.0,2026-Q2,-7.2,-112.7
+Mora,Évora,Mainland,1C40707,1066.0,2026-Q2,4.6,-83.5
+Mourão,Évora,Mainland,1C40708,853.0,2026-Q2,79.7,-151.8
+Portel,Évora,Mainland,1C40709,720.0,2026-Q2,34.4,-150.3
+Redondo,Évora,Mainland,1C40710,1060.0,2026-Q2,47.0,-116.7
+Reguengos de Monsaraz,Évora,Mainland,1C40711,1096.0,2026-Q2,55.5,-143.1
+Vendas Novas,Évora,Mainland,1C40712,1673.0,2026-Q2,-27.4,-113.2
+Viana do Alentejo,Évora,Mainland,1C40713,1045.0,2026-Q2,-4.4,-141.8
+Vila Viçosa,Évora,Mainland,1C40714,844.0,2026-Q2,66.5,-100.6
+Évora,Évora,Mainland,1C40705,2327.0,2026-Q2,19.4,-123.6
