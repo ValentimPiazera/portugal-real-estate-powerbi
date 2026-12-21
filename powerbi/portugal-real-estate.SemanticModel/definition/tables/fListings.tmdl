@@ -163,24 +163,6 @@ table fListings
 
 		annotation SummarizationSetBy = User
 
-	column built_area_m2
-		dataType: double
-		formatString: #,0
-		lineageTag: 45985c1e-8b5c-469d-a48d-0174b582b449
-		summarizeBy: none
-		sourceColumn: built_area_m2
-
-		annotation SummarizationSetBy = User
-
-	column price_m2_built
-		dataType: double
-		formatString: #,0 €
-		lineageTag: 1e34cdd1-d410-4747-b547-a17eaf120d69
-		summarizeBy: none
-		sourceColumn: price_m2_built
-
-		annotation SummarizationSetBy = User
-
 	column property_type
 		dataType: string
 		lineageTag: 8cba7699-283a-452e-aaeb-50459c50a02f
@@ -370,6 +352,24 @@ table fListings
 		lineageTag: ffa5fde8-07d5-4e25-80f9-683cd9b789d1
 		summarizeBy: none
 		sourceColumn: copy_type
+
+		annotation SummarizationSetBy = User
+
+	column built_area_m2
+		dataType: double
+		formatString: #,0
+		lineageTag: 45985c1e-8b5c-469d-a48d-0174b582b449
+		summarizeBy: none
+		sourceColumn: built_area_m2
+
+		annotation SummarizationSetBy = User
+
+	column price_m2_built
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 1e34cdd1-d410-4747-b547-a17eaf120d69
+		summarizeBy: none
+		sourceColumn: price_m2_built
 
 		annotation SummarizationSetBy = User
 

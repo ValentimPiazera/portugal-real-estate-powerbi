@@ -118,15 +118,6 @@ table fQuality
 
 		annotation SummarizationSetBy = User
 
-	column invalidated_built_area_m2
-		dataType: int64
-		formatString: #,0
-		lineageTag: 7010b962-71b3-40f0-86b9-d9dd6e275261
-		summarizeBy: none
-		sourceColumn: invalidated_built_area_m2
-
-		annotation SummarizationSetBy = User
-
 	column removed_incomplete
 		dataType: int64
 		formatString: #,0
@@ -196,6 +187,15 @@ table fQuality
 		lineageTag: 64e4ac8a-becd-4f16-b4da-1f171e4a7a50
 		summarizeBy: none
 		sourceColumn: flagged_copy_within_source
+
+		annotation SummarizationSetBy = User
+
+	column invalidated_built_area_m2
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7010b962-71b3-40f0-86b9-d9dd6e275261
+		summarizeBy: none
+		sourceColumn: invalidated_built_area_m2
 
 		annotation SummarizationSetBy = User
 

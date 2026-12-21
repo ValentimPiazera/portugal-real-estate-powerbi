@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "sales_map",
   "position": {
     "x": 24,
     "y": 174,
     "z": 11000,
-    "width": 560,
     "height": 488,
+    "width": 560,
     "tabOrder": 11000
   },
   "visual": {
@@ -28,56 +28,8 @@
               },
               "queryRef": "dMunicipality.municipality",
               "nativeQueryRef": "Municipality",
-              "displayName": "Municipality",
-              "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "dMunicipality"
-                        }
-                      },
-                      "Property": "map_x"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(dMunicipality.map_x)",
-              "nativeQueryRef": "East–west (km)",
-              "displayName": "East–west (km)"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "dMunicipality"
-                        }
-                      },
-                      "Property": "map_y"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(dMunicipality.map_y)",
-              "nativeQueryRef": "North–south (km)",
-              "displayName": "North–south (km)"
+              "active": true,
+              "displayName": "Municipality"
             }
           ]
         },
@@ -176,6 +128,55 @@
               "queryRef": "dMunicipality.Listings With Built Area",
               "nativeQueryRef": "Listings with built area",
               "displayName": "Listings with built area"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dMunicipality"
+                        }
+                      },
+                      "Property": "map_x"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(dMunicipality.map_x)",
+              "nativeQueryRef": "East–west (km)",
+              "active": true,
+              "displayName": "East–west (km)"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dMunicipality"
+                        }
+                      },
+                      "Property": "map_y"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(dMunicipality.map_y)",
+              "nativeQueryRef": "North–south (km)",
+              "displayName": "North–south (km)"
             }
           ]
         }

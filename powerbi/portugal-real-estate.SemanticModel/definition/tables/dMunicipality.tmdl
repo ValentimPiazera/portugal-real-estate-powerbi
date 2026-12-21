@@ -3,8 +3,7 @@ table dMunicipality
 	lineageTag: 26d02ef5-73c4-447a-a9ba-d065dc64200a
 
 	/// INE's median sale price per m2 in the last 12 months. Only for one municipality at a time.
-	measure 'INE Sold Price m2' =
-			IF(HASONEVALUE(dMunicipality[municipality]), MAX(dMunicipality[ine_sold_price_m2]))
+	measure 'INE Sold Price m2' = IF(HASONEVALUE(dMunicipality[municipality]), MAX(dMunicipality[ine_sold_price_m2]))
 		formatString: #,0 €
 		lineageTag: 8da5cc22-52f7-4a7b-bd1b-38e0f4117969
 
@@ -80,25 +79,21 @@ table dMunicipality
 		lineageTag: 86d7c516-f0cc-4805-95a8-16d8f604bf4a
 
 	/// Quarter of INE's sale prices, for titles and notes.
-	measure 'INE Period' =
-			MAX(dMunicipality[ine_period])
+	measure 'INE Period' = MAX(dMunicipality[ine_period])
 		lineageTag: 14902fdd-b4b4-465f-a29f-fb30d9f366db
 
 	/// Municipalities with 100+ listings with a built area and an INE sale price.
-	measure 'Municipalities Compared' =
-			COUNTROWS(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])))
+	measure 'Municipalities Compared' = COUNTROWS(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])))
 		formatString: #,0
 		lineageTag: 6e151065-f47d-4d79-aa80-bba1216d64c9
 
 	/// Median of the living area gap across the compared municipalities.
-	measure 'Median Gap Living Area' =
-			MEDIANX(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Living Area])
+	measure 'Median Gap Living Area' = MEDIANX(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Living Area])
 		formatString: +0%;-0%;0%
 		lineageTag: 0d383ec9-9403-489f-9fa4-7ca3c5b255b8
 
 	/// Median of the built area gap across the compared municipalities.
-	measure 'Median Gap Built Area' =
-			MEDIANX(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Built Area])
+	measure 'Median Gap Built Area' = MEDIANX(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Built Area])
 		formatString: +0%;-0%;0%
 		lineageTag: 2963d95d-dfa3-48d8-ae20-807d57afcaf9
 
@@ -111,19 +106,16 @@ table dMunicipality
 		lineageTag: 52d9e820-1b80-4a94-8dcd-7ca8c7b2a317
 
 	/// Share of the compared municipalities where the asking median is above the sale price whatever the area.
-	measure 'Share Above On Both Areas' =
-			DIVIDE(COUNTROWS(FILTER(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Verdict] = "Above on both areas")), [Municipalities Compared])
+	measure 'Share Above On Both Areas' = DIVIDE(COUNTROWS(FILTER(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Verdict] = "Above on both areas")), [Municipalities Compared])
 		formatString: 0%
 		lineageTag: 47725d8b-17f3-47c0-934d-e62436ee6f53
 
 	/// Gap range in the municipality of Lisboa.
-	measure 'Gap Range in Lisboa' =
-			CALCULATE([Gap Range], dMunicipality[municipality] = "Lisboa")
+	measure 'Gap Range in Lisboa' = CALCULATE([Gap Range], dMunicipality[municipality] = "Lisboa")
 		lineageTag: 2e3459e7-d6dd-4713-b254-bc936b3e0d92
 
 	/// Helper for the chart of the lowest gaps: higher is lower, and blanks stay last.
-	measure 'Gap Low Rank' =
-			DIVIDE(1, 1 + [Gap Living Area])
+	measure 'Gap Low Rank' = DIVIDE(1, 1 + [Gap Living Area])
 		isHidden
 		lineageTag: 952221b3-0456-4ef3-a5fa-81a75e014bbb
 

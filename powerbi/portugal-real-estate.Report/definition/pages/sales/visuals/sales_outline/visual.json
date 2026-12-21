@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "sales_outline",
   "position": {
     "x": 24,
     "y": 174,
     "z": 10000,
-    "width": 560,
     "height": 488,
+    "width": 560,
     "tabOrder": 10000
   },
   "visual": {
@@ -28,8 +28,27 @@
               },
               "queryRef": "dMapOutline.point_id",
               "nativeQueryRef": "Point",
-              "displayName": "Point",
-              "active": true
+              "active": true,
+              "displayName": "Point"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dMapOutline"
+                    }
+                  },
+                  "Property": "layer"
+                }
+              },
+              "queryRef": "dMapOutline.layer",
+              "nativeQueryRef": "Layer",
+              "displayName": "Layer"
             }
           ]
         },
@@ -52,7 +71,8 @@
                 }
               },
               "queryRef": "Avg(dMapOutline.map_x)",
-              "nativeQueryRef": "x"
+              "nativeQueryRef": "x",
+              "active": true
             }
           ]
         },
@@ -76,25 +96,6 @@
               },
               "queryRef": "Avg(dMapOutline.map_y)",
               "nativeQueryRef": "y"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dMapOutline"
-                    }
-                  },
-                  "Property": "layer"
-                }
-              },
-              "queryRef": "dMapOutline.layer",
-              "nativeQueryRef": "Layer",
-              "displayName": "Layer"
             }
           ]
         }
