@@ -43,32 +43,32 @@
                       "Entity": "dMunicipality"
                     }
                   },
-                  "Property": "Asking vs Sold Gap"
+                  "Property": "Gap Built Area"
                 }
               },
-              "queryRef": "dMunicipality.Asking vs Sold Gap",
-              "nativeQueryRef": "Asking vs sold",
-              "displayName": "Asking vs sold"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
+              "queryRef": "dMunicipality.Gap Built Area",
+              "nativeQueryRef": "Built area",
+              "displayName": "Built area"
+            },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fListings"
+                      "Entity": "dMunicipality"
                     }
                   },
-                  "Property": "Reliable Median Price m2"
+                  "Property": "Gap Living Area"
                 }
               },
-              "queryRef": "fListings.Reliable Median Price m2",
-              "nativeQueryRef": "Median price per m²",
-              "displayName": "Median price per m²"
-            },
+              "queryRef": "dMunicipality.Gap Living Area",
+              "nativeQueryRef": "Living area",
+              "displayName": "Living area"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -83,6 +83,21 @@
               "queryRef": "dMunicipality.INE Sold Price m2",
               "nativeQueryRef": "Sale price per m² (INE)",
               "displayName": "Sale price per m² (INE)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dMunicipality"
+                    }
+                  },
+                  "Property": "Listings With Built Area"
+                }
+              },
+              "queryRef": "dMunicipality.Listings With Built Area",
+              "nativeQueryRef": "Listings with built area",
+              "displayName": "Listings with built area"
             }
           ]
         }
@@ -97,7 +112,7 @@
                     "Entity": "dMunicipality"
                   }
                 },
-                "Property": "Asking vs Sold Gap"
+                "Property": "Gap Living Area"
               }
             },
             "direction": "Ascending"
@@ -154,13 +169,6 @@
                   "Value": "35L"
                 }
               }
-            },
-            "preferredCategoryWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
-                }
-              }
             }
           }
         }
@@ -186,13 +194,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "start": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
                 }
               }
             }
@@ -243,7 +244,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -290,12 +291,33 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1B64BE'"
+                      "Value": "'#0F2F57'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "dMunicipality.Gap Built Area"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9DB4D3'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dMunicipality.Gap Living Area"
           }
         }
       ]
@@ -307,7 +329,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Smallest gaps. Negative: the asking median is below INE''s sale price'"
+                  "Value": "'Below the sale price on both areas. Lowest gaps on the living area, the upper end of the range'"
                 }
               }
             }
@@ -415,7 +437,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Smallest gaps'"
+                  "Value": "'Below the sale price on both areas'"
                 }
               }
             },
@@ -460,7 +482,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Negative: the asking median is below INE''s sale price'"
+                  "Value": "'Lowest gaps on the living area, the upper end of the range'"
                 }
               }
             },
@@ -582,7 +604,7 @@
                         }
                       }
                     ],
-                    "Top": 7
+                    "Top": 6
                   }
                 }
               },

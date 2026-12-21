@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Not a negotiation margin: listings include some old ones, and the areas may be measured differently from INE. Only municipalities with 100+ listings are compared. Azores and Madeira are moved and not to scale.",
+                    "value": "INE divides by the gross area (walls included), listings by the smaller living area: so each gap is a range, too high on the living area and probably too low on the built area.",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#56647A"
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sale prices: INE, Statistics Portugal, last 12 months (CC BY 4.0). Map points: CAOP 2025, Direção-Geral do Território (CC BY 4.0). Data: Real Estate Listings in Portugal, by Thomas Gaehtgens (Kaggle, MIT license).",
+                    "value": "Listings with a built area only, 100+ per municipality. INE (CC BY 4.0). Map: CAOP 2025, DGT (CC BY 4.0). Data: Real Estate Listings in Portugal, by Thomas Gaehtgens (Kaggle, MIT license).",
                     "textStyle": {
                       "fontSize": "9pt",
                       "color": "#56647A"

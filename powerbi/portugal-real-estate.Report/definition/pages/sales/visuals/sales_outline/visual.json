@@ -470,7 +470,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where asking prices are furthest from sale prices'"
+                  "Value": "'Is the asking price above the sale price?'"
                 }
               }
             },
@@ -515,7 +515,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Orange: asking above sale price · Blue: below · Gray: under 100 listings or no INE value · Size: listings'"
+                  "Value": "'Orange: above on both areas · Blue: below on both · Gray: depends on the area · Pale: too few listings'"
                 }
               }
             },

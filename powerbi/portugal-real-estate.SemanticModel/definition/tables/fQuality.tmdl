@@ -118,6 +118,15 @@ table fQuality
 
 		annotation SummarizationSetBy = User
 
+	column invalidated_built_area_m2
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7010b962-71b3-40f0-86b9-d9dd6e275261
+		summarizeBy: none
+		sourceColumn: invalidated_built_area_m2
+
+		annotation SummarizationSetBy = User
+
 	column removed_incomplete
 		dataType: int64
 		formatString: #,0
@@ -196,9 +205,14 @@ table fQuality
 				let
 				    Source = fnReadGold("quality_log.csv", {{"collection_date", type date}}),
 				    Counts = List.RemoveItems(Table.ColumnNames(Source), {"collection_date"}),
-				    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US")
+				    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US"),
+				    // Steps added after the first collections count 0 until the pipeline writes them
+				    Added = List.Accumulate(
+				        {"invalidated_built_area_m2"}, Typed,
+				        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each 0, Int64.Type)
+				    )
 				in
-				    Typed
+				    Added
 
 	annotation PBI_ResultType = Table
 

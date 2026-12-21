@@ -17,7 +17,7 @@ Asking prices from the collection of 2026-12-20, with 93,389 unique residential 
 - **Apartments cost more per m² than houses, but mostly because of where they are.** The national medians are 3,576 € and 1,875 €, a ratio of 1.9. Within the same municipality, the typical ratio is 1.3.
 - **Better energy classes are listed at higher prices.** Classes A+ to B- have a median of 4,016 €/m², twice that of classes E to G, and the gap is similar among buildings from 2010 or later. This is not proof of cause: location and quality also differ.
 - **The two sources in the file have different price levels.** Within each of the six districts with the most listings, the median of one source is 19% to 31% higher. The reason is unknown, so trends have to be read by source.
-- **Sellers ask more than homes sell for, almost everywhere.** In 90% of the 157 municipalities with at least 100 listings, the median asking price per m² is above INE's median sale price, by 16% in the typical case and 28% in Lisboa. Read it as a gap, not as a negotiation margin: the listings include some old ones, and the areas may be measured differently.
+- **Whether sellers ask more than homes sell for depends on how the area is measured.** INE divides sale prices by the gross area, walls included, while listings mostly give the living area, which is smaller. In the 92 municipalities with at least 100 listings that also give the built area, the median gap goes from −12% on the built area to +18% on the living area. Only 16% stay above the sale price on both, Lisboa (+4% to +32%) and Porto among them; in 73% the answer depends on the area. Either way it is a gap, not a negotiation margin: the listings include some old ones.
 - **Many prices are not recent.** The file keeps old listings: of those with a publication date, 41% were published more than 12 months before the collection. The median of the last 12 months is 3,524 €/m², against 2,883 € for the whole file. Only one of the sources has dates, so the two figures do not cover the same listings.
 
 These are asking prices, not sale prices, and some regions are barely covered. The [dataset limitations](docs/dataset_limitations.md) explain what can and cannot be concluded.
@@ -26,8 +26,8 @@ These are asking prices, not sale prices, and some regions are barely covered. T
 
 | Asking vs sold | Regions |
 |---|---|
-| ![Asking vs sold page: dot map of the gap between asking and sale prices by municipality, with the largest and smallest gaps](docs/images/sales.png) | ![Regions page: districts with sample size, most and least expensive municipalities](docs/images/regions.png) |
-| A dot map of the gap between asking prices and INE's sale prices, municipality by municipality | Every district and island, with a warning when there are too few listings |
+| ![Asking vs sold page: dot map of where asking prices are above or below the sale price on both area definitions, with the gaps as ranges](docs/images/sales.png) | ![Regions page: districts with sample size, most and least expensive municipalities](docs/images/regions.png) |
+| Asking prices against INE's sale prices, municipality by municipality, as a range from the built area to the living area | Every district and island, with a warning when there are too few listings |
 
 | Energy certificate |
 |---|
@@ -115,4 +115,4 @@ The code is released under the [MIT license](LICENSE). That license does not cov
 
 The data comes from [Real Estate Listings in Portugal](https://www.kaggle.com/datasets/luvathoms/portugal-real-estate-2024), by Thomas Gaehtgens, published on Kaggle under the MIT license. The files in `data/` are derived from it. Another Kaggle user has asked whether that license covers the listings themselves, and the question was still open on 2026-12-20 ([details](docs/dataset_limitations.md#9-open-questions)). This is a non-commercial portfolio project.
 
-The sale prices by municipality come from [INE, Statistics Portugal](https://www.ine.pt) (indicator 0012234, median sale price per m² in the last 12 months), under the CC BY 4.0 license. They are joined to the asking prices without changing them. The map points and the outline of the coast and the districts come from the [Carta Administrativa Oficial de Portugal (CAOP 2025)](https://www.dgterritorio.gov.pt), by Direção-Geral do Território, under the CC BY 4.0 license, simplified for the map, with the Azores and Madeira moved next to the mainland and not to scale.
+The sale prices by municipality come from [INE, Statistics Portugal](https://www.ine.pt) (indicator 0012234, median sale price per m² in the last 12 months), under the CC BY 4.0 license. They are joined to the asking prices without changing them. INE divides by the gross private area, so the comparison is made twice, on the living area and on the built area of the same listings. The map points and the outline of the coast and the districts come from the [Carta Administrativa Oficial de Portugal (CAOP 2025)](https://www.dgterritorio.gov.pt), by Direção-Geral do Território, under the CC BY 4.0 license, simplified for the map, with the Azores and Madeira moved next to the mainland and not to scale.

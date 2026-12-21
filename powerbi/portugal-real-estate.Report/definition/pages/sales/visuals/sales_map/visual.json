@@ -110,27 +110,42 @@
                       "Entity": "dMunicipality"
                     }
                   },
-                  "Property": "Asking vs Sold Gap"
+                  "Property": "Gap Verdict"
                 }
               },
-              "queryRef": "dMunicipality.Asking vs Sold Gap",
-              "nativeQueryRef": "Asking vs sold",
-              "displayName": "Asking vs sold"
+              "queryRef": "dMunicipality.Gap Verdict",
+              "nativeQueryRef": "Verdict",
+              "displayName": "Verdict"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "fListings"
+                      "Entity": "dMunicipality"
                     }
                   },
-                  "Property": "Reliable Median Price m2"
+                  "Property": "Gap Built Area"
                 }
               },
-              "queryRef": "fListings.Reliable Median Price m2",
-              "nativeQueryRef": "Median price per m²",
-              "displayName": "Median price per m²"
+              "queryRef": "dMunicipality.Gap Built Area",
+              "nativeQueryRef": "Built area",
+              "displayName": "Built area"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dMunicipality"
+                    }
+                  },
+                  "Property": "Gap Living Area"
+                }
+              },
+              "queryRef": "dMunicipality.Gap Living Area",
+              "nativeQueryRef": "Living area",
+              "displayName": "Living area"
             },
             {
               "field": {
@@ -146,6 +161,21 @@
               "queryRef": "dMunicipality.INE Sold Price m2",
               "nativeQueryRef": "Sale price per m² (INE)",
               "displayName": "Sale price per m² (INE)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dMunicipality"
+                    }
+                  },
+                  "Property": "Listings With Built Area"
+                }
+              },
+              "queryRef": "dMunicipality.Listings With Built Area",
+              "nativeQueryRef": "Listings with built area",
+              "displayName": "Listings with built area"
             }
           ]
         }
@@ -287,69 +317,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "dMunicipality"
-                            }
-                          },
-                          "Property": "Asking vs Sold Gap"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dMunicipality"
                         }
                       },
-                      "FillRule": {
-                        "linearGradient3": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#1B64BE'"
-                              }
-                            },
-                            "value": {
-                              "Literal": {
-                                "Value": "-0.2D"
-                              }
-                            }
-                          },
-                          "mid": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#D9DEE5'"
-                              }
-                            },
-                            "value": {
-                              "Literal": {
-                                "Value": "0D"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#C2410C'"
-                              }
-                            },
-                            "value": {
-                              "Literal": {
-                                "Value": "0.4D"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'specificColor'"
-                              }
-                            },
-                            "color": {
-                              "Literal": {
-                                "Value": "'#9AA6B6'"
-                              }
-                            }
-                          }
-                        }
-                      }
+                      "Property": "Gap Color"
                     }
                   }
                 }
@@ -375,7 +349,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dot map of Portugal with one point per municipality, colored by the gap between asking and sale prices'"
+                  "Value": "'Dot map of Portugal with one point per municipality, colored by whether the asking price is above the sale price on both areas'"
                 }
               }
             }
@@ -447,7 +421,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Where asking prices are furthest from sale prices'"
+                  "Value": "'Is the asking price above the sale price?'"
                 }
               }
             },
@@ -492,7 +466,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Orange: asking above sale price · Blue: below · Gray: under 100 listings or no INE value · Size: listings'"
+                  "Value": "'Orange: above on both areas · Blue: below on both · Gray: depends on the area · Pale: too few listings'"
                 }
               }
             },

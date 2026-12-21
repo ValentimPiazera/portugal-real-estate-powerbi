@@ -23,12 +23,12 @@
                       "Entity": "dMunicipality"
                     }
                   },
-                  "Property": "Share Asking Above Sale"
+                  "Property": "Share Above On Both Areas"
                 }
               },
-              "queryRef": "dMunicipality.Share Asking Above Sale",
-              "nativeQueryRef": "Asking above sale price",
-              "displayName": "Asking above sale price"
+              "queryRef": "dMunicipality.Share Above On Both Areas",
+              "nativeQueryRef": "Above sale on both areas",
+              "displayName": "Above sale on both areas"
             }
           ]
         }
@@ -112,7 +112,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Asking above sale price'"
+                  "Value": "'Above sale on both areas'"
                 }
               }
             }

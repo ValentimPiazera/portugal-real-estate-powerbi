@@ -23,10 +23,10 @@
                       "Entity": "dMunicipality"
                     }
                   },
-                  "Property": "Gap in Lisboa"
+                  "Property": "Gap Range in Lisboa"
                 }
               },
-              "queryRef": "dMunicipality.Gap in Lisboa",
+              "queryRef": "dMunicipality.Gap Range in Lisboa",
               "nativeQueryRef": "Gap in Lisboa",
               "displayName": "Gap in Lisboa"
             }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "20D"
                 }
               }
             },

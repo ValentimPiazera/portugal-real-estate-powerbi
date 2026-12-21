@@ -12,6 +12,7 @@ STANDARD_COLUMNS = (
     "listing_id",
     "price",
     "area_m2",
+    "built_area_m2",
     "property_type",
     "district",
     "municipality",
@@ -28,6 +29,7 @@ REQUIRED_COLUMNS = ("price", "area_m2", "district")
 NUMERIC_COLUMNS = (
     "price",
     "area_m2",
+    "built_area_m2",
     "bedrooms",
     "bathrooms",
     "construction_year",
@@ -69,6 +71,7 @@ class Config:
     exclude: tuple[RowRule, ...] = ()
     replace: dict[str, dict[str, str | None]] = field(default_factory=dict)
     valid_ranges: dict[str, tuple[float, float]] = field(default_factory=dict)
+    built_area_ratio: tuple[float, float] | None = None
     bounds: Bounds = field(default_factory=Bounds)
     duplicate_key: tuple[str, ...] = ()
     snapshots_to_keep: int = 4
@@ -163,6 +166,10 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         if limits[name] <= 0:
             raise ConfigError(f"'safety.{name}' must be above 0 (0.20 = 20%): {limits[name]}")
 
+    ratio = data.get("built_area_ratio")
+    if ratio is not None and not (len(ratio) == 2 and 0 < float(ratio[0]) < float(ratio[1])):
+        raise ConfigError(f"'built_area_ratio' must be [low, high] with 0 < low < high: {ratio}")
+
     ine = data.get("ine") or {}
 
     return Config(
@@ -176,6 +183,7 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         exclude=_rules(data.get("exclude_rows")),
         replace=replace,
         valid_ranges=ranges,
+        built_area_ratio=(float(ratio[0]), float(ratio[1])) if ratio else None,
         bounds=Bounds(**(data.get("bounds") or {})),
         duplicate_key=tuple(data.get("likely_duplicate_key") or ()),
         snapshots_to_keep=int((data.get("storage") or {}).get("snapshots_to_keep", 4)),

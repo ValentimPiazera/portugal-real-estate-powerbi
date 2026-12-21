@@ -44,6 +44,8 @@ in
 // 3) Query  ->  name: fListings   (listings from the latest collection)
 // To count properties, filter likely_copy = FALSE (likely copies of another listing).
 // copy_type: between_sources (two portals) or within_source (a repost or another unit).
+// built_area_m2 / price_m2_built: gross area (walls included), empty when missing or
+// implausible. Closer to INE's definition than area_m2, the living area.
 // ---------------------------------------------------------------------
 let
     Source = fnReadGold("listings_current.csv", {
@@ -67,10 +69,17 @@ let
         {"inferred_source", type text},
         {"possible_duplicate", type logical},
         {"likely_copy", type logical},
-        {"copy_type", type text}
-    })
+        {"copy_type", type text},
+        {"built_area_m2", type number},
+        {"price_m2_built", type number}
+    }),
+    // Columns added after the first collections stay empty until the pipeline writes them
+    Added = List.Accumulate(
+        {"built_area_m2", "price_m2_built"}, Source,
+        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each null, type number)
+    )
 in
-    Source
+    Added
 
 
 // ---------------------------------------------------------------------
@@ -182,9 +191,14 @@ in
 let
     Source = fnReadGold("quality_log.csv", {{"collection_date", type date}}),
     Counts = List.RemoveItems(Table.ColumnNames(Source), {"collection_date"}),
-    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US")
+    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US"),
+    // Steps added after the first collections count 0 until the pipeline writes them
+    Added = List.Accumulate(
+        {"invalidated_built_area_m2"}, Typed,
+        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each 0, Int64.Type)
+    )
 in
-    Typed
+    Added
 
 
 // ---------------------------------------------------------------------

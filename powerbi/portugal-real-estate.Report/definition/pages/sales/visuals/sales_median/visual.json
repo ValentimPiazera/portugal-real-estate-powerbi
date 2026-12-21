@@ -23,10 +23,10 @@
                       "Entity": "dMunicipality"
                     }
                   },
-                  "Property": "Median Gap"
+                  "Property": "Median Gap Range"
                 }
               },
-              "queryRef": "dMunicipality.Median Gap",
+              "queryRef": "dMunicipality.Median Gap Range",
               "nativeQueryRef": "Median gap",
               "displayName": "Median gap"
             }
@@ -41,7 +41,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "20D"
                 }
               }
             },
