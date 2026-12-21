@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import logging
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -73,9 +74,14 @@ def _log_quality(path: Path, collection_date: date, report: dict[str, int]) -> N
 
 
 def _rules_version(cfg: Config) -> str:
-    """Fingerprint of the cleaning rules: config.yaml plus the cleaning code."""
+    """Fingerprint of the cleaning rules: config.yaml plus the cleaning code.
+
+    The INE settings and the map file do not change the cleaning, so they are left out:
+    a new INE alias, or the folder the config was read from, keeps the same version.
+    """
+    rules = replace(cfg, ine_indicator=None, ine_aliases={}, map_points=None)
     code = Path(cleaning.__file__).read_text(encoding="utf-8")
-    return hashlib.sha256((repr(cfg) + code).encode()).hexdigest()[:12]
+    return hashlib.sha256((repr(rules) + code).encode()).hexdigest()[:12]
 
 
 def _log_collection(path: Path, collection_date: date, fingerprint: str, rules: str) -> None:

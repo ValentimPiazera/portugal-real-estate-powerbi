@@ -124,6 +124,21 @@ def _write_source(folder, raw):
     raw.to_csv(folder / "portugal_listinigs.csv", index=False)
 
 
+def test_names_that_differ_only_in_case_become_one_row(caplog):
+    # Power BI ignores case, so two spellings would be a duplicate key in dMunicipality
+    names = pd.DataFrame(
+        [
+            ("Vila Nova de Gaia", "Porto", "Mainland"),
+            ("Vila Nova De Gaia", "Porto", "Mainland"),
+            ("Porto", "Porto", "Mainland"),
+        ],
+        columns=["municipality", "district", "region"],
+    )
+    table = ine.municipality_table(names, None, None, {})
+    assert table["municipality"].tolist() == ["Porto", "Vila Nova de Gaia"]
+    assert "Vila Nova De Gaia" in caplog.text
+
+
 def test_pipeline_writes_municipalities_and_survives_ine_failures(tmp_path, cfg, raw, monkeypatch):
     source = tmp_path / "kaggle"
     _write_source(source, raw)

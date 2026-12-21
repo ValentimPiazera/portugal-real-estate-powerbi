@@ -10,12 +10,15 @@ The data comes from INE's public JSON service and is licensed CC BY 4.0.
 from __future__ import annotations
 
 import json
+import logging
 import re
 import time
 import unicodedata
 import urllib.request
 
 import pandas as pd
+
+log = logging.getLogger(__name__)
 
 BASE = "https://www.ine.pt/ine/json_indicador"
 # INE codes start with 1 on the mainland, 2 in the Azores and 3 in Madeira
@@ -120,9 +123,17 @@ def municipality_table(
         names[["municipality", "district", "region"]]
         .dropna(subset=["municipality"])
         .drop_duplicates("municipality")
-        .sort_values(["region", "district", "municipality"])
-        .reset_index(drop=True)
     )
+    # Power BI compares text ignoring case, so 'Vila Nova De Gaia' and 'Vila Nova de Gaia'
+    # would be a duplicate key in dMunicipality and stop the refresh. The first spelling
+    # stays; the listings with the other one still link to it.
+    repeated = out["municipality"].str.casefold().duplicated()
+    if repeated.any():
+        log.warning(
+            "Municipalities that differ only in case, first spelling kept: %s",
+            out.loc[repeated, "municipality"].tolist(),
+        )
+    out = out[~repeated].sort_values(["region", "district", "municipality"]).reset_index(drop=True)
     if prices is None or prices.empty:
         for column in COLUMNS[3:]:
             out[column] = pd.NA

@@ -4,7 +4,8 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from realestate.pipeline import SuspiciousChangeError, run
+from realestate.config import Bounds
+from realestate.pipeline import SuspiciousChangeError, _rules_version, run
 
 
 def _write_source(folder, raw):
@@ -133,3 +134,15 @@ def test_small_change_is_accepted(tmp_path, cfg, raw):
     run(cfg, tmp_path, date(2027, 1, 5), local_source=source)
     _write_source(source, _many_rows(raw, 19, 19))  # 5% fewer, below the 10% limit
     assert run(cfg, tmp_path, date(2027, 1, 12), local_source=source) == "updated"
+
+
+def test_rules_version_follows_only_the_cleaning_rules(cfg, tmp_path):
+    version = _rules_version(cfg)
+    ine_only = replace(
+        cfg,
+        ine_indicator="0000000",
+        ine_aliases={"Praia da Vitória": "Vila da Praia da Vitória", "New": "Alias"},
+        map_points=tmp_path / "elsewhere.csv",
+    )
+    assert _rules_version(ine_only) == version
+    assert _rules_version(replace(cfg, bounds=Bounds(price_min=20_000))) != version
