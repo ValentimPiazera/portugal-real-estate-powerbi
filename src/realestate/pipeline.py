@@ -109,14 +109,18 @@ def _update_municipalities(gold: Path, cfg: Config, skip_ine: bool) -> None:
         return
     names = pd.concat(tables, ignore_index=True)
     path = gold / "municipalities.csv"
-    prices = period = None
+    prices = period = table = None
     if cfg.ine_indicator and not skip_ine:
+        # Any error here, even one nobody foresaw, only keeps the last INE values
         try:
             prices, period = ine.fetch_sale_prices(cfg.ine_indicator)
+            table = ine.municipality_table(names, prices, period, cfg.ine_aliases)
             log.info("INE sale prices for %s: %d municipalities", period, len(prices))
-        except ine.IneError as error:
+        except Exception as error:
             log.warning("Keeping the last INE values: %s", error)
-    table = ine.municipality_table(names, prices, period, cfg.ine_aliases)
+            prices = period = table = None
+    if table is None:
+        table = ine.municipality_table(names, None, None, cfg.ine_aliases)
     old = _read_csv(path)
     if prices is None and old is not None:
         kept = old.set_index("municipality")[ine.COLUMNS[3:]]

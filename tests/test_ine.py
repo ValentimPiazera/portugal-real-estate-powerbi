@@ -83,6 +83,16 @@ def test_unexpected_answer_is_an_ine_error(monkeypatch):
         ine.fetch_sale_prices("0012234")
 
 
+@pytest.mark.parametrize("rows", [[["1A01106", "Lisboa"]], [{"geocod": 1106, "geodsg": None}]])
+def test_unexpected_rows_are_an_ine_error(monkeypatch, rows):
+    data = [{"Dados": {PERIOD: rows}}]
+    monkeypatch.setattr(
+        ine, "_get_json", lambda url, *a, **k: META if "pindicaMeta" in url else data
+    )
+    with pytest.raises(ine.IneError):
+        ine.fetch_sale_prices("0012234")
+
+
 def test_names_match_by_region_and_alias(answers):
     prices, period = ine.fetch_sale_prices("0012234")
     names = pd.DataFrame(
@@ -149,6 +159,22 @@ def test_pipeline_writes_municipalities_and_survives_ine_failures(tmp_path, cfg,
     third = pd.read_csv(path).set_index("municipality")
     assert third.loc["Lisboa", "ine_sold_price_m2"] == 5192
     assert third.loc["Lisboa", "ine_period"] == "2026-Q2"
+
+    # An error nobody foresaw, after INE answered, still keeps the last prices
+    monkeypatch.setattr(
+        ine, "_get_json", lambda url, *a, **k: META if "pindicaMeta" in url else DATA
+    )
+    original = ine.municipality_table
+
+    def broken_with_prices(names, prices, *args):
+        if prices is not None:
+            raise ZeroDivisionError("a bug nobody foresaw")
+        return original(names, prices, *args)
+
+    monkeypatch.setattr(ine, "municipality_table", broken_with_prices)
+    assert run(cfg, tmp_path, date(2027, 1, 15), local_source=source, force=True) == "updated"
+    fourth = pd.read_csv(path).set_index("municipality")
+    assert fourth.loc["Lisboa", "ine_sold_price_m2"] == 5192
 
 
 def test_skip_ine_never_calls_it(tmp_path, cfg, raw, answers):

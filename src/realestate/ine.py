@@ -77,17 +77,20 @@ def fetch_sale_prices(indicator: str) -> tuple[pd.DataFrame, str]:
         raise IneError(f"Unexpected data for INE indicator {indicator}") from error
 
     # Municipalities have 7-character codes; shorter ones are regions and the country
-    table = pd.DataFrame(
-        [
-            {
-                "ine_code": row["geocod"],
-                "ine_name": row["geodsg"],
-                "ine_sold_price_m2": pd.to_numeric(row.get("valor"), errors="coerce"),
-            }
-            for row in rows
-            if len(row.get("geocod", "")) == 7 and row.get("dim_3_t") == "Total"
-        ]
-    )
+    try:
+        table = pd.DataFrame(
+            [
+                {
+                    "ine_code": str(row["geocod"]),
+                    "ine_name": str(row["geodsg"]),
+                    "ine_sold_price_m2": pd.to_numeric(row.get("valor"), errors="coerce"),
+                }
+                for row in rows
+                if len(str(row.get("geocod", ""))) == 7 and row.get("dim_3_t") == "Total"
+            ]
+        )
+    except (AttributeError, KeyError, TypeError, ValueError) as error:
+        raise IneError(f"Unexpected rows for INE indicator {indicator}") from error
     if table.empty:
         raise IneError(f"INE indicator {indicator} has no municipalities for {latest}")
     return table, quarter_label(latest)
