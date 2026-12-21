@@ -6,6 +6,10 @@ on:
     # weekends; Thursday is a safety net. If nothing changed, the hash check
     # prevents a repeated snapshot.
     - cron: "23 6 * * 1,4"
+    # Backup at 10:23 UTC: GitHub may delay or drop scheduled runs (it dropped the
+    # one of 2026-12-21). If the first run already collected, this one finds the
+    # same file and only refreshes metadata.csv and state.json.
+    - cron: "23 10 * * 1,4"
   workflow_dispatch:
     inputs:
       force:
