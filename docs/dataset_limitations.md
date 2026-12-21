@@ -16,7 +16,7 @@ A reference guide to avoid wrong conclusions from this dataset. Every number com
 
 ## The 9 rules never to break
 
-1. **These are asking prices, not sale prices.** Never call them "market value" or compare them directly with Statistics Portugal (INE), which uses transaction values.
+1. **These are asking prices, not sale prices.** Never call them "market value" or compare them directly with Statistics Portugal (INE), which uses transaction values and the gross private area (walls included), larger than the living area used here.
 2. **Count properties without the copies.** For any count, filter `likely_copy = FALSE`: about 22% of residential listings look like copies of another one.
 3. **Do not mix sources A and B without checking the effect.** Within the same region, source A has a price/m² 20% to 30% higher than source B.
 4. **Listing volume is not market size.** Regional coverage is very uneven: Viseu and Madeira are almost missing.
@@ -96,6 +96,8 @@ Of the 21,672 groups of repeated listings, 18,242 involve both sources: probably
 - **`TotalArea` may include the plot.** It equals the living area in only 42.5% of cases, is more than double in 10%, and more than 10 times larger in 2.7%. Example: a flat with 21,953 m² of total area and 42 m² of living area.
 - **There are impossible areas:** 8 negative values in `TotalArea`, 4 in `BuiltArea`, and 264 residential listings with zero living area.
 - The pipeline uses `LivingArea`, falls back to `TotalArea` when the first is missing or zero (259 cases), and drops areas outside 10 to 2,000 m².
+- **`BuiltArea` is the gross area, filled for about half the listings.** Where both are given, it is 26% larger than the living area in the typical case (24% for apartments, 33% for houses). It is smaller than the living area in 2.4% of cases (impossible, since it includes the walls) and over 3 times larger in 2.1% (probably the plot). The pipeline keeps it as `built_area_m2` only between 1 and 3 times the living area, with its own `price_m2_built`.
+- **The area decides the comparison with INE.** INE divides sale prices by the gross private area (measured to the outside of the walls, with enclosed balconies, cellars and attics). Dividing the same price by the smaller living area gives a higher price/m², so asking prices look higher than sale prices even when they are not. On the same listings, the median gap across municipalities is +18% on the living area and −12% on the built area. The portals' built area may include shared parts, so the true gap probably lies between the two: always show both.
 
 ### Bedrooms and bathrooms
 - **Bedrooms:** the origin depends on the source (section 2). Zero bedrooms is valid (T0, a studio), and values above 20 become empty.
@@ -149,6 +151,7 @@ In the first collection, the 198,224 raw rows became 120,029 residential listing
 | Two sources | `inferred_source` column | `config.yaml` → `inferred_source` |
 | Ambiguous `TotalRooms` | Bedrooms by source | `config.yaml` → `columns.bedrooms` |
 | 0 bathrooms and absurd values | Become empty | `config.yaml` → `valid_ranges` |
+| Built area below the living area or over 3 times it | Becomes empty | `config.yaml` → `built_area_ratio` |
 | Likely copies, between sources or within one | Flagged, not removed | `possible_duplicate`, `likely_copy`, `copy_type` |
 | Islands as districts | `region` column | `cleaning.py` |
 | Construction year spikes | Own group in the dashboard, values kept in the data | `construction_period` in Power BI |
@@ -163,6 +166,7 @@ In the first collection, the 198,224 raw rows became 120,029 residential listing
 - [ ] If it shows a trend, was the split by source checked?
 - [ ] Does the text say "asking price" or "listed price", not "sale price"?
 - [ ] If it uses construction year, is it in bands with the note about 1937 and 1950/51?
+- [ ] If it compares with INE, does it show the gap on both the living and the built area?
 - [ ] If it uses the energy certificate, is "NC" shown separately and are the classes in the right order?
 
 ## 9. Open questions

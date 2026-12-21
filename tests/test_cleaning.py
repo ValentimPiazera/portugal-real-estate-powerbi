@@ -1,10 +1,13 @@
 import math
+from pathlib import Path
 
 import pandas as pd
 import pytest
 
 from realestate.cleaning import clean, normalize_name, region_of, text_to_number
-from realestate.config import ConfigError
+from realestate.config import ConfigError, load_config
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize(
@@ -83,6 +86,7 @@ def test_quality_report(result):
     assert report["area_m2_nonpositive"] == 1
     assert report["invalidated_bedrooms"] == 1
     assert report["invalidated_bathrooms"] == 1
+    assert report["invalidated_built_area_m2"] == 2  # a zero is "not reported", not counted
     assert report["final_rows"] == len(df) == 6
 
 
@@ -166,6 +170,28 @@ def test_dates_and_price_m2(result):
     lisbon_a = df[(df["district"] == "Lisboa") & (df["inferred_source"] == "A")].iloc[0]
     assert lisbon_a["publish_date"] == pd.Timestamp("2026-12-16")
     assert lisbon_a["price_m2"] == 2500
+
+
+def test_built_area_only_when_plausible(result):
+    df, _ = result
+    built = dict(
+        zip(df["district"] + "/" + df["inferred_source"], df["built_area_m2"], strict=True)
+    )
+    assert built["Lisboa/A"] == 120  # 1.2 times the living area: kept
+    assert pd.isna(built["Ilha da Madeira/A"])  # smaller than the living area
+    assert pd.isna(built["Ilha de São Miguel/A"])  # almost 4 times it: probably the plot
+    assert pd.isna(built["Évora/A"])  # zero = not reported
+    lisbon_a = df[(df["district"] == "Lisboa") & (df["inferred_source"] == "A")].iloc[0]
+    assert lisbon_a["price_m2_built"] == round(250000 / 120, 2)
+    assert df["price_m2_built"].isna().sum() == df["built_area_m2"].isna().sum()
+
+
+def test_built_area_ratio_is_checked(tmp_path):
+    text = (ROOT / "config.yaml").read_text(encoding="utf-8")
+    bad = text.replace("built_area_ratio: [1.0, 3.0]", "built_area_ratio: [3.0, 1.0]")
+    (tmp_path / "config.yaml").write_text(bad, encoding="utf-8")
+    with pytest.raises(ConfigError, match="built_area_ratio"):
+        load_config(tmp_path / "config.yaml")
 
 
 def test_reports_missing_column(cfg, raw):

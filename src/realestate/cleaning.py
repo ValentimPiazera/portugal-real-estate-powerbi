@@ -25,6 +25,8 @@ OUTPUT_ORDER = (
     "price",
     "area_m2",
     "price_m2",
+    "built_area_m2",
+    "price_m2_built",
     "property_type",
     "region",
     "district",
@@ -238,6 +240,22 @@ def _convert_types(df: pd.DataFrame, cfg: Config, report: dict[str, int]) -> pd.
     return df
 
 
+def _check_built_area(df: pd.DataFrame, cfg: Config, report: dict[str, int]) -> pd.DataFrame:
+    """Keeps the built area only when it is plausible next to area_m2, and adds its price/m2.
+
+    Zero means "not reported" and becomes empty without being counted, as with area_m2.
+    """
+    built = df["built_area_m2"].where(df["built_area_m2"] > 0)
+    if cfg.built_area_ratio:
+        low, high = cfg.built_area_ratio
+        outside = built.notna() & ~(built / df["area_m2"]).between(low, high)
+        report["invalidated_built_area_m2"] = int(outside.sum())
+        built = built.mask(outside)
+    df["built_area_m2"] = built
+    df["price_m2_built"] = (df["price"] / built).round(2)
+    return df
+
+
 def clean(raw: pd.DataFrame, cfg: Config) -> tuple[pd.DataFrame, dict[str, int]]:
     """Applies deduplication, row filters, column mapping, types and bounds.
 
@@ -277,6 +295,9 @@ def clean(raw: pd.DataFrame, cfg: Config) -> tuple[pd.DataFrame, dict[str, int]]
         repeated = df["listing_id"].notna() & df.duplicated("listing_id", keep="last")
         report["removed_repeated_id"] = int(repeated.sum())
         df = df[~repeated].copy()
+
+    if "built_area_m2" in df:
+        df = _check_built_area(df, cfg, report)
 
     df["region"] = _map_unique(df["district"], region_of)
     df["price_m2"] = df["price_m2"].round(2)

@@ -163,6 +163,24 @@ table fListings
 
 		annotation SummarizationSetBy = User
 
+	column built_area_m2
+		dataType: double
+		formatString: #,0
+		lineageTag: 45985c1e-8b5c-469d-a48d-0174b582b449
+		summarizeBy: none
+		sourceColumn: built_area_m2
+
+		annotation SummarizationSetBy = User
+
+	column price_m2_built
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 1e34cdd1-d410-4747-b547-a17eaf120d69
+		summarizeBy: none
+		sourceColumn: price_m2_built
+
+		annotation SummarizationSetBy = User
+
 	column property_type
 		dataType: string
 		lineageTag: 8cba7699-283a-452e-aaeb-50459c50a02f
@@ -380,10 +398,17 @@ table fListings
 				        {"inferred_source", type text},
 				        {"possible_duplicate", type logical},
 				        {"likely_copy", type logical},
-				        {"copy_type", type text}
-				    })
+				        {"copy_type", type text},
+				        {"built_area_m2", type number},
+				        {"price_m2_built", type number}
+				    }),
+				    // Columns added after the first collections stay empty until the pipeline writes them
+				    Added = List.Accumulate(
+				        {"built_area_m2", "price_m2_built"}, Source,
+				        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each null, type number)
+				    )
 				in
-				    Source
+				    Added
 
 	annotation PBI_ResultType = Table
 

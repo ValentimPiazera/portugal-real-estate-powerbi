@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from realestate import ine
 from realestate.config import Config, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +26,16 @@ COLUMNS = [
     "PublishDate",
 ]
 NA = np.nan
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch):
+    """Tests never call INE: a test that needs its answers passes them in."""
+
+    def blocked(url, *args, **kwargs):
+        raise ine.IneError(f"network disabled in tests: {url}")
+
+    monkeypatch.setattr(ine, "_get_json", blocked)
 
 
 @pytest.fixture
@@ -71,4 +82,9 @@ def raw() -> pd.DataFrame:
         ["180000", "Évora", "Évora", "Sé", "House", "0", "120",
          "3", "4", "2", "1975", "F", "F", "2026-12-11 12:00:00"],
     ]  # fmt: skip
-    return pd.DataFrame(rows, columns=COLUMNS, dtype="object").astype("string").astype(object)
+    df = pd.DataFrame(rows, columns=COLUMNS, dtype="object")
+    # BuiltArea, row by row. 8: below the living area and 9: almost 4 times it -> emptied;
+    # 10: zero -> empty, not counted
+    built = ["120", NA, "120", "1000", NA, NA, NA, "120", "80", "500", "0"]
+    df.insert(COLUMNS.index("TotalArea") + 1, "BuiltArea", built)
+    return df.astype("string").astype(object)

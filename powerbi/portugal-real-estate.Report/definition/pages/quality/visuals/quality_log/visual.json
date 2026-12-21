@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
   "name": "quality_log",
   "position": {
     "x": 24,
     "y": 486,
     "z": 13000,
-    "height": 176,
     "width": 1232,
+    "height": 176,
     "tabOrder": 13000
   },
   "visual": {
@@ -285,7 +285,7 @@
             "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }

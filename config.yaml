@@ -18,6 +18,7 @@ columns:
   listing_id: null                      # the dataset has no identifier
   price: "Price"
   area_m2: ["LivingArea", "TotalArea"]  # living area; TotalArea sometimes includes the plot
+  built_area_m2: "BuiltArea"            # gross area, closer to the one INE uses (see below)
   property_type: "Type"
   district: "District"
   municipality: "City"
@@ -55,6 +56,12 @@ valid_ranges:
   bathrooms: [1, 20]          # 0 bathrooms = not reported (6k+ houses would have 0)
   construction_year: [1800, 2030]
 
+# Built area, kept only between these multiples of area_m2: below 1 is impossible (it
+# includes the walls), above 3 it probably includes the plot. Outside, it becomes empty
+# and the row is kept. INE divides sale prices by the gross private area, so the asking
+# price per m2 of built area is the one closer to its definition.
+built_area_ratio: [1.0, 3.0]
+
 # Rows outside these bounds are dropped and counted in the quality log.
 # price_min is high on purpose: below 10k euros there are rentals mixed in.
 bounds:
@@ -82,6 +89,17 @@ safety:
   max_drop_group: 0.30
   max_rise_group: 0.50
   min_group_size: 200
+
+# Official sale prices from INE (Statistics Portugal), joined by municipality in
+# data/gold/municipalities.csv. If INE cannot be reached, the last values are kept.
+ine:
+  sale_price_indicator: "0012234"  # median sale price per m2, last 12 months, quarterly
+  # Names written differently in the dataset and in INE (dataset name: INE name)
+  aliases:
+    "Praia da Vitória": "Vila da Praia da Vitória"
+  # One point per municipality for the dot map, built by scripts/build_map_files.py
+  # from the official boundaries (CAOP 2025, DGT, CC BY 4.0)
+  map_points: "reference/municipality_points.csv"
 
 storage:
   snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

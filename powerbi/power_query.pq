@@ -44,6 +44,8 @@ in
 // 3) Query  ->  name: fListings   (listings from the latest collection)
 // To count properties, filter likely_copy = FALSE (likely copies of another listing).
 // copy_type: between_sources (two portals) or within_source (a repost or another unit).
+// built_area_m2 / price_m2_built: gross area (walls included), empty when missing or
+// implausible. Closer to INE's definition than area_m2, the living area.
 // ---------------------------------------------------------------------
 let
     Source = fnReadGold("listings_current.csv", {
@@ -67,8 +69,70 @@ let
         {"inferred_source", type text},
         {"possible_duplicate", type logical},
         {"likely_copy", type logical},
-        {"copy_type", type text}
-    })
+        {"copy_type", type text},
+        {"built_area_m2", type number},
+        {"price_m2_built", type number}
+    }),
+    // Columns added after the first collections stay empty until the pipeline writes them
+    Added = List.Accumulate(
+        {"built_area_m2", "price_m2_built"}, Source,
+        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each null, type number)
+    )
+in
+    Added
+
+
+// ---------------------------------------------------------------------
+// 3b) Query  ->  name: dMunicipality   (one row per municipality, with INE's sale price)
+// Median price per m2 of the homes actually sold in the last 12 months, from INE
+// (Statistics Portugal, CC BY 4.0). ine_period says which quarter it refers to.
+// Linked to fListings and fHistory by municipality. map_x and map_y place each one on
+// the dot map (km, from the official boundaries; the islands are moved into boxes).
+// ---------------------------------------------------------------------
+let
+    Columns = {
+        {"municipality", type text},
+        {"district", type text},
+        {"region", type text},
+        {"ine_code", type text},
+        {"ine_sold_price_m2", type number},
+        {"ine_period", type text},
+        {"map_x", type number},
+        {"map_y", type number}
+    },
+    // Before the first pipeline run with INE the file does not exist yet: the table
+    // stays empty instead of breaking the refresh of the whole report
+    Source = try fnReadGold("municipalities.csv", Columns)
+        otherwise #table(List.Transform(Columns, each _{0}), {})
+in
+    Source
+
+
+// ---------------------------------------------------------------------
+// 3c) Query  ->  name: dMapOutline   (points that draw the coast and the district limits)
+// Built by scripts/build_map_files.py from the official boundaries (CAOP 2025, DGT,
+// CC BY 4.0). Drawn under the dot map of the Asking vs sold page; no relationships.
+// ---------------------------------------------------------------------
+let
+    Columns = {
+        {"point_id", Int64.Type},
+        {"layer", type text},
+        {"map_x", type number},
+        {"map_y", type number}
+    },
+    // A static file of the repository (not written by the pipeline), so it is read
+    // from reference/ and not through fnReadGold. Empty if the file does not exist yet.
+    Source = try
+        let
+            Binary = Web.Contents(
+                "https://raw.githubusercontent.com",
+                [RelativePath = GitHubRepo & "/main/reference/map_outline.csv"]
+            ),
+            Csv = Csv.Document(Binary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+            WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true])
+        in
+            Table.TransformColumnTypes(WithHeaders, Columns, "en-US")
+        otherwise #table(List.Transform(Columns, each _{0}), {})
 in
     Source
 
@@ -127,9 +191,14 @@ in
 let
     Source = fnReadGold("quality_log.csv", {{"collection_date", type date}}),
     Counts = List.RemoveItems(Table.ColumnNames(Source), {"collection_date"}),
-    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US")
+    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US"),
+    // Steps added after the first collections count 0 until the pipeline writes them
+    Added = List.Accumulate(
+        {"invalidated_built_area_m2"}, Typed,
+        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each 0, Int64.Type)
+    )
 in
-    Typed
+    Added
 
 
 // ---------------------------------------------------------------------

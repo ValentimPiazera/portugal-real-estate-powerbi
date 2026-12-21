@@ -43,3 +43,11 @@ relationship 6d314978-f0c8-4ed3-a7a6-81877f385971
 	fromColumn: fListings.energy_certificate
 	toColumn: dEnergyClass.energy_certificate
 
+relationship a64eb52b-32ac-4249-a483-bdec2a5981de
+	fromColumn: fListings.municipality
+	toColumn: dMunicipality.municipality
+
+relationship 163fbd33-3f72-4281-b2ce-43e1107656ca
+	fromColumn: fHistory.municipality
+	toColumn: dMunicipality.municipality
+

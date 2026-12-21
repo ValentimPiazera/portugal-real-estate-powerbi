@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["GitHubRepo","fnReadGold","fListings","fHistory","fPublications","fQuality","Metadata"]
+annotation PBI_QueryOrder = ["GitHubRepo","fnReadGold","fListings","dMunicipality","dMapOutline","fHistory","fPublications","fQuality","Metadata"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -22,6 +22,8 @@ ref table dDistrict
 ref table dPropertyType
 ref table dEnergyClass
 ref table dCleaningStep
+ref table dMunicipality
+ref table dMapOutline
 
 ref cultureInfo en-US
 

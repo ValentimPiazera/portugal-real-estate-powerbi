@@ -1,0 +1,67 @@
+/// Points along the coast, the borders and the district limits, drawn under the dot map. From CAOP 2025 (DGT, CC BY 4.0).
+table dMapOutline
+	lineageTag: 998cecb9-650d-4cb7-b8b0-0ad0279d2417
+
+	column point_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a5a9f50-9be9-4c6c-b6ec-aa0e4222013d
+		summarizeBy: none
+		sourceColumn: point_id
+
+		annotation SummarizationSetBy = User
+
+	column layer
+		dataType: string
+		lineageTag: efc83bf6-cb1f-47e9-8747-74932b9a72a0
+		summarizeBy: none
+		sourceColumn: layer
+
+		annotation SummarizationSetBy = User
+
+	column map_x
+		dataType: double
+		formatString: 0.0
+		lineageTag: 6109410e-e5db-4920-9dd6-974ebb43790a
+		summarizeBy: none
+		sourceColumn: map_x
+
+		annotation SummarizationSetBy = User
+
+	column map_y
+		dataType: double
+		formatString: 0.0
+		lineageTag: 70b0c907-d45e-44af-9b4e-7c0d04a6045f
+		summarizeBy: none
+		sourceColumn: map_y
+
+		annotation SummarizationSetBy = User
+
+	partition dMapOutline = m
+		mode: import
+		source =
+				let
+				    Columns = {
+				        {"point_id", Int64.Type},
+				        {"layer", type text},
+				        {"map_x", type number},
+				        {"map_y", type number}
+				    },
+				    // A static file of the repository (not written by the pipeline), so it is read
+				    // from reference/ and not through fnReadGold. Empty if the file does not exist yet.
+				    Source = try
+				        let
+				            Binary = Web.Contents(
+				                "https://raw.githubusercontent.com",
+				                [RelativePath = GitHubRepo & "/main/reference/map_outline.csv"]
+				            ),
+				            Csv = Csv.Document(Binary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				            WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true])
+				        in
+				            Table.TransformColumnTypes(WithHeaders, Columns, "en-US")
+				        otherwise #table(List.Transform(Columns, each _{0}), {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

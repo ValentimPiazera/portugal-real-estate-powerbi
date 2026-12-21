@@ -8,7 +8,7 @@ It opens the project if needed, selects each page tab through Windows UI Automat
 waits until every visual is drawn and stable, and crops the window to the page.
 The images in docs/images/ are only replaced when all the pages are complete: if a visual
 stays empty (for example, a new clone that was never refreshed), the script stops.
-Nothing is saved or changed in the report. Keep the window maximized and not minimized.
+Nothing is saved or changed in the report. Keep the window maximized; if it is minimized, the script shows it again.
 #>
 param(
     [string]$Output = "docs/images",
@@ -31,6 +31,7 @@ public static class PageCapture {
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out RECT r);
     [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr h, IntPtr dc, uint flags);
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int command);
     [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
 
     public static Bitmap Window(IntPtr h) {
@@ -105,7 +106,23 @@ function Select-ReportPage([System.Windows.Automation.AutomationElement]$Window,
     if ($tab.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pattern)) { $pattern.Invoke() }
     elseif ($tab.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$pattern)) { $pattern.Select() }
     else { return $false }
+    # The click can take a moment: wait until the tab really is the selected one
+    $selection = $null
+    if ($tab.TryGetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern, [ref]$selection)) {
+        $limit = (Get-Date).AddSeconds(15)
+        while (-not $selection.Current.IsSelected) {
+            if ((Get-Date) -gt $limit) { return $false }
+            Start-Sleep -Milliseconds 300
+        }
+    }
     return $true
+}
+
+function Get-ImageHash([System.Drawing.Bitmap]$Image) {
+    $stream = New-Object System.IO.MemoryStream
+    $Image.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    return [BitConverter]::ToString($sha.ComputeHash($stream.ToArray()))
 }
 
 # Areas that must not be empty: below the title in charts and tables, the whole box in cards
@@ -114,7 +131,7 @@ function Get-VisualArea([string]$PageId) {
         $item = Get-Content $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
         $titleHeight = switch ($item.visual.visualType) {
             "card" { 0 }
-            { $_ -in "clusteredBarChart", "clusteredColumnChart" } { 48 }
+            { $_ -in "clusteredBarChart", "clusteredColumnChart", "scatterChart" } { 48 }
             { $_ -in "tableEx", "pivotTable" } { 80 }
             default { -1 }
         }
@@ -140,12 +157,15 @@ if (-not $process) {
     Start-Sleep 8
 }
 $handle = $process.MainWindowHandle
-if ([PageCapture]::IsIconic($handle)) { throw "The Power BI window is minimized. Restore it and run again." }
+# A minimized window captures as blank: show it again without taking the focus (4 = SW_SHOWNOACTIVATE)
+function Show-ReportWindow { if ([PageCapture]::IsIconic($handle)) { [void][PageCapture]::ShowWindow($handle, 4); Start-Sleep 2 } }
+Show-ReportWindow
 $window = [System.Windows.Automation.AutomationElement]::FromHandle($handle)
 $header = [System.Drawing.ColorTranslator]::FromHtml("#0F2F57")
 $temporary = Join-Path ([System.IO.Path]::GetTempPath()) ("pages_" + [guid]::NewGuid())
 New-Item -ItemType Directory -Force $temporary | Out-Null
 
+$saved = @{}
 $order = (Get-Content (Join-Path $pagesFolder "pages.json") -Raw -Encoding UTF8 | ConvertFrom-Json).pageOrder
 foreach ($id in $order) {
     $name = (Get-Content (Join-Path $pagesFolder "$id/page.json") -Raw -Encoding UTF8 | ConvertFrom-Json).displayName
@@ -157,17 +177,21 @@ foreach ($id in $order) {
     $limit = (Get-Date).AddSeconds($TimeoutSeconds)
     $previous = $null; $equal = 0
     while ($equal -lt 2) {
-        if ((Get-Date) -gt $limit) { Remove-Item $temporary -Recurse; throw "Page '$name' did not finish loading in time. Empty visuals: $($empty -join ', '). Refresh the data in Power BI and run again. No image was replaced." }
+        if ((Get-Date) -gt $limit) { Remove-Item $temporary -Recurse; throw "Page '$name' did not finish loading in time. Empty visuals: $($empty -join ', '). Same image as another page: $repeated. Refresh the data in Power BI and run again. No image was replaced." }
+        Show-ReportWindow
         $full = [PageCapture]::Window($handle)
         $area = [PageCapture]::FindPage($full, $header)
         if ($area.IsEmpty) { $full.Dispose(); $equal = 0; Start-Sleep 1; continue }
         $page = $full.Clone($area, $full.PixelFormat); $full.Dispose()
         $empty = @($areas | Where-Object { -not [PageCapture]::HasContent($page, $_.X, $_.Y, $_.Width, $_.Height) } | ForEach-Object Name)
-        if ($empty.Count -eq 0 -and $previous -and [PageCapture]::Same($previous, $page)) { $equal++ } else { $equal = 0 }
+        # A capture equal to another page's means the page has not switched yet
+        $repeated = $saved.ContainsKey((Get-ImageHash $page))
+        if ($empty.Count -eq 0 -and -not $repeated -and $previous -and [PageCapture]::Same($previous, $page)) { $equal++ } else { $equal = 0 }
         if ($previous) { $previous.Dispose() }
         $previous = $page
         Start-Sleep -Milliseconds 900
     }
+    $saved[(Get-ImageHash $previous)] = $id
     $file = Join-Path $temporary "$id.png"
     $previous.Save($file, [System.Drawing.Imaging.ImageFormat]::Png)
     Write-Host ("{0}: {1}x{2}, {3} visuals checked" -f $name, $previous.Width, $previous.Height, $areas.Count)

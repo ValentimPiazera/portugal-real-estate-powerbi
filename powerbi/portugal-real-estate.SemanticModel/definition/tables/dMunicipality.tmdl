@@ -1,0 +1,220 @@
+/// One row per municipality of the dataset, with INE's median sale price per m2 (CC BY 4.0).
+table dMunicipality
+	lineageTag: 26d02ef5-73c4-447a-a9ba-d065dc64200a
+
+	/// INE's median sale price per m2 in the last 12 months. Only for one municipality at a time.
+	measure 'INE Sold Price m2' =
+			IF(HASONEVALUE(dMunicipality[municipality]), MAX(dMunicipality[ine_sold_price_m2]))
+		formatString: #,0 €
+		lineageTag: 8da5cc22-52f7-4a7b-bd1b-38e0f4117969
+
+	/// Listings without copies that have a plausible built area. Both gaps use only these listings, so the difference between them comes only from the area definition.
+	measure 'Listings With Built Area' =
+			CALCULATE(
+			    [Unique Listings],
+			    KEEPFILTERS(NOT ISBLANK(fListings[built_area_m2]))
+			)
+		formatString: #,0
+		lineageTag: 22cef1dd-2f4f-4539-b400-c96bd0179a23
+
+	/// Asking median per m2 of living area (inside the walls) against INE's sale price. INE divides by the gross private area, which is larger, so this gap is too high. Blank below 100 listings with a built area or without an INE value.
+	measure 'Gap Living Area' =
+			VAR Sold = [INE Sold Price m2]
+			VAR Asking =
+			    CALCULATE(
+			        MEDIAN(fListings[price_m2]),
+			        KEEPFILTERS(fListings[likely_copy] = FALSE()),
+			        KEEPFILTERS(NOT ISBLANK(fListings[built_area_m2]))
+			    )
+			RETURN
+			    IF([Listings With Built Area] >= 100 && NOT ISBLANK(Sold), DIVIDE(Asking, Sold) - 1)
+		formatString: +0%;-0%;0%
+		lineageTag: ecc6250a-3423-4a09-a024-2880a3ef3d15
+
+	/// Asking median per m2 of built area against INE's sale price. The portals' built area can include shared parts, so this gap is probably too low. Same listings as Gap Living Area.
+	measure 'Gap Built Area' =
+			VAR Sold = [INE Sold Price m2]
+			VAR Asking =
+			    CALCULATE(
+			        MEDIAN(fListings[price_m2_built]),
+			        KEEPFILTERS(fListings[likely_copy] = FALSE()),
+			        KEEPFILTERS(NOT ISBLANK(fListings[built_area_m2]))
+			    )
+			RETURN
+			    IF([Listings With Built Area] >= 100 && NOT ISBLANK(Sold), DIVIDE(Asking, Sold) - 1)
+		formatString: +0%;-0%;0%
+		lineageTag: 31373ad5-e0eb-44d9-a777-624f08e51aa8
+
+	/// Where the asking median stands against the sale price. The built area is never smaller than the living area, so Gap Built Area is the lower end of the range.
+	measure 'Gap Verdict' =
+			VAR Low = [Gap Built Area]
+			VAR High = [Gap Living Area]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Low) || ISBLANK(High), BLANK(),
+			        Low > 0, "Above on both areas",
+			        High < 0, "Below on both areas",
+			        "Depends on the area"
+			    )
+		lineageTag: 1ab54a05-50a8-4a61-9f14-88f245435baf
+
+	/// Map color for each verdict. Pale gray: too few listings or no INE value.
+	measure 'Gap Color' =
+			SWITCH(
+			    [Gap Verdict],
+			    "Above on both areas", "#C2410C",
+			    "Below on both areas", "#1B64BE",
+			    "Depends on the area", "#4F5B6B",
+			    "#D3DAE3"
+			)
+		isHidden
+		lineageTag: 2badf89f-a2dc-4475-828b-7f352f0afdfe
+
+	/// Range of the gap, from the built area to the living area, as text.
+	measure 'Gap Range' =
+			IF(
+			    NOT ISBLANK([Gap Verdict]),
+			    FORMAT([Gap Built Area], "+0%;-0%;0%") & " to " & FORMAT([Gap Living Area], "+0%;-0%;0%")
+			)
+		lineageTag: 86d7c516-f0cc-4805-95a8-16d8f604bf4a
+
+	/// Quarter of INE's sale prices, for titles and notes.
+	measure 'INE Period' =
+			MAX(dMunicipality[ine_period])
+		lineageTag: 14902fdd-b4b4-465f-a29f-fb30d9f366db
+
+	/// Municipalities with 100+ listings with a built area and an INE sale price.
+	measure 'Municipalities Compared' =
+			COUNTROWS(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])))
+		formatString: #,0
+		lineageTag: 6e151065-f47d-4d79-aa80-bba1216d64c9
+
+	/// Median of the living area gap across the compared municipalities.
+	measure 'Median Gap Living Area' =
+			MEDIANX(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Living Area])
+		formatString: +0%;-0%;0%
+		lineageTag: 0d383ec9-9403-489f-9fa4-7ca3c5b255b8
+
+	/// Median of the built area gap across the compared municipalities.
+	measure 'Median Gap Built Area' =
+			MEDIANX(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Built Area])
+		formatString: +0%;-0%;0%
+		lineageTag: 2963d95d-dfa3-48d8-ae20-807d57afcaf9
+
+	/// Range of the median gap, from the built area to the living area, as text.
+	measure 'Median Gap Range' =
+			IF(
+			    [Municipalities Compared] > 0,
+			    FORMAT([Median Gap Built Area], "+0%;-0%;0%") & " to " & FORMAT([Median Gap Living Area], "+0%;-0%;0%")
+			)
+		lineageTag: 52d9e820-1b80-4a94-8dcd-7ca8c7b2a317
+
+	/// Share of the compared municipalities where the asking median is above the sale price whatever the area.
+	measure 'Share Above On Both Areas' =
+			DIVIDE(COUNTROWS(FILTER(FILTER(VALUES(dMunicipality[municipality]), NOT ISBLANK([Gap Verdict])), [Gap Verdict] = "Above on both areas")), [Municipalities Compared])
+		formatString: 0%
+		lineageTag: 47725d8b-17f3-47c0-934d-e62436ee6f53
+
+	/// Gap range in the municipality of Lisboa.
+	measure 'Gap Range in Lisboa' =
+			CALCULATE([Gap Range], dMunicipality[municipality] = "Lisboa")
+		lineageTag: 2e3459e7-d6dd-4713-b254-bc936b3e0d92
+
+	/// Helper for the chart of the lowest gaps: higher is lower, and blanks stay last.
+	measure 'Gap Low Rank' =
+			DIVIDE(1, 1 + [Gap Living Area])
+		isHidden
+		lineageTag: 952221b3-0456-4ef3-a5fa-81a75e014bbb
+
+	column municipality
+		dataType: string
+		isKey
+		lineageTag: d66357e2-88f6-4e21-b6ea-c268e8c6f20f
+		summarizeBy: none
+		sourceColumn: municipality
+
+		annotation SummarizationSetBy = User
+
+	column district
+		dataType: string
+		lineageTag: 79ea1f5c-3797-4d7c-88f8-035f04474586
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: e0d3081f-41fe-4c10-b081-9a7653ae5289
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column ine_code
+		dataType: string
+		lineageTag: 7112e439-65f4-4ae2-a7db-1c7cd7288331
+		summarizeBy: none
+		sourceColumn: ine_code
+
+		annotation SummarizationSetBy = User
+
+	column ine_sold_price_m2
+		dataType: double
+		formatString: #,0 €
+		lineageTag: 58f2e019-88dd-4968-bc73-60a47ce14415
+		summarizeBy: none
+		sourceColumn: ine_sold_price_m2
+
+		annotation SummarizationSetBy = User
+
+	column ine_period
+		dataType: string
+		lineageTag: 478bdc7c-750d-4cde-aa27-05d63600beb3
+		summarizeBy: none
+		sourceColumn: ine_period
+
+		annotation SummarizationSetBy = User
+
+	column map_x
+		dataType: double
+		formatString: 0.0
+		lineageTag: e27a3f3f-cc1a-4ca7-ae8b-c585a53c4bd6
+		summarizeBy: none
+		sourceColumn: map_x
+
+		annotation SummarizationSetBy = User
+
+	column map_y
+		dataType: double
+		formatString: 0.0
+		lineageTag: 3e5adcc0-2181-43c0-b3bc-3e9fb8bbe587
+		summarizeBy: none
+		sourceColumn: map_y
+
+		annotation SummarizationSetBy = User
+
+	partition dMunicipality = m
+		mode: import
+		source =
+				let
+				    Columns = {
+				        {"municipality", type text},
+				        {"district", type text},
+				        {"region", type text},
+				        {"ine_code", type text},
+				        {"ine_sold_price_m2", type number},
+				        {"ine_period", type text},
+				        {"map_x", type number},
+				        {"map_y", type number}
+				    },
+				    // Before the first pipeline run with INE the file does not exist yet: the table
+				    // stays empty instead of breaking the refresh of the whole report
+				    Source = try fnReadGold("municipalities.csv", Columns)
+				        otherwise #table(List.Transform(Columns, each _{0}), {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

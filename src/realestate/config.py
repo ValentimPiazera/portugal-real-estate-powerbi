@@ -12,6 +12,7 @@ STANDARD_COLUMNS = (
     "listing_id",
     "price",
     "area_m2",
+    "built_area_m2",
     "property_type",
     "district",
     "municipality",
@@ -28,6 +29,7 @@ REQUIRED_COLUMNS = ("price", "area_m2", "district")
 NUMERIC_COLUMNS = (
     "price",
     "area_m2",
+    "built_area_m2",
     "bedrooms",
     "bathrooms",
     "construction_year",
@@ -69,6 +71,7 @@ class Config:
     exclude: tuple[RowRule, ...] = ()
     replace: dict[str, dict[str, str | None]] = field(default_factory=dict)
     valid_ranges: dict[str, tuple[float, float]] = field(default_factory=dict)
+    built_area_ratio: tuple[float, float] | None = None
     bounds: Bounds = field(default_factory=Bounds)
     duplicate_key: tuple[str, ...] = ()
     snapshots_to_keep: int = 4
@@ -77,6 +80,9 @@ class Config:
     max_drop_group: float = 0.30
     max_rise_group: float = 0.50
     min_group_size: int = 200
+    ine_indicator: str | None = None
+    ine_aliases: dict[str, str] = field(default_factory=dict)
+    map_points: Path | None = None
 
     def source_columns_used(self) -> list[str]:
         """Every dataset column the config refers to (used for validation)."""
@@ -160,6 +166,12 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         if limits[name] <= 0:
             raise ConfigError(f"'safety.{name}' must be above 0 (0.20 = 20%): {limits[name]}")
 
+    ratio = data.get("built_area_ratio")
+    if ratio is not None and not (len(ratio) == 2 and 0 < float(ratio[0]) < float(ratio[1])):
+        raise ConfigError(f"'built_area_ratio' must be [low, high] with 0 < low < high: {ratio}")
+
+    ine = data.get("ine") or {}
+
     return Config(
         dataset=str(kaggle.get("dataset", "")),
         file=str(kaggle.get("file", "*.csv")),
@@ -171,9 +183,14 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         exclude=_rules(data.get("exclude_rows")),
         replace=replace,
         valid_ranges=ranges,
+        built_area_ratio=(float(ratio[0]), float(ratio[1])) if ratio else None,
         bounds=Bounds(**(data.get("bounds") or {})),
         duplicate_key=tuple(data.get("likely_duplicate_key") or ()),
         snapshots_to_keep=int((data.get("storage") or {}).get("snapshots_to_keep", 4)),
         **limits,
         min_group_size=int(safety.get("min_group_size", 200)),
+        ine_indicator=str(ine["sale_price_indicator"]) if ine.get("sale_price_indicator") else None,
+        ine_aliases={str(k): str(v) for k, v in (ine.get("aliases") or {}).items()},
+        # Relative to the folder of config.yaml, so it works from any working directory
+        map_points=Path(path).parent / ine["map_points"] if ine.get("map_points") else None,
     )
