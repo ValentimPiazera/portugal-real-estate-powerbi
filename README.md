@@ -7,7 +7,7 @@ How much have sellers been asking for homes across Portugal, and how far can the
 
 > **Project status:** this project was vibe coded (built with an AI assistant) to get it working as fast as possible. Fixes, performance improvements and new features will be made by hand in the future.
 
-![Overview page: median asking price per square metre by district and property type, and listings by price band](docs/images/overview.png)
+![A tour of the five dashboard pages: Overview, Regions, Asking vs sold, Energy and Data quality](docs/images/tour.gif)
 
 ## What the data shows
 
@@ -103,10 +103,12 @@ pytest
 python -m realestate.pipeline --root ./output
 ```
 
-To refresh the screenshots on Windows, with Power BI Desktop installed:
+To refresh the screenshots on Windows, with Power BI Desktop installed, and then the page tour at the top of this README:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts/capture_pages.ps1
+pip install pillow
+python scripts/build_tour_gif.py
 ```
 
 ## License and data credits
