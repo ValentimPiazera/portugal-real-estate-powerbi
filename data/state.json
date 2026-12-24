@@ -1,13 +1,14 @@
 {
   "dataset": "luvathoms/portugal-real-estate-2024",
-  "last_check_utc": "2026-12-21 15:48:20",
-  "last_hash": "b36dc3a8302155874b37f1840951f3a7b3e3c116285fed8193d587626dcf8c87",
-  "last_collection": "2026-12-21",
+  "last_check_utc": "2026-12-24 14:06:04",
+  "last_hash": "b4e2c4164e863f23f9a3191b7638a9658bb31cca420fa2160ca3789f3ee86ffd",
+  "last_collection": "2026-12-24",
   "snapshots": [
     "snapshot_2026-12-20.parquet",
-    "snapshot_2026-12-21.parquet"
+    "snapshot_2026-12-21.parquet",
+    "snapshot_2026-12-24.parquet"
   ],
-  "n_current_listings": 120037,
-  "n_collections_in_history": 2,
-  "share_source_a": 0.6729
+  "n_current_listings": 120461,
+  "n_collections_in_history": 3,
+  "share_source_a": 0.674
 }
