@@ -54,7 +54,7 @@ flowchart LR
     S --> P[Power BI]
 ```
 
-GitHub Actions runs the pipeline every Monday and Thursday and commits the result to this repository. Each run also downloads INE's latest quarter of sale prices; if INE cannot be reached, the last values are kept and the collection goes on.
+GitHub Actions runs the pipeline every Monday and Thursday and commits the result to this repository. Each run also downloads INE's latest quarter of sale prices; if INE cannot be reached, the last values are kept and the collection goes on. Warnings like that one also appear on the run's page, under Annotations.
 
 | Output in `data/gold/` | One row per | Used for |
 |---|---|---|
