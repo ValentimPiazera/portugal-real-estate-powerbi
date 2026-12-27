@@ -20,6 +20,7 @@ from realestate import cleaning, ine
 from realestate.aggregations import collection_summary, update_history, weekly_publications
 from realestate.cleaning import clean
 from realestate.config import Config, load_config
+from realestate.github import show_warnings_on_run_page
 from realestate.ingest import download_dataset, find_files, hash_files, read_raw
 from realestate.snapshots import (
     apply_retention,
@@ -321,6 +322,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    show_warnings_on_run_page()
     cfg = load_config(args.config)
     collection_date = args.date or datetime.now(UTC).date()
     status = run(
