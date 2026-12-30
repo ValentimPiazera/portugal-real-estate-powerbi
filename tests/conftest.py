@@ -33,9 +33,9 @@ def no_network(monkeypatch):
     """Tests never call INE: a test that needs its answers passes them in."""
 
     def blocked(url, *args, **kwargs):
-        raise ine.IneError(f"network disabled in tests: {url}")
+        raise OSError(f"network disabled in tests: {url}")
 
-    monkeypatch.setattr(ine, "_get_json", blocked)
+    monkeypatch.setattr(ine, "urlopen", blocked)
 
 
 @pytest.fixture

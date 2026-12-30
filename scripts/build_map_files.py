@@ -34,6 +34,8 @@ from shapely.ops import unary_union
 
 REFERENCE = Path(__file__).resolve().parents[1] / "reference"
 REGION_BY_PREFIX = {"cont": "Mainland", "raa": "Azores", "ram": "Madeira"}
+# The only official names the listings write differently: the pipeline joins by name
+DATASET_NAMES = {"0806": "Lagoa (Algarve)", "4201": "Lagoa (São Miguel)"}
 # Islands: lat/long box of the archipelago -> box on the plot (km) and scale
 INSETS = {
     "Azores": {"lon": (-31.3, -24.9), "lat": (36.9, 39.8), "x": -430, "y": 110, "scale": 0.45},
@@ -103,7 +105,7 @@ def _points(con: sqlite3.Connection):
         point = plot(_geometry(blob).representative_point())
         yield {
             "dtmn": dtmn,
-            "municipality": name,
+            "municipality": DATASET_NAMES.get(dtmn, name),
             "region": region,
             "map_x": round(point.x, 1),
             "map_y": round(point.y, 1),

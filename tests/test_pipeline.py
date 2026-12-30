@@ -141,7 +141,6 @@ def test_rules_version_follows_only_the_cleaning_rules(cfg, tmp_path):
     ine_only = replace(
         cfg,
         ine_indicator="0000000",
-        ine_aliases={"Praia da Vitória": "Vila da Praia da Vitória", "New": "Alias"},
         map_points=tmp_path / "elsewhere.csv",
     )
     assert _rules_version(ine_only) == version
