@@ -1,14 +1,14 @@
 """Entry point: python -m realestate.pipeline
 
 Flow: download from Kaggle -> check whether it changed -> clean
--> check for a suspicious change -> save snapshot -> update gold tables
--> update state and metadata.
+-> check for a suspicious change -> update gold tables -> update state and metadata.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import logging
 from dataclasses import replace
 from datetime import UTC, date, datetime
@@ -21,13 +21,6 @@ from realestate.aggregations import collection_summary, update_history, weekly_p
 from realestate.cleaning import clean
 from realestate.config import Config, load_config
 from realestate.ingest import download_dataset, find_files, hash_files, read_raw
-from realestate.snapshots import (
-    apply_retention,
-    list_snapshots,
-    read_state,
-    save_snapshot,
-    write_state,
-)
 
 log = logging.getLogger("realestate")
 
@@ -39,7 +32,6 @@ class SuspiciousChangeError(RuntimeError):
 def _paths(root: Path) -> dict[str, Path]:
     data = root / "data"
     return {
-        "snapshots": data / "snapshots",
         "gold": data / "gold",
         "state": data / "state.json",
     }
@@ -59,6 +51,15 @@ def _read_csv(path: Path) -> pd.DataFrame | None:
     if not path.exists():
         return None
     return pd.read_csv(path, dtype={"collection_date": str})
+
+
+def _read_state(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _write_state(path: Path, state: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def _log_quality(path: Path, collection_date: date, report: dict[str, int]) -> None:
@@ -200,7 +201,7 @@ def run(
 ) -> str:
     """Runs the pipeline. Returns 'updated' or 'unchanged'."""
     p = _paths(root)
-    state = read_state(p["state"])
+    state = _read_state(p["state"])
     state["dataset"] = cfg.dataset
     state["last_check_utc"] = _now_utc()
 
@@ -219,7 +220,7 @@ def run(
             "Dataset unchanged since the %s collection. Nothing to do.",
             state.get("last_collection"),
         )
-        write_state(p["state"], state)
+        _write_state(p["state"], state)
         _write_metadata(p["gold"] / "metadata.csv", state)
         _update_municipalities(p["gold"], cfg)  # INE has its own quarterly calendar
         return "unchanged"
@@ -229,20 +230,16 @@ def run(
     if listings.empty:
         raise RuntimeError("No rows left after cleaning. Check config.yaml.")
 
+    gold = p["gold"]
     share_a = (listings["inferred_source"] == "A").mean() if "inferred_source" in listings else None
     if not accept_change:
-        stored = list_snapshots(p["snapshots"])
-        previous = pd.read_parquet(stored[-1]) if stored else None
+        # Not overwritten yet, so it still holds the last collection
+        previous = _read_csv(gold / "listings_current.csv")
         _check_change(listings, share_a, state, cfg, previous)
 
     current = listings.copy()
     current.insert(0, "collection_date", pd.Timestamp(collection_date))
 
-    path = save_snapshot(current, p["snapshots"], collection_date)
-    removed = apply_retention(p["snapshots"], cfg.snapshots_to_keep)
-    log.info("Snapshot saved: %s | removed by retention: %s", path.name, [r.name for r in removed])
-
-    gold = p["gold"]
     _write_csv(current, gold / "listings_current.csv")
     history = update_history(_read_csv(gold / "weekly_history.csv"), collection_summary(current))
     _write_csv(history, gold / "weekly_history.csv")
@@ -251,15 +248,16 @@ def run(
     _log_collection(gold / "collections.csv", collection_date, fingerprint, _rules_version(cfg))
     _update_municipalities(gold, cfg)
 
-    state.update(
-        last_hash=fingerprint,
-        last_collection=collection_date.isoformat(),
-        snapshots=[s.name for s in list_snapshots(p["snapshots"])],
-        n_current_listings=len(current),
-        n_collections_in_history=int(history["collection_date"].nunique()),
-        share_source_a=None if share_a is None else round(float(share_a), 4),
-    )
-    write_state(p["state"], state)
+    state = {
+        "dataset": state["dataset"],
+        "last_check_utc": state["last_check_utc"],
+        "last_hash": fingerprint,
+        "last_collection": collection_date.isoformat(),
+        "n_current_listings": len(current),
+        "n_collections_in_history": int(history["collection_date"].nunique()),
+        "share_source_a": None if share_a is None else round(float(share_a), 4),
+    }
+    _write_state(p["state"], state)
     _write_metadata(gold / "metadata.csv", state)
     log.info("Gold tables updated: %d current listings", len(current))
     return "updated"

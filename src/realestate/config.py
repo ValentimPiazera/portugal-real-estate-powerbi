@@ -74,7 +74,6 @@ class Config:
     built_area_ratio: tuple[float, float] | None = None
     bounds: Bounds = field(default_factory=Bounds)
     duplicate_key: tuple[str, ...] = ()
-    snapshots_to_keep: int = 4
     max_drop: float = 0.10
     max_rise: float = 0.20
     max_drop_group: float = 0.30
@@ -185,7 +184,6 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         built_area_ratio=(float(ratio[0]), float(ratio[1])) if ratio else None,
         bounds=Bounds(**(data.get("bounds") or {})),
         duplicate_key=tuple(data.get("likely_duplicate_key") or ()),
-        snapshots_to_keep=int((data.get("storage") or {}).get("snapshots_to_keep", 4)),
         **limits,
         min_group_size=int(safety.get("min_group_size", 200)),
         ine_indicator=str(ine["sale_price_indicator"]) if ine.get("sale_price_indicator") else None,

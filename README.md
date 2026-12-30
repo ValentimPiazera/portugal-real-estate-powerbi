@@ -50,7 +50,7 @@ flowchart LR
     H -- yes --> C[Clean and standardize]
     C --> G{Suspicious change?}
     G -- yes --> X[Stop, write nothing]
-    G -- no --> S[Save snapshot and CSV tables]
+    G -- no --> S[Update the CSV tables]
     S --> P[Power BI]
 ```
 
@@ -72,16 +72,16 @@ GitHub Actions runs the pipeline every Monday and Thursday and commits the resul
 - **Copies flagged, not deleted.** About 22% of the listings look like copies of another one. They are left out of the counts but stay in the data, because the rule is approximate. Within a source, the most recent listing of each group is the one that counts. `copy_type` separates the same listing in both sources (19,057) from repeats within one source (7,583), which can be reposts or identical units in a development.
 - **Small samples hidden.** Charts and cards do not show a median based on fewer than 30 listings.
 - **History protected.** The run stops before writing anything if the listings change too much since the last collection: a fall of more than 10% or a rise of more than 20% in total or in either source, or -30% to +50% in a district or property type. An incomplete file would look like a market drop, and a new source like growth. Reprocessing the same file replaces its collection instead of adding a new one.
-- **Compact history.** The source file has no listing ID, so each collection is stored as a summary, and only the last four are kept in full.
+- **Compact history.** The source file has no listing ID, so each collection is added to the history as a summary. The full listings are kept only for the latest one, and git holds the earlier versions of the file.
 - **Auditable cleaning.** Every rule is in [`config.yaml`](config.yaml) and every step counts the rows it affects. In the first collection, 198,224 raw rows became 120,029 residential listings, or 93,389 without copies.
 
 ## Tech stack
 
-Python (pandas, PyArrow), pytest and Ruff, GitHub Actions, Power BI (Power Query, DAX, star schema). The report is saved as a Power BI project, so the model and the pages are readable text files.
+Python (pandas), pytest and Ruff, GitHub Actions, Power BI (Power Query, DAX, star schema). The report is saved as a Power BI project, so the model and the pages are readable text files.
 
 ```
 ├── config.yaml        # cleaning rules and limits
-├── src/realestate/    # pipeline: download, cleaning, aggregations, snapshots
+├── src/realestate/    # pipeline: download, cleaning, INE prices, aggregations
 ├── tests/             # unit tests and an end-to-end test
 ├── data/              # output tables, written by GitHub Actions
 ├── powerbi/           # Power BI project and commented queries

@@ -98,6 +98,3 @@ ine:
   # and its point on the dot map. Built by scripts/build_map_files.py from the official
   # boundaries (CAOP 2025, DGT, CC BY 4.0)
   map_points: "reference/municipality_points.csv"
-
-storage:
-  snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

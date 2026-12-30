@@ -14,7 +14,7 @@ def _write_source(folder, raw):
 
 
 def test_pipeline_end_to_end(tmp_path, cfg, raw):
-    cfg = replace(cfg, snapshots_to_keep=2, max_rise=1)  # with so few rows, +1 is a lot
+    cfg = replace(cfg, max_rise=1)  # with so few rows, +1 is a lot
     source = tmp_path / "kaggle"
     _write_source(source, raw)
 
@@ -29,12 +29,9 @@ def test_pipeline_end_to_end(tmp_path, cfg, raw):
         _write_source(source, raw)
         assert run(cfg, tmp_path, date(2027, 1, day), local_source=source) == "updated"
 
-    snapshots = sorted(p.name for p in (tmp_path / "data" / "snapshots").glob("*.parquet"))
-    assert snapshots == ["snapshot_2027-01-12.parquet", "snapshot_2027-01-19.parquet"]
-
     gold = tmp_path / "data" / "gold"
     history = pd.read_csv(gold / "weekly_history.csv")
-    # The history keeps all 3 collections, even with only 2 snapshots stored
+    # The history keeps all 3 collections, the listings only the last one
     assert sorted(history["collection_date"].unique()) == ["2027-01-05", "2027-01-12", "2027-01-19"]
     assert history.groupby("collection_date")["n_listings"].sum().tolist() == [5, 6, 7]
 
