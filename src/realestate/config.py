@@ -9,7 +9,6 @@ from typing import Union
 import yaml
 
 STANDARD_COLUMNS = (
-    "listing_id",
     "price",
     "area_m2",
     "built_area_m2",
@@ -22,8 +21,6 @@ STANDARD_COLUMNS = (
     "construction_year",
     "energy_certificate",
     "publish_date",
-    "latitude",
-    "longitude",
 )
 REQUIRED_COLUMNS = ("price", "area_m2", "district")
 NUMERIC_COLUMNS = (
@@ -33,8 +30,6 @@ NUMERIC_COLUMNS = (
     "bedrooms",
     "bathrooms",
     "construction_year",
-    "latitude",
-    "longitude",
 )
 GEOGRAPHIC_COLUMNS = ("district", "municipality", "parish")
 CATEGORICAL_COLUMNS = ("property_type", "energy_certificate")

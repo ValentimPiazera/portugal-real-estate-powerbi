@@ -15,7 +15,6 @@ reading:
 #   list            -> first non-empty column, in order
 #   {source: col}   -> a different column depending on the inferred source (A/B)
 columns:
-  listing_id: null                      # the dataset has no identifier
   price: "Price"
   area_m2: ["LivingArea", "TotalArea"]  # living area; TotalArea sometimes includes the plot
   built_area_m2: "BuiltArea"            # gross area, closer to the one INE uses (see below)

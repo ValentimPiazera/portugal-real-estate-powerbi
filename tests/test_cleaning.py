@@ -1,53 +1,23 @@
-import math
 from pathlib import Path
 
 import pandas as pd
 import pytest
 
-from realestate.cleaning import clean, normalize_name, region_of, text_to_number
+from realestate.cleaning import clean, normalize_name, region_of, to_number
 from realestate.config import ConfigError, load_config
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("450 000 €", 450_000),
-        ("1.250.000", 1_250_000),
-        ("1,250,000", 1_250_000),
-        ("85,5", 85.5),
-        ("85.5", 85.5),
-        ("1.234,56", 1234.56),
-        ("1,234.56", 1234.56),
-        ("1.500", 1500),
-        ("0.125", 0.125),
-        (120, 120.0),
-    ],
-)
-def test_text_to_number(text, expected):
-    assert text_to_number(text) == pytest.approx(expected)
+def test_to_number_reads_plain_numbers_and_empties_the_rest():
+    numbers = to_number(pd.Series(["450000", "85.5", "-3", "on request", None], dtype="object"))
+    assert numbers.tolist()[:3] == [450_000, 85.5, -3]
+    assert numbers.isna().tolist() == [False, False, False, True, True]
 
 
-@pytest.mark.parametrize("text", [None, "", "on request", "-"])
-def test_text_to_number_invalid_becomes_nan(text):
-    assert math.isnan(text_to_number(text))
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("  VILA NOVA DE GAIA ", "Vila Nova de Gaia"),
-        ("montemor-o-novo", "Montemor-o-Novo"),
-        ("lagoa (algarve)", "Lagoa (Algarve)"),
-        ("ÉVORA", "Évora"),
-        # mixed case is kept: names that are already right are not touched
-        ("Lagoa (São Miguel)", "Lagoa (São Miguel)"),
-        ("Calheta de S. Jorge", "Calheta de S. Jorge"),
-    ],
-)
-def test_normalize_name(text, expected):
-    assert normalize_name(text) == expected
+def test_normalize_name_only_fixes_spaces():
+    assert normalize_name("  Vila Nova\u00a0 de Gaia ") == "Vila Nova de Gaia"
+    assert normalize_name("Lagoa (São Miguel)") == "Lagoa (São Miguel)"
 
 
 def test_normalize_name_empty():
