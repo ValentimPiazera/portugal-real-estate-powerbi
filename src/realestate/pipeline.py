@@ -7,16 +7,14 @@ Flow: download from Kaggle -> check whether it changed -> clean
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import logging
-from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pandas as pd
 
-from realestate import cleaning, ine
+from realestate import ine
 from realestate.aggregations import collection_summary, update_history, weekly_publications
 from realestate.cleaning import clean
 from realestate.config import Config, load_config
@@ -74,32 +72,22 @@ def _log_quality(path: Path, collection_date: date, report: dict[str, int]) -> N
     _write_csv(row, path)
 
 
-def _rules_version(cfg: Config) -> str:
-    """Fingerprint of the cleaning rules: config.yaml plus the cleaning code.
-
-    The INE settings and the map file do not change the cleaning, so they are left out:
-    the folder the config was read from, for example, keeps the same version.
-    """
-    rules = replace(cfg, ine_indicator=None, map_points=None)
-    code = Path(cleaning.__file__).read_text(encoding="utf-8")
-    return hashlib.sha256((repr(rules) + code).encode()).hexdigest()[:12]
-
-
-def _log_collection(path: Path, collection_date: date, fingerprint: str, rules: str) -> None:
-    """One row per collection: which file and which rules produced it."""
+def _log_collection(path: Path, collection_date: date, fingerprint: str) -> None:
+    """One row per collection: which file produced it. Git tells which code did."""
     row = pd.DataFrame(
         [
             {
                 "collection_date": collection_date.isoformat(),
                 "file_hash": fingerprint,
-                "rules_version": rules,
                 "processed_at_utc": _now_utc(),
             }
         ]
     )
     history = _read_csv(path)
     if history is not None:
-        history = history[history["collection_date"] != collection_date.isoformat()]
+        history = history.loc[
+            history["collection_date"] != collection_date.isoformat(), row.columns
+        ]
         row = pd.concat([history, row], ignore_index=True).sort_values("collection_date")
     _write_csv(row, path)
 
@@ -245,7 +233,7 @@ def run(
     _write_csv(history, gold / "weekly_history.csv")
     _write_csv(weekly_publications(current), gold / "weekly_publications.csv")
     _log_quality(gold / "quality_log.csv", collection_date, report)
-    _log_collection(gold / "collections.csv", collection_date, fingerprint, _rules_version(cfg))
+    _log_collection(gold / "collections.csv", collection_date, fingerprint)
     _update_municipalities(gold, cfg)
 
     state = {

@@ -62,7 +62,7 @@ GitHub Actions runs the pipeline every Monday and Thursday and commits the resul
 | `weekly_history.csv` | collection, district, municipality, property type and source | change over time |
 | `weekly_publications.csv` | publication week, district and property type | pace of new listings (source A only) |
 | `quality_log.csv` | collection | rows affected by each cleaning step |
-| `collections.csv` | collection | file and cleaning rules that produced it |
+| `collections.csv` | collection | source file that produced it |
 | `municipalities.csv` | municipality | INE's median sale price per m² (last 12 months), next to the asking prices |
 | `metadata.csv` | file | last update and share of each source |
 
