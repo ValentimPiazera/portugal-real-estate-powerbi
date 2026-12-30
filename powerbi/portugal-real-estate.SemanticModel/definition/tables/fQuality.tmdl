@@ -1,3 +1,4 @@
+/// How many rows each cleaning step affected, one row per collection.
 table fQuality
 	lineageTag: 1f0c6df2-e526-4b43-9075-6e80cc97e6b9
 
@@ -205,14 +206,10 @@ table fQuality
 				let
 				    Source = fnReadGold("quality_log.csv", {{"collection_date", type date}}),
 				    Counts = List.RemoveItems(Table.ColumnNames(Source), {"collection_date"}),
-				    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US"),
-				    // Steps added after the first collections count 0 until the pipeline writes them
-				    Added = List.Accumulate(
-				        {"invalidated_built_area_m2"}, Typed,
-				        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each 0, Int64.Type)
-				    )
+				    // The columns follow the rules in config.yaml, so they are not typed one by one
+				    Typed = Table.TransformColumnTypes(Source, List.Transform(Counts, each {_, Int64.Type}), "en-US")
 				in
-				    Added
+				    Typed
 
 	annotation PBI_ResultType = Table
 

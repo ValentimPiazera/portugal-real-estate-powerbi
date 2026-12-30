@@ -84,7 +84,7 @@ Python (pandas), pytest and Ruff, GitHub Actions, Power BI (Power Query, DAX, st
 ├── src/realestate/    # pipeline: download, cleaning, INE prices, aggregations
 ├── tests/             # unit tests and an end-to-end test
 ├── data/              # output tables, written by GitHub Actions
-├── powerbi/           # Power BI project and commented queries
+├── powerbi/           # Power BI project (model and report)
 ├── reference/         # map points and outline (official boundaries)
 ├── scripts/           # dashboard screenshots and the map points
 ├── docs/              # dataset limitations and images

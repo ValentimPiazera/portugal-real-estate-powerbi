@@ -1,3 +1,4 @@
+/// Listings of the latest collection. To count properties, filter likely_copy = FALSE. The built area includes the walls, so it is closer to INE's definition than area_m2, the living area.
 table fListings
 	lineageTag: 96930cc8-1aa2-441d-bf7e-afefd2acb0cc
 
@@ -379,7 +380,6 @@ table fListings
 				let
 				    Source = fnReadGold("listings_current.csv", {
 				        {"collection_date", type date},
-				        {"listing_id", type text},
 				        {"price", type number},
 				        {"area_m2", type number},
 				        {"price_m2", type number},
@@ -393,22 +393,15 @@ table fListings
 				        {"construction_year", Int64.Type},
 				        {"energy_certificate", type text},
 				        {"publish_date", type date},
-				        {"latitude", type number},
-				        {"longitude", type number},
 				        {"inferred_source", type text},
 				        {"possible_duplicate", type logical},
 				        {"likely_copy", type logical},
 				        {"copy_type", type text},
 				        {"built_area_m2", type number},
 				        {"price_m2_built", type number}
-				    }),
-				    // Columns added after the first collections stay empty until the pipeline writes them
-				    Added = List.Accumulate(
-				        {"built_area_m2", "price_m2_built"}, Source,
-				        (t, c) => if Table.HasColumns(t, c) then t else Table.AddColumn(t, c, each null, type number)
-				    )
+				    })
 				in
-				    Added
+				    Source
 
 	annotation PBI_ResultType = Table
 

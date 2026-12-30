@@ -41,27 +41,22 @@ table dMapOutline
 		mode: import
 		source =
 				let
-				    Columns = {
+				    // A static file of the repository (not written by the pipeline), so it is read
+				    // from reference/ and not through fnReadGold
+				    Binary = Web.Contents(
+				        "https://raw.githubusercontent.com",
+				        [RelativePath = GitHubRepo & "/main/reference/map_outline.csv"]
+				    ),
+				    Csv = Csv.Document(Binary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(WithHeaders, {
 				        {"point_id", Int64.Type},
 				        {"layer", type text},
 				        {"map_x", type number},
 				        {"map_y", type number}
-				    },
-				    // A static file of the repository (not written by the pipeline), so it is read
-				    // from reference/ and not through fnReadGold. Empty if the file does not exist yet.
-				    Source = try
-				        let
-				            Binary = Web.Contents(
-				                "https://raw.githubusercontent.com",
-				                [RelativePath = GitHubRepo & "/main/reference/map_outline.csv"]
-				            ),
-				            Csv = Csv.Document(Binary, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-				            WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true])
-				        in
-				            Table.TransformColumnTypes(WithHeaders, Columns, "en-US")
-				        otherwise #table(List.Transform(Columns, each _{0}), {})
+				    }, "en-US")
 				in
-				    Source
+				    Typed
 
 	annotation PBI_ResultType = Table
 
