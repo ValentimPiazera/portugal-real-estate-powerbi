@@ -105,7 +105,7 @@ dtmn,municipality,region,map_x,map_y
 0803,Aljezur,Mainland,-59.8,-263.1
 0804,Castro Marim,Mainland,54.4,-264.8
 0805,Faro,Mainland,17.9,-290.2
-0806,Lagoa,Mainland,-28.7,-281.4
+0806,Lagoa (Algarve),Mainland,-28.7,-281.4
 0807,Lagos,Mainland,-54.0,-279.0
 0808,Loulé,Mainland,4.1,-272.4
 0809,Monchique,Mainland,-40.8,-261.6
@@ -289,7 +289,7 @@ dtmn,municipality,region,map_x,map_y
 3110,São Vicente,Madeira,-338.6,-238.3
 3201,Porto Santo,Madeira,-287.9,-213.8
 4101,Vila do Porto,Azores,-186.6,113.7
-4201,Lagoa,Azores,-203.2,151.9
+4201,Lagoa (São Miguel),Azores,-203.2,151.9
 4202,Nordeste,Azores,-191.1,155.7
 4203,Ponta Delgada,Azores,-211.1,155.9
 4204,Povoação,Azores,-192.7,153.1

@@ -1,3 +1,4 @@
+/// One row per collection, region, district, municipality, type and source. Copies are left out, except in the *_with_copies columns, the ones to compare sources with. It is the only long-term history.
 table fHistory
 	lineageTag: 39b79113-ec5c-49ae-ab89-806b4156ccfe
 

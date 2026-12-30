@@ -15,7 +15,6 @@ reading:
 #   list            -> first non-empty column, in order
 #   {source: col}   -> a different column depending on the inferred source (A/B)
 columns:
-  listing_id: null                      # the dataset has no identifier
   price: "Price"
   area_m2: ["LivingArea", "TotalArea"]  # living area; TotalArea sometimes includes the plot
   built_area_m2: "BuiltArea"            # gross area, closer to the one INE uses (see below)
@@ -94,12 +93,7 @@ safety:
 # data/gold/municipalities.csv. If INE cannot be reached, the last values are kept.
 ine:
   sale_price_indicator: "0012234"  # median sale price per m2, last 12 months, quarterly
-  # Names written differently in the dataset and in INE (dataset name: INE name)
-  aliases:
-    "Praia da Vitória": "Vila da Praia da Vitória"
-  # One point per municipality for the dot map, built by scripts/build_map_files.py
-  # from the official boundaries (CAOP 2025, DGT, CC BY 4.0)
+  # One row per municipality: the dataset's name, the official code that links it to INE
+  # and its point on the dot map. Built by scripts/build_map_files.py from the official
+  # boundaries (CAOP 2025, DGT, CC BY 4.0)
   map_points: "reference/municipality_points.csv"
-
-storage:
-  snapshots_to_keep: 4   # long-term history lives in data/gold/weekly_history.csv

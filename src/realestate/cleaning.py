@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import math
-import re
 
 import pandas as pd
 
@@ -17,11 +16,7 @@ from realestate.config import (
     ConfigError,
 )
 
-_NON_NUMERIC = re.compile(r"[^\d,.\-]")
-# Portuguese particles that stay lowercase inside place names
-_PARTICLES = {"de", "da", "do", "das", "dos", "e", "o", "a"}
 OUTPUT_ORDER = (
-    "listing_id",
     "price",
     "area_m2",
     "price_m2",
@@ -37,8 +32,6 @@ OUTPUT_ORDER = (
     "construction_year",
     "energy_certificate",
     "publish_date",
-    "latitude",
-    "longitude",
     "inferred_source",
     "possible_duplicate",
     "likely_copy",
@@ -58,45 +51,9 @@ KEEP_ORDER = (
 # ----------------------------------------------------------------------- numbers
 
 
-def text_to_number(value: object) -> float:
-    """Parses text such as '450 000 €', '1.250.000', '85,5' or '1,234.56' into a float.
-
-    With a single kind of separator: if it appears more than once, or is followed by
-    exactly 3 digits, it is a thousands separator; otherwise it is the decimal mark.
-    """
-    if value is None:
-        return math.nan
-    if isinstance(value, (int, float)):
-        return float(value)
-    s = _NON_NUMERIC.sub("", str(value))
-    if s in ("", "-", ".", ","):
-        return math.nan
-
-    has_dot, has_comma = "." in s, "," in s
-    if has_dot and has_comma:
-        decimal = "." if s.rfind(".") > s.rfind(",") else ","
-        thousands = "," if decimal == "." else "."
-        s = s.replace(thousands, "").replace(decimal, ".")
-    elif has_dot or has_comma:
-        sep = "." if has_dot else ","
-        parts = s.split(sep)
-        is_thousands = len(parts) > 2 or (len(parts[-1]) == 3 and parts[0] not in ("", "0", "-"))
-        s = s.replace(sep, "") if is_thousands else s.replace(sep, ".")
-
-    try:
-        return float(s)
-    except ValueError:
-        return math.nan
-
-
 def to_number(series: pd.Series) -> pd.Series:
-    """Series version: fast path with to_numeric, manual rule only for what is left."""
-    converted = pd.to_numeric(series, errors="coerce")
-    pending = converted.isna() & series.notna()
-    if pending.any():
-        converted = converted.astype("float64")
-        converted.loc[pending] = series.loc[pending].map(text_to_number)
-    return converted.astype("float64")
+    """Text to float. The file uses plain numbers, so anything else becomes empty."""
+    return pd.to_numeric(series, errors="coerce").astype("float64")
 
 
 # -------------------------------------------------------------------------- text
@@ -107,32 +64,10 @@ def _is_empty(value: object) -> bool:
 
 
 def normalize_name(text: object) -> object:
-    """Trims spaces and fixes the case only when the text is ALL upper or ALL lower case.
-
-    'VILA NOVA DE GAIA' -> 'Vila Nova de Gaia'; 'lagoa (algarve)' -> 'Lagoa (Algarve)'.
-    Mixed-case text is left as is, so acronyms and abbreviations are not broken.
-    """
+    """Trims and collapses spaces. The file already writes the names in the right case."""
     if _is_empty(text):
         return pd.NA
-    t = " ".join(str(text).split())
-    if not t:
-        return pd.NA
-    if t != t.upper() and t != t.lower():
-        return t
-
-    def capitalize(word: str, first: bool) -> str:
-        if not first and word in _PARTICLES:
-            return word
-        for i, ch in enumerate(word):
-            if ch.isalpha():
-                return word[:i] + ch.upper() + word[i + 1 :]
-        return word
-
-    words = []
-    for i, word in enumerate(t.lower().split(" ")):
-        pieces = [capitalize(p, i == 0 and j == 0) for j, p in enumerate(word.split("-"))]
-        words.append("-".join(pieces))
-    return " ".join(words)
+    return " ".join(str(text).split()) or pd.NA
 
 
 def region_of(district: object) -> object:
@@ -232,8 +167,6 @@ def _convert_types(df: pd.DataFrame, cfg: Config, report: dict[str, int]) -> pd.
             outside = df[col].notna() & ~df[col].between(low, high)
             report[f"invalidated_{col}"] = int(outside.sum())
             df.loc[outside, col] = math.nan
-    if "listing_id" in df:
-        df["listing_id"] = df["listing_id"].astype("string").str.strip().replace("", pd.NA)
     if "publish_date" in df:
         dates = pd.to_datetime(df["publish_date"], errors="coerce", format="mixed", utc=True)
         df["publish_date"] = dates.dt.tz_localize(None).dt.normalize()
@@ -265,13 +198,10 @@ def clean(raw: pd.DataFrame, cfg: Config) -> tuple[pd.DataFrame, dict[str, int]]
     report: dict[str, int] = {"raw_rows": len(raw)}
     _check_columns(raw, cfg)
 
-    # With no ID, only exact copies can be removed, comparing the whole original row
-    if "listing_id" in cfg.columns:
-        df = raw
-    else:
-        exact = raw.duplicated()
-        report["removed_exact_duplicates"] = int(exact.sum())
-        df = raw[~exact]
+    # The dataset has no listing ID, so only copies of the whole original row can be removed
+    exact = raw.duplicated()
+    report["removed_exact_duplicates"] = int(exact.sum())
+    df = raw[~exact]
 
     df = _apply_row_rules(df, cfg, report)
     df = _build_columns(df, cfg, report)
@@ -290,11 +220,6 @@ def clean(raw: pd.DataFrame, cfg: Config) -> tuple[pd.DataFrame, dict[str, int]]
     )
     report["removed_out_of_bounds"] = int((~inside).sum())
     df = df[inside].copy()
-
-    if "listing_id" in df:
-        repeated = df["listing_id"].notna() & df.duplicated("listing_id", keep="last")
-        report["removed_repeated_id"] = int(repeated.sum())
-        df = df[~repeated].copy()
 
     if "built_area_m2" in df:
         df = _check_built_area(df, cfg, report)

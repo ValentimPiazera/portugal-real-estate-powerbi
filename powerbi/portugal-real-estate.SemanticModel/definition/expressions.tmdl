@@ -6,6 +6,7 @@ expression GitHubRepo = "ValentimPiazera/portugal-real-estate-powerbi" meta [IsP
 expression fnReadGold =
 		(file as text, types as list) as table =>
 		let
+		    // Scheduled refreshes need a fixed base URL, so the part that varies goes in RelativePath
 		    Binary = Web.Contents(
 		        "https://raw.githubusercontent.com",
 		        [RelativePath = GitHubRepo & "/main/data/gold/" & file]
@@ -14,6 +15,7 @@ expression fnReadGold =
 		    WithHeaders = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
 		    // Only types the columns that exist: the dataset may not have all of them
 		    PresentTypes = List.Select(types, each Table.HasColumns(WithHeaders, _{0})),
+		    // The files use a dot as the decimal mark, whatever the locale of the computer
 		    Typed = Table.TransformColumnTypes(WithHeaders, PresentTypes, "en-US")
 		in
 		    Typed

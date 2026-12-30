@@ -1,3 +1,4 @@
+/// Listings per publication week. Only source A has dates, so this is not the market total. The latest week is usually incomplete.
 table fPublications
 	lineageTag: e86315b3-c7dd-49c8-be89-a19e76e9e794
 

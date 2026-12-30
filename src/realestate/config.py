@@ -9,7 +9,6 @@ from typing import Union
 import yaml
 
 STANDARD_COLUMNS = (
-    "listing_id",
     "price",
     "area_m2",
     "built_area_m2",
@@ -22,8 +21,6 @@ STANDARD_COLUMNS = (
     "construction_year",
     "energy_certificate",
     "publish_date",
-    "latitude",
-    "longitude",
 )
 REQUIRED_COLUMNS = ("price", "area_m2", "district")
 NUMERIC_COLUMNS = (
@@ -33,8 +30,6 @@ NUMERIC_COLUMNS = (
     "bedrooms",
     "bathrooms",
     "construction_year",
-    "latitude",
-    "longitude",
 )
 GEOGRAPHIC_COLUMNS = ("district", "municipality", "parish")
 CATEGORICAL_COLUMNS = ("property_type", "energy_certificate")
@@ -74,14 +69,12 @@ class Config:
     built_area_ratio: tuple[float, float] | None = None
     bounds: Bounds = field(default_factory=Bounds)
     duplicate_key: tuple[str, ...] = ()
-    snapshots_to_keep: int = 4
     max_drop: float = 0.10
     max_rise: float = 0.20
     max_drop_group: float = 0.30
     max_rise_group: float = 0.50
     min_group_size: int = 200
     ine_indicator: str | None = None
-    ine_aliases: dict[str, str] = field(default_factory=dict)
     map_points: Path | None = None
 
     def source_columns_used(self) -> list[str]:
@@ -186,11 +179,9 @@ def load_config(path: str | Path = "config.yaml") -> Config:
         built_area_ratio=(float(ratio[0]), float(ratio[1])) if ratio else None,
         bounds=Bounds(**(data.get("bounds") or {})),
         duplicate_key=tuple(data.get("likely_duplicate_key") or ()),
-        snapshots_to_keep=int((data.get("storage") or {}).get("snapshots_to_keep", 4)),
         **limits,
         min_group_size=int(safety.get("min_group_size", 200)),
         ine_indicator=str(ine["sale_price_indicator"]) if ine.get("sale_price_indicator") else None,
-        ine_aliases={str(k): str(v) for k, v in (ine.get("aliases") or {}).items()},
         # Relative to the folder of config.yaml, so it works from any working directory
         map_points=Path(path).parent / ine["map_points"] if ine.get("map_points") else None,
     )

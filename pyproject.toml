@@ -9,7 +9,6 @@ description = "Weekly pipeline for real estate listings in Portugal (Kaggle -> G
 requires-python = ">=3.11"
 dependencies = [
     "pandas>=2.2,<4",
-    "pyarrow>=15",
     "kagglehub>=0.3.13",
     "pyyaml>=6",
 ]
